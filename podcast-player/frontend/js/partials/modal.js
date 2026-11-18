@@ -1,3 +1,5 @@
+import { ppString } from './a11y';
+
 class Modal {
 
 	/**
@@ -35,10 +37,12 @@ class Modal {
 	setup() {
 		const { ppClose, ppArrowUp, ppCloseBtnText, ppAuxModal, ppThumbsUp, ppThumbsDown } = this.settings;
 		const close = jQuery('<button />', { class: 'pp-modal-close' }).html( ppCloseBtnText + ppArrowUp + ppClose );
-		const captionClose = jQuery('<button />', { class: 'pp-caption-close' }).html( ppClose );
-		const thumbUp = jQuery('<button />', { class: 'pp-thumbs-up' }).html( ppThumbsUp );
-		const thumbDown = jQuery('<button />', { class: 'pp-thumbs-down' }).html( ppThumbsDown );
-		const fbackClose = jQuery('<button />', { class: 'pp-fback-close' }).html( ppClose );
+		// These buttons contain only decorative (aria-hidden) icons, so name them.
+		// jQuery's attribute setter escapes the translated values.
+		const captionClose = jQuery('<button />', { class: 'pp-caption-close', 'aria-label': ppString('closeCaptions', 'Close captions') }).html( ppClose );
+		const thumbUp = jQuery('<button />', { class: 'pp-thumbs-up', 'aria-label': ppString('likeEpisode', 'I like this episode') }).html( ppThumbsUp );
+		const thumbDown = jQuery('<button />', { class: 'pp-thumbs-down', 'aria-label': ppString('dislikeEpisode', 'I do not like this episode') }).html( ppThumbsDown );
+		const fbackClose = jQuery('<button />', { class: 'pp-fback-close', 'aria-label': ppString('closeFeedback', 'Close feedback') }).html( ppClose );
 		const modal = `
 		<div id="pp-modal-window" class="pp-modal-window">
 			<div id="pp-closed-captions" class="pp-closed-captions">

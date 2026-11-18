@@ -4,7 +4,7 @@ Tags: podcast, podcasting, rss feed, feed to audio, podcaster
 Requires at least: 4.9
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 8.3.8
+Stable tag: 8.3.9
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,17 @@ Podcast player plugin (on its own) does not create and save any cookies and does
 5. Podcast player on large size container
 
 ==Changelog ==
+= 8.3.9 =
+* Accessibility: The footer SVG icon sprite is now hidden from assistive technology (aria-hidden, focusable="false").
+* Accessibility: The seek slider now has an accessible name ("Playback position") and announces its position as readable time, e.g. "03:12 of 45:00".
+* Accessibility: The seek slider has a larger 24px touch/click area while keeping the same 5px visual bar.
+* Accessibility: Keyboard users now see a focus indicator on the seek slider and the episode search field.
+* Accessibility: Icon-only buttons (video play/pause, fullscreen, caption and feedback buttons) and icon-only subscribe links now have accessible names.
+* Accessibility: Share, playback-speed and header toggles now report their expanded state, and keyboard focus is no longer lost after using the skip and episode buttons.
+* Accessibility: Translatable labels for previously hard-coded English text (Download, Captions, Audio/Video Player, Fullscreen).
+* Bug Fix: Fixed an unclosed HTML tag in the player excerpt markup.
+* Template update: misc/buttons/playpause.php, misc/buttons/single-close.php, misc/js/controls.php, misc/js/vshare.php, header/menu/default-links.php and header/menu/podcast-menu.php (all 1.0.1). Overridden copies keep working; update them to get the new labels.
+
 = 8.3.8 =
 * Bug Fix: Episodes loaded through Ajax or search now retain their own featured images instead of incorrectly using the podcast cover image.
 

@@ -1,4 +1,5 @@
 import props from './variables';
+import { ppString, ensureName, blurIfPointer, syncExpanded } from './a11y';
 
 class MediaElements {
 
@@ -62,7 +63,14 @@ class MediaElements {
 			this.msgbckBtn = this.msgControls.find( '.ppjs__skip-backward-button > button' );
 		}
 
+		this.copyField.each(function() {
+			if (! (this.getAttribute('aria-label') || '').trim()) {
+				this.setAttribute('aria-label', ppString('episodeLink', 'Episode link'));
+			}
+		});
+
 		this.events();
+		syncExpanded();
 	}
 
 	/** Track deferred work so removed players cannot keep polling. */
@@ -103,11 +111,13 @@ class MediaElements {
 				this.copylink.removeClass('pp-link-copied');
 				this.copyField.hide();
 			}
+			syncExpanded();
 		});
 
 		jQuery(document).on('keyup' + this.eventNamespace, function(event) {
 			if ('Escape' === event.key) {
 				jQuery('.toggled-window').removeClass('toggled-window');
+				syncExpanded();
 			}
 		});
 
@@ -144,7 +154,7 @@ class MediaElements {
 	/**
 	 * Forward audio by specified amount of time.
 	 */
-	forwardMedia() {
+	forwardMedia(e) {
 
 		const interval = 30;
 		let currentTime;
@@ -153,7 +163,7 @@ class MediaElements {
 		duration = !isNaN(this.media.duration) ? this.media.duration : interval;
 		currentTime = ( this.media.currentTime === Infinity ) ? 0 : this.media.currentTime;
 		this.media.currentTime = Math.min(currentTime + interval, duration);
-		this.forBtn.blur();
+		blurIfPointer(e, this.forBtn);
 	}
 
 	/**
@@ -161,14 +171,14 @@ class MediaElements {
 	 * 
 	 * @since 1.3
 	 */
-	skipbackMedia() {
+	skipbackMedia(e) {
 
 		const interval = 10;
 		let currentTime;
 
 		currentTime = ( this.media.currentTime === Infinity ) ? 0 : this.media.currentTime;
 		this.media.currentTime = Math.max(currentTime - interval, 0);
-		this.bckBtn.blur();
+		blurIfPointer(e, this.bckBtn);
 	}
 
 	/**
@@ -188,7 +198,7 @@ class MediaElements {
 	/**
 	 * Forward audio by specified amount of time.
 	 */
-	msgForwardMedia() {
+	msgForwardMedia(e) {
 
 		const interval = 15;
 		let currentTime;
@@ -197,7 +207,7 @@ class MediaElements {
 		duration = !isNaN(this.msgMedia.duration) ? this.msgMedia.duration : interval;
 		currentTime = ( this.msgMedia.currentTime === Infinity ) ? 0 : this.msgMedia.currentTime;
 		this.msgMedia.media.currentTime = Math.min(currentTime + interval, duration);
-		this.msgforBtn.blur();
+		blurIfPointer(e, this.msgforBtn);
 	}
 
 	/**
@@ -205,14 +215,14 @@ class MediaElements {
 	 * 
 	 * @since 1.3
 	 */
-	msgSkipbackMedia() {
+	msgSkipbackMedia(e) {
 
 		const interval = 15;
 		let currentTime;
 
 		currentTime = ( this.msgMedia.currentTime === Infinity ) ? 0 : this.msgMedia.currentTime;
 		this.msgMedia.media.currentTime = Math.max(currentTime - interval, 0);
-		this.msgbckBtn.blur();
+		blurIfPointer(e, this.msgbckBtn);
 	}
 
 	/**
@@ -222,6 +232,7 @@ class MediaElements {
 	 */
 	mediaPlayToggle() {
 		this.pbrBtn.parent().toggleClass('toggled-window');
+		syncExpanded();
 	}
 
 	/**
@@ -229,14 +240,14 @@ class MediaElements {
 	 * 
 	 * @since 2.0
 	 */
-	revealList() {
+	revealList(e) {
 		this.list.slideToggle(400);
 		this.rlbtn.toggleClass('toggled-on');
 		if (!this.rlbtn.hasClass('toggled-on')) {
 			// Scroll window to top of the single episode for better UX.
 			jQuery( 'html, body' ).animate({ scrollTop: this.player.offset().top }, 400 );
 		}
-		this.rlbtn.blur();
+		blurIfPointer(e, this.rlbtn);
 	}
 
 	/**
@@ -256,6 +267,7 @@ class MediaElements {
 			rateHolder.text(num);
 			this.media.playbackRate = num;
 			wrapper.removeClass('toggled-window');
+			syncExpanded();
 		}
 	}
 
@@ -326,6 +338,7 @@ class MediaElements {
 	showsocialshare() {
 		this.ssBtn.parent().toggleClass('toggled-window');
 		this.podcast.find('.ppsocial__copylink').removeClass('pp-link-copied');
+		syncExpanded();
 	}
 
 	/**
@@ -384,7 +397,14 @@ class MediaElements {
 			// Add SVG icons to video control section.
 			this.controls.find('.ppjs__time, .ppjs__time-rail').wrapAll('<div class="ppjs__video-timer" />');
 			this.controls.prepend(this.settings.ppPlayPauseBtn);
-			this.controls.find('.ppjs__fullscreen-button > button').html(this.settings.ppMaxiScrnBtn + this.settings.ppMiniScrnBtn);
+			// Overridden templates may lack a text label; name the button if needed.
+			this.controls.find('.ppjs__playpause-button > button').each(function() {
+				ensureName(this, ppString('playPause', 'Play Pause'));
+			});
+			// Icons replace the button text; the aria-label set in MediaElem survives.
+			this.controls.find('.ppjs__fullscreen-button > button').html(this.settings.ppMaxiScrnBtn + this.settings.ppMiniScrnBtn).each(function() {
+				ensureName(this, ppString('fullscreen', 'Fullscreen'));
+			});
 			this.controls.find('.ppjs__fullscreen-button').after( this.settings.ppVideoShare );
 			this.transcript.find('.ppjs__img-wrapper').hide();
 

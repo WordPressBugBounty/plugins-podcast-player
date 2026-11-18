@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   3.3.0
  */
 
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 ?>
 
-<button class="episode-single__close" aria-expanded="false" aria-label="<?php esc_html_e( 'Close Single Episode', 'podcast-player' ); ?>">
+<button class="episode-single__close" aria-expanded="false" aria-label="<?php esc_attr_e( 'Close Single Episode', 'podcast-player' ); ?>">
 	<span class="btn-icon-wrap">
 		<?php Markup_Fn::the_icon( array( 'icon' => 'pp-x' ) ); ?>
 	</span>

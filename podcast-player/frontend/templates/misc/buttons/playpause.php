@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   3.3.0
  */
 
@@ -24,6 +24,7 @@ use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 
 <div class="ppjs__button ppjs__playpause-button">
 	<button type="button">
+		<span class="ppjs__offscreen"><?php esc_html_e( 'Play Pause', 'podcast-player' ); ?></span>
 		<?php
 		Markup_Fn::the_icon( array( 'icon' => 'pp-play' ) );
 		Markup_Fn::the_icon( array( 'icon' => 'pp-pause' ) );

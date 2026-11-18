@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  */
 
@@ -23,7 +23,7 @@ use Podcast_Player\Helper\Functions\Validation as Validation_Fn;
 
 ?>
 
-<nav id="podcast-menu-<?php echo absint( $this->instance ); ?>" class="podcast-menu-<?php echo absint( $this->instance ); ?> podcast-menu" aria-label="<?php esc_html_e( 'Podcast Subscription Menu', 'podcast-player' ); ?>">
+<nav id="podcast-menu-<?php echo absint( $this->instance ); ?>" class="podcast-menu-<?php echo absint( $this->instance ); ?> podcast-menu" aria-label="<?php esc_attr_e( 'Podcast Subscription Menu', 'podcast-player' ); ?>">
 	<h2 class="ppjs__offscreen">
 		<?php esc_html_e( 'Podcast Subscription Menu', 'podcast-player' ); ?>
 	</h2>

@@ -49,7 +49,7 @@ class Icon_Loader extends Singleton {
 			return;
 		}
 
-		$icons = '<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>';
+		$icons = '<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false"><defs>';
 
 		$icons_def = $this->get_font_icons_def();
 		foreach ( $this->icons as $icon ) {

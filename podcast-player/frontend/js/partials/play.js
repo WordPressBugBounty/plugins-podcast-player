@@ -1,4 +1,5 @@
 import props from './variables';
+import { blurIfPointer } from './a11y';
 
 class PlayEpisode {
 
@@ -346,7 +347,7 @@ class PlayEpisode {
 	 * 
 	 * @since 2.0
 	 */
-	playPreviousEpisode() {
+	playPreviousEpisode(e) {
 		this.prevBtn.attr('disabled', true);
 		if (this.listItem && !this.listItem.hasClass('episode-list__search-entry')) {
 			const item = this.listItem.prev('.episode-list__entry');
@@ -365,7 +366,7 @@ class PlayEpisode {
 				this.listItem.removeClass( 'activeEpisode media-playing' );
 			}
 		}
-		this.prevBtn.blur();
+		blurIfPointer(e, this.prevBtn);
 	}
 
 	/**
@@ -387,7 +388,7 @@ class PlayEpisode {
 	 * 
 	 * @since 2.0
 	 */
-	playNextEpisode() {
+	playNextEpisode(e) {
 		if (this.listItem && !this.listItem.hasClass('episode-list__search-entry')) {
 			const item = this.listItem.next('.episode-list__entry');
 			if (item.length) {
@@ -416,7 +417,7 @@ class PlayEpisode {
 				}
 			}
 		}
-		this.nxtBtn.blur();
+		blurIfPointer(e, this.nxtBtn);
 	}
 
 	/**

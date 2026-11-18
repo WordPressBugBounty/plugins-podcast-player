@@ -1,5 +1,6 @@
 import { audioPlayer, videoPlayer } from "../templates/audioplayer";
 import { _$ } from "./pplib";
+import { ppString } from "./a11y";
 
 class MediaElem {
     /**
@@ -53,6 +54,16 @@ class MediaElem {
     isVideo = false;
 
     /**
+     * Seek slider element.
+     */
+    seekSlider = null;
+
+    /**
+     * Last aria-valuetext written to the seek slider.
+     */
+    valueText = null;
+
+    /**
      * Static property to keep track of the currently playing instance.
      */
     static currentlyPlayingInstance = null;
@@ -97,6 +108,7 @@ class MediaElem {
         const updateCurrentTime = () => {
             if (this.media.readyState > 0) {
                 currentTimeContainer.textContent = this.formatTime(seekSlider.value);
+                this.updateValueText();
             }
         };
         const seekToTime = () => {
@@ -118,6 +130,7 @@ class MediaElem {
             seekSlider.value = Math.floor(currentTime);
             currentTimeContainer.textContent = this.formatTime(currentTime);
             seekSlider.style.setProperty('--pp-progress-value', `${percentPlayed}%`);
+            this.updateValueText();
 
             if (duration > 0 && buffered.length) {
                 const percentBuffered = (buffered.end(buffered.length - 1) / duration) * 100;
@@ -172,6 +185,7 @@ class MediaElem {
         this.media.controls = false;
         mediaContainer.appendChild(this.media);
         this.controls = this.wrapper.querySelector('.ppjs__controls');
+        this.setAccessibleNames();
 
         const initialSource = this.getSourceElementUrl();
         const initialType = this.getSourceElementType();
@@ -182,6 +196,60 @@ class MediaElem {
         if (this.isVideo) {
             this.setAspectRatio();
             this.setPoster(this.media.getAttribute('poster'));
+        }
+    }
+
+    /**
+     * Name the player controls for assistive technology.
+     *
+     * Strings are applied with textContent/setAttribute so translations can
+     * never inject markup into the player template.
+     */
+    setAccessibleNames() {
+        const wrapper = this.wrapper;
+        const label = wrapper.querySelector(`#${this.id}-html5`);
+        const heading = label ? label.previousElementSibling : null;
+        if (heading && heading.classList.contains('ppjs__offscreen')) {
+            heading.textContent = this.isVideo
+                ? ppString('videoPlayer', 'Video Player')
+                : ppString('audioPlayer', 'Audio Player');
+        }
+
+        this.seekSlider = this.controls.querySelector('.ppjs__seek-slider');
+        if (this.seekSlider) {
+            this.seekSlider.setAttribute('aria-label', ppString('seek', 'Playback position'));
+            this.updateValueText();
+        }
+
+        // The label lives on the button itself so it survives later
+        // replacement of the button contents with icons (media.js).
+        const fullscreenButton = this.controls.querySelector('.ppjs__fullscreen-button > button');
+        if (fullscreenButton) {
+            fullscreenButton.setAttribute('aria-label', ppString('fullscreen', 'Fullscreen'));
+        }
+    }
+
+    /**
+     * Expose the slider position as readable text, e.g. "03:12 of 45:00".
+     *
+     * Writes only when the text changes, so it is cheap on every timeupdate.
+     */
+    updateValueText() {
+        const slider = this.seekSlider;
+        if (!slider) return;
+
+        const current = this.formatTime(Number(slider.value));
+        const duration = this.media ? this.media.duration : NaN;
+        let text = current;
+        if (duration && isFinite(duration)) {
+            text = ppString('timeOf', '%1$s of %2$s')
+                .replace('%1$s', current)
+                .replace('%2$s', this.formatTime(duration));
+        }
+
+        if (text !== this.valueText) {
+            this.valueText = text;
+            slider.setAttribute('aria-valuetext', text);
         }
     }
 
@@ -424,6 +492,7 @@ class MediaElem {
         if (isNaN(secs)) return;
         const seekSlider = this.controls.querySelector('.ppjs__seek-slider');
         seekSlider.max = Math.floor(secs);
+        this.updateValueText();
     }
 
     resetControls() {
@@ -444,6 +513,8 @@ class MediaElem {
         if (durationContainer) {
             durationContainer.textContent = '00:00';
         }
+        this.valueText = null;
+        this.updateValueText();
     }
 
     setAspectRatio() {
@@ -529,6 +600,13 @@ class MediaElem {
         this.container.classList.toggle('ppjs__container-fullscreen', fullscreen);
         if (button) {
             button.classList.toggle('ppjs__unfullscreen', fullscreen);
+            const control = button.querySelector('button');
+            if (control) {
+                control.setAttribute(
+                    'aria-label',
+                    fullscreen ? ppString('exitFullscreen', 'Exit fullscreen') : ppString('fullscreen', 'Fullscreen')
+                );
+            }
         }
     }
 

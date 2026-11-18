@@ -426,6 +426,20 @@ class Loader extends Singleton {
 				'name'    => esc_html__( 'Your Name', 'podcast-player' ),
 				'send'    => esc_html__( 'Send', 'podcast-player' ),
 				'thanks'  => esc_html__( 'Thanks for your feedback', 'podcast-player' ),
+				// Accessibility labels. Applied via textContent/setAttribute in JS, never as HTML.
+				'seek'           => __( 'Playback position', 'podcast-player' ),
+				/* translators: Seek slider value. 1: elapsed time, 2: total duration, e.g. "03:12 of 45:00". */
+				'timeOf'         => __( '%1$s of %2$s', 'podcast-player' ),
+				'audioPlayer'    => __( 'Audio Player', 'podcast-player' ),
+				'videoPlayer'    => __( 'Video Player', 'podcast-player' ),
+				'playPause'      => __( 'Play Pause', 'podcast-player' ),
+				'fullscreen'     => __( 'Fullscreen', 'podcast-player' ),
+				'exitFullscreen' => __( 'Exit fullscreen', 'podcast-player' ),
+				'episodeLink'    => __( 'Episode link', 'podcast-player' ),
+				'closeCaptions'  => __( 'Close captions', 'podcast-player' ),
+				'closeFeedback'  => __( 'Close feedback', 'podcast-player' ),
+				'likeEpisode'    => __( 'I like this episode', 'podcast-player' ),
+				'dislikeEpisode' => __( 'I do not like this episode', 'podcast-player' ),
 			),
 		);
 		$settings = array_merge( $mejs, $markup, $settings );

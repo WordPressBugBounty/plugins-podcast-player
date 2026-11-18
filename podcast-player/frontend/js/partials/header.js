@@ -1,4 +1,5 @@
 import props from './variables';
+import { syncExpanded } from './a11y';
 
 class PodcastHeader {
 
@@ -29,6 +30,7 @@ class PodcastHeader {
 
 		// Run methods.
 		this.events();
+		syncExpanded();
 	}
 
 	// Display main menu items.
@@ -74,12 +76,14 @@ class PodcastHeader {
 
 		this.menuToggle.on('click', function() {
 			this.menuToggle.closest('.pod-items__menu').toggleClass('toggled-window');
-			this.menuToggle.toggleClass('toggled-on').attr('aria-expanded', this.menuToggle.hasClass('toggled-on'));
+			this.menuToggle.toggleClass('toggled-on');
+			syncExpanded();
 		}.bind(this) );
 
 		this.infoToggle.on('click', function() {
 			this.podcast.toggleClass('header-toggle');
-			this.infoToggle.toggleClass('toggled-on').attr('aria-expanded', this.menuToggle.hasClass('toggled-on'));
+			this.infoToggle.toggleClass('toggled-on');
+			syncExpanded();
 		}.bind(this) );
 	}
 }
