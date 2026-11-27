@@ -1,4 +1,5 @@
 import props from './variables';
+import { nameEpisodePlay, episodePlayLabel } from './a11y';
 
 class SearchEpisodes {
 
@@ -103,6 +104,11 @@ class SearchEpisodes {
 
 		let searchTerm = this.searchBox.val().trim().toLowerCase();
 		if ( this.term === searchTerm ) {
+			return;
+		}
+
+		// Nothing typed yet (for example the Tab key that moved focus here): no search to open.
+		if ( ! searchTerm && ! this.isSrchOpen ) {
 			return;
 		}
 
@@ -442,7 +448,7 @@ class SearchEpisodes {
 			}
 
 			let linkMarkup = jQuery('<a />', { href: link, class: epititle }).html( title );
-			let excerptLink = jQuery('<a />', { href: link, class: epititle }).html( '[...]' );
+			let excerptLink = jQuery('<a />', { href: link, class: epititle, tabindex: '-1', 'aria-hidden': 'true' }).html( '[...]' );
 			let titleMarkup = jQuery('<div />', { class: 'pod-entry__title' }).html( linkMarkup );
 			let dateMarkup = jQuery('<div />', { class: 'pod-entry__date' }).text( date );
 			let authorMarkup = jQuery('<div />', { class: 'pod-entry__author' }).html( author );
@@ -451,7 +457,7 @@ class SearchEpisodes {
 			if (this.podcast.hasClass('postview')) {
 				const style = details.args.display;
 				const fullText = description ? jQuery(description).text() : '';
-				const pplay = jQuery('<div />', { class: 'pod-entry__play' }).html( this.settings.ppPlayCircle + this.settings.ppPauseBtn );
+				const pplay = jQuery('<div />', { class: 'pod-entry__play', role: 'button', tabindex: '0' }).html( this.settings.ppPlayCircle + this.settings.ppPauseBtn ).prepend( jQuery('<span />', { class: 'ppjs__offscreen' }).text( episodePlayLabel( title ) ) );
 				let imgMarkup, eHtml = '';
 				if (style && this.isStyleSupport(style, 'playbtn')) {
 					imgMarkup = '';
@@ -497,6 +503,7 @@ class SearchEpisodes {
 				markup.attr( 'data-search-term', title.toLowerCase() );
 				markup.find('.pod-entry__title').replaceWith( titleMarkup );
 				markup.find('.pp-entry__mpost').attr( 'href', link );
+				nameEpisodePlay(markup);
 				markup.css('display', 'block');
 			} else {
 				markup = this.episodes.find('.episode-list__entry').first().clone();

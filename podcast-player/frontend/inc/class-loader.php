@@ -440,6 +440,18 @@ class Loader extends Singleton {
 				'closeFeedback'  => __( 'Close feedback', 'podcast-player' ),
 				'likeEpisode'    => __( 'I like this episode', 'podcast-player' ),
 				'dislikeEpisode' => __( 'I do not like this episode', 'podcast-player' ),
+				/* translators: %s: episode title. Name of the button that plays this episode. */
+				'playEpisode'    => __( 'Play %s', 'podcast-player' ),
+				/* translators: %s: podcast title. Name of the sticky player for screen readers. */
+				'nowPlaying'     => __( 'Now playing: %s', 'podcast-player' ),
+				'stickyPlayer'   => __( 'Podcast player', 'podcast-player' ),
+				// Name of the episode window while it covers the page (a dialog).
+				'episodePlayer'  => __( 'Episode player', 'podcast-player' ),
+				// Name of the tabs (All Episodes, Shownotes) of the sticky player's episode text window.
+				'episodeText'    => __( 'Episode text', 'podcast-player' ),
+				// Label of a funding link (podcast:funding) without its own text. Escaped in JS.
+				'supportShow'    => __( 'Support the show', 'podcast-player' ),
+				'supportEpisode' => __( 'Support this episode', 'podcast-player' ),
 			),
 		);
 		$settings = array_merge( $mejs, $markup, $settings );

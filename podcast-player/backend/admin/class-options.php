@@ -489,6 +489,15 @@ class Options {
 					'default'     => 'tabler',
 					'section'     => 'design',
 				),
+				'show_funding'     => array(
+					'name'        => esc_html__( 'Show funding links', 'podcast-player' ),
+					'id'          => 'show_funding',
+					'description' => esc_html__( 'Show the podcaster\'s support links from the feed (Podcasting 2.0 funding) in the podcast information and in episode show notes.', 'podcast-player' ),
+					'link'        => '',
+					'type'        => 'checkbox',
+					'default'     => 'yes',
+					'section'     => 'design',
+				),
 				'hide_data'        => array(
 					'name'        => esc_html__( 'Protect Podcast Data from Exposure', 'podcast-player' ),
 					'id'          => 'hide_data',

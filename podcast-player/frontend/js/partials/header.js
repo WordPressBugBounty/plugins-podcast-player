@@ -1,5 +1,5 @@
 import props from './variables';
-import { syncExpanded } from './a11y';
+import { syncExpanded, isKeyboardClick, focusIfPresent } from './a11y';
 
 class PodcastHeader {
 
@@ -80,10 +80,28 @@ class PodcastHeader {
 			syncExpanded();
 		}.bind(this) );
 
-		this.infoToggle.on('click', function() {
+		this.infoToggle.on('click', function(e) {
 			this.podcast.toggleClass('header-toggle');
 			this.infoToggle.toggleClass('toggled-on');
 			syncExpanded();
+
+			// The information opens above the launcher: keyboard focus moves into it.
+			if (isKeyboardClick(e) && this.infoToggle.hasClass('toggled-on')) {
+				const info = this.podcast.find('.pod-info').first();
+				if (! info.attr('tabindex')) info.attr('tabindex', '-1');
+				focusIfPresent(info);
+			}
+		}.bind(this) );
+
+		// Escape inside the open information closes it and returns focus to the launcher.
+		this.podcast.on('keyup', '.pod-info', function(e) {
+			if ('Escape' !== e.key || ! this.infoToggle.hasClass('toggled-on')) return;
+			// An open popup inside the information (subscribe menu) closes first, on its own.
+			if (jQuery(e.target).closest('.toggled-window').length) return;
+			this.podcast.removeClass('header-toggle');
+			this.infoToggle.removeClass('toggled-on');
+			syncExpanded();
+			focusIfPresent(this.infoToggle.first());
 		}.bind(this) );
 	}
 }

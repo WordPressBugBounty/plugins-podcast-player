@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  */
 
@@ -25,5 +25,5 @@ use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 <?php Markup_Fn::the_icon( array( 'icon' => 'pp-podchaser' ) ); ?>
 <span class="sub-text">
 	<span class="sub-listen-text"><?php esc_html_e( 'Listen On', 'podcast-player' ); ?></span>
-	<span class="sub-item-text" style="letter-spacing: 0.2em; font-size: 13px; color: #777; font-weight: normal;"><?php esc_html_e( 'PODCHASER', 'podcast-player' ); ?></span>
+	<span class="sub-item-text" style="letter-spacing: 0.2em; font-size: 13px; color: #767676; font-weight: normal;"><?php esc_html_e( 'PODCHASER', 'podcast-player' ); ?></span>
 </span>

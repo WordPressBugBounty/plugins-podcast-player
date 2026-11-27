@@ -92,6 +92,15 @@ class Feed extends Singleton {
 		// Let's add fixed item in args to be send to front-end script.
 		$args['fixed'] = isset( $mod_data['fixed'] ) ? $mod_data['fixed'] : $args['fixed'];
 
+		/**
+		 * Filters whether Podcasting 2.0 funding links (podcast:funding) are shown.
+		 *
+		 * @param bool  $show Whether to show funding links. Default true unless hide_funding is set.
+		 * @param array $args Podcast player display arguments.
+		 */
+		$show_funding         = empty( $args['hide-funding'] ) && 'no' !== Get_Fn::get_plugin_option( 'show_funding' );
+		$args['hide-funding'] = apply_filters( 'podcast_player_show_funding', $show_funding, $args ) ? 0 : 1;
+
 		// Required item data fields.
 		$data_fields = $this->get_required_data_fields( $args );
 
@@ -127,6 +136,9 @@ class Feed extends Singleton {
 
 		// Add total items in display args.
 		$args['total'] = $totalitems;
+
+		// Show-level funding links (already escaped by the feed data store).
+		$args['funding'] = ! $args['hide-funding'] && ! empty( $feed['funding'] ) && is_array( $feed['funding'] ) ? $feed['funding'] : array();
 
 		// Add all podcast episode categories to display args.
 		$args['categories'] = isset( $feed['categories'] ) ? $feed['categories'] : array();
@@ -228,6 +240,11 @@ class Feed extends Singleton {
 		if ( 'yes' === Get_Fn::get_plugin_option( 'allow_transcripts' ) ) {
 			$default_fields[] = 'transcript';
 			$default_fields[] = 'captions';
+		}
+
+		// Episode funding links show with the episode's text content.
+		if ( empty( $args['hide-content'] ) && empty( $args['hide-funding'] ) ) {
+			$default_fields[] = 'funding';
 		}
 		return array_merge( $default_fields, $conditional );
 	}
@@ -478,6 +495,8 @@ class Feed extends Singleton {
 			'teaser'    => isset( $args['teaser-text'] ) ? esc_html( $args['teaser-text'] ) : '',
 			'title'     => esc_html( str_replace( '&quot;', '&#8221;', $title ) ),
 			'autoplay'  => isset( $args['autoplay'] ) ? esc_html( $args['autoplay'] ) : '',
+			'hdfund'    => ! empty( $args['hide-funding'] ) ? 1 : 0,
+			'funding'   => isset( $args['funding'] ) ? $args['funding'] : array(),
 		);
 
 		/**

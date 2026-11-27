@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  */
 
@@ -30,8 +30,13 @@ $pp_combined = implode( ' ', array_merge( $pp_cats, $pp_tags, $pp_season ) );
 <div id="ppe-<?php echo esc_html( $ppe_id ); ?>" class="episode-list__entry pod-entry" data-search-term="<?php echo esc_attr( strtolower( $item['title'] ) ); ?>" data-cats="<?php echo esc_attr( $pp_combined ); ?>" >
 	<div class="pod-entry__wrapper">
 		<div class="pod-entry__content">
-			<a class="pod-entry__mplay" href="#">
-				<span class="ppjs__offscreen"><?php esc_html_e( 'Episode play icon', 'podcast-player' ); ?></span>
+			<a class="pod-entry__mplay" href="#" role="button">
+				<span class="ppjs__offscreen">
+					<?php
+					/* translators: %s: episode title. Name of the button that plays this episode. */
+					printf( esc_html__( 'Play %s', 'podcast-player' ), esc_html( $item['title'] ) );
+					?>
+				</span>
 				<?php Markup_Fn::the_icon( array( 'icon' => 'pp-play' ) ); ?>
 				<?php Markup_Fn::the_icon( array( 'icon' => 'pp-pause' ) ); ?>
 			</a>

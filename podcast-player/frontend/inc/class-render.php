@@ -475,6 +475,7 @@ class Render {
 						'pod-header__items' => array(
 							'pod-items__title' => 'podcast_title',
 							'pod-items__desc'  => 'podcast_desc',
+							'pod-items__funding' => 'podcast_funding',
 							'pod-items__menu'  => 'podcast_menu',
 						),
 					),
@@ -708,6 +709,63 @@ class Render {
 		$desc = wpautop( wptexturize( str_replace( '&quot;', '&#8221;', $this->info['description'] ) ) );
 
 		return sprintf( '<div class="%s">%s</div>', esc_attr( $classname ), wp_kses_post( $desc ) );
+	}
+
+	/**
+	 * Render the show's funding links (Podcasting 2.0 podcast:funding).
+	 *
+	 * @param string $classname Identifier unique classname.
+	 */
+	public function podcast_funding( $classname ) {
+		if ( $this->args['hide-header'] || ! empty( $this->args['hide-funding'] ) || empty( $this->args['funding'] ) ) {
+			return '';
+		}
+		$links = $this->funding_links( $this->args['funding'] );
+		return $links ? sprintf( '<div class="pp-funding %s">%s</div>', esc_attr( $classname ), $links ) : '';
+	}
+
+	/**
+	 * Funding links markup.
+	 *
+	 * The links come from the feed data store, which already escaped them for
+	 * output (esc_url keys, esc_html labels). Only web links are kept. A link
+	 * shows the podcaster's label from the feed, or the default wording.
+	 *
+	 * @param array  $funding  Link URL => label.
+	 * @param string $fallback Default wording for links without a label (unescaped).
+	 * @return string
+	 */
+	public function funding_links( $funding, $fallback = '' ) {
+		$fallback = $fallback ? $fallback : __( 'Support the show', 'podcast-player' );
+		$markup = '';
+		foreach ( (array) $funding as $url => $label ) {
+			if ( ! preg_match( '#^https?://#i', (string) $url ) ) {
+				continue;
+			}
+			$markup .= sprintf(
+				'<a class="pp-funding__link" href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+				$url,
+				'' !== trim( (string) $label ) ? $label : esc_html( $fallback )
+			);
+		}
+		return $markup;
+	}
+
+	/**
+	 * Funding links for an episode's show notes: its own links, or else the show's.
+	 *
+	 * @param array $item Episode data.
+	 * @return string
+	 */
+	public function episode_funding( $item ) {
+		if ( ! empty( $this->args['hide-funding'] ) || ! empty( $this->args['hide-content'] ) ) {
+			return '';
+		}
+		$own = isset( $item['funding'] ) && is_array( $item['funding'] ) ? array_filter( $item['funding'], 'is_string' ) : array();
+		if ( $own ) {
+			return $this->funding_links( $own, __( 'Support this episode', 'podcast-player' ) );
+		}
+		return $this->funding_links( isset( $this->args['funding'] ) ? $this->args['funding'] : array() );
 	}
 
 	/**

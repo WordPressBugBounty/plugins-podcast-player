@@ -2,6 +2,7 @@ import props from './variables';
 import Podcast from './podcast';
 import Modal from './modal';
 import MediaElem from './mediaelem';
+import { spaceActivatesButtonLinks } from './a11y';
 
 ( $ => {
 
@@ -11,6 +12,7 @@ import MediaElem from './mediaelem';
 	const spodcast = $( '.pp-social-shared' ).first();
 	const settings = window.ppmejsSettings || {};
 	const modal = settings.isPremium ? new Modal() : '';
+	spaceActivatesButtonLinks();
 
 	podcasts.each( function() {
 		const podcast = $(this);

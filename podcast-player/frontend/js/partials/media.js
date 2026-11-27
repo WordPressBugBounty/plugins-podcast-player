@@ -1,5 +1,5 @@
 import props from './variables';
-import { ppString, ensureName, blurIfPointer, syncExpanded } from './a11y';
+import { ppString, ensureName, blurIfPointer, syncExpanded, isKeyboardClick, popupToggle, focusIfPresent, focusInsideOrLost } from './a11y';
 
 class MediaElements {
 
@@ -116,8 +116,12 @@ class MediaElements {
 
 		jQuery(document).on('keyup' + this.eventNamespace, function(event) {
 			if ('Escape' === event.key) {
+				// Focus inside an open popup goes back to its toggle (WCAG 2.4.3).
+				// Every player runs this handler; only the first one finds the popup.
+				const toggle = popupToggle(document.activeElement);
 				jQuery('.toggled-window').removeClass('toggled-window');
 				syncExpanded();
+				if (toggle) focusIfPresent(toggle);
 			}
 		});
 
@@ -135,8 +139,12 @@ class MediaElements {
 
 		this.rateLink.on('click', function(e) {
 			e.preventDefault();
+			// The menu closes after a choice: keyboard focus goes back to its toggle.
+			const toggle = isKeyboardClick(e) ? popupToggle(this) : null;
 			_this.mediaPlayRate.call(_this, this);
+			if (toggle) focusIfPresent(toggle);
 		});
+		this.markPlayRate(props[this.id].playRate || 1);
 		this.podcast.find('.episode-single__close').on('click', this.hidetranscript.bind(this));
 		if (this.msgMedia) {
 			this.msgMedia.addEventListener('loadedmetadata', this.msgcondbtnPauseMedia.bind(this));
@@ -269,6 +277,22 @@ class MediaElements {
 			wrapper.removeClass('toggled-window');
 			syncExpanded();
 		}
+		this.markPlayRate(num);
+	}
+
+	/**
+	 * Mark the current playback speed in the speed menu (aria-current).
+	 *
+	 * @param {number} rate Current playback rate.
+	 */
+	markPlayRate(rate) {
+		this.rateLink.each(function() {
+			if (parseFloat(this.textContent) === parseFloat(rate)) {
+				this.setAttribute('aria-current', 'true');
+			} else {
+				this.removeAttribute('aria-current');
+			}
+		});
 	}
 
 	/**
@@ -329,7 +353,12 @@ class MediaElements {
 	 */
 	hidetranscript() {
 
+		// Focus inside the closing notes (or lost) returns to the link that opened them.
+		const returnFocus = focusInsideOrLost(this.transcript);
+		const trigger = this.transcript.data('ppNotesTrigger');
+		this.transcript.removeData('ppNotesTrigger');
 		this.transcript.slideUp('fast');
+		if (returnFocus && trigger) focusIfPresent(trigger);
 	}
 
 	/**

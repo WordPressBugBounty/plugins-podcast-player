@@ -640,6 +640,41 @@ audio.pp-podcast-episode {
   display: inline-block;
 }
 
+.pp-podcast .pp-funding,
+.pp-modal-window .pp-funding {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.pp-podcast .pp-funding[hidden],
+.pp-modal-window .pp-funding[hidden] {
+  display: none;
+}
+
+.pp-podcast a.pp-funding__link,
+.pp-modal-window a.pp-funding__link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--pp-accent-color, #65b84f);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+}
+
+.pp-podcast a.pp-funding__link:hover, .pp-podcast a.pp-funding__link:focus,
+.pp-modal-window a.pp-funding__link:hover,
+.pp-modal-window a.pp-funding__link:focus {
+  text-decoration: underline;
+}
+
 .episode-list {
   display: none;
 }
@@ -699,14 +734,14 @@ audio.pp-podcast-episode {
 }
 
 .episode-list__search input[type=text]:focus-visible {
-  outline: 2px solid var(--pp-accent-color, #65b84f) !important;
-  outline-offset: -2px;
+  outline: 2px dotted var(--pp-focus-color, #333333) !important;
+  outline-offset: -4px;
 }
 
 @supports not selector(:focus-visible) {
   .episode-list__search input[type=text]:focus {
-    outline: 2px solid var(--pp-accent-color, #65b84f) !important;
-    outline-offset: -2px;
+    outline: 2px dotted var(--pp-focus-color, #333333) !important;
+    outline-offset: -4px;
   }
 }
 
@@ -1301,11 +1336,11 @@ button.episode-list__load-more:hover, button.episode-list__load-more:focus {
   margin: 0 5px;
 }
 
-[dir="ltr"] .ppjs__audio .ppjs__button:first-of-type {
+[dir="ltr"] .ppjs__audio .ppjs__button.ppjs__play-rate-button, [dir="ltr"] .ppjs__audio .ppjs__button:first-of-type:not(.ppjs__playpause-button) {
   margin-left: 0;
 }
 
-[dir="rtl"] .ppjs__audio .ppjs__button:first-of-type {
+[dir="rtl"] .ppjs__audio .ppjs__button.ppjs__play-rate-button, [dir="rtl"] .ppjs__audio .ppjs__button:first-of-type:not(.ppjs__playpause-button) {
   margin-right: 0;
 }
 
@@ -1650,11 +1685,11 @@ button.episode-list__load-more:hover, button.episode-list__load-more:focus {
   margin: 0 5px;
 }
 
-[dir="ltr"] .ppjs__list-reveal .ppjs__button:first-of-type {
+[dir="ltr"] .ppjs__list-reveal .ppjs__button.ppjs__play-rate-button, [dir="ltr"] .ppjs__list-reveal .ppjs__button:first-of-type:not(.ppjs__playpause-button) {
   margin-left: 0;
 }
 
-[dir="rtl"] .ppjs__list-reveal .ppjs__button:first-of-type {
+[dir="rtl"] .ppjs__list-reveal .ppjs__button.ppjs__play-rate-button, [dir="rtl"] .ppjs__list-reveal .ppjs__button:first-of-type:not(.ppjs__playpause-button) {
   margin-right: 0;
 }
 
@@ -2218,6 +2253,12 @@ input.pp-copylink {
   }
 }
 
+.ppjs__control_btns > .ppjs__play-rate-button,
+.ppjs__control_btns > .ppjs__skip-prev-button,
+.ppjs__control_btns > .ppjs__skip-backward-button {
+  order: -1;
+}
+
 .ppjs__img-wrapper {
   width: 100%;
   margin-bottom: 20px;
@@ -2392,13 +2433,13 @@ a.ppjs__episode-excerpt .ppjs__more {
 }
 
 .ppjs__controls input[type=range]:focus-visible {
-  outline: 2px solid var(--pp-accent-color, #65b84f) !important;
+  outline: 2px solid var(--pp-focus-color, #333333) !important;
   outline-offset: 2px;
 }
 
 @supports not selector(:focus-visible) {
   .ppjs__controls input[type=range]:focus {
-    outline: 2px solid var(--pp-accent-color, #65b84f) !important;
+    outline: 2px solid var(--pp-focus-color, #333333) !important;
     outline-offset: 2px;
   }
 }
@@ -3325,6 +3366,100 @@ a.ppjs__episode-excerpt .ppjs__more {
   display: none;
 }
 
+.pp-podcast,
+.pp-modal-window {
+  --pp-focus-color: #333333;
+}
+
+.pp-podcast.light-color,
+.pp-podcast.light-text,
+.pp-modal-window.light-color,
+.ppjs__video {
+  --pp-focus-color: #ffffff;
+}
+
+.pp-podcast[id] :focus-visible,
+.pp-modal-window[id] :focus-visible {
+  outline: 2px dotted var(--pp-focus-color, #333333) !important;
+  outline-offset: -4px !important;
+}
+
+.pp-podcast[id] input[type=range]:focus-visible,
+.pp-modal-window[id] input[type=range]:focus-visible {
+  outline: none !important;
+}
+
+.pp-podcast[id] input[type=range]:focus-visible::-webkit-slider-thumb,
+.pp-modal-window[id] input[type=range]:focus-visible::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  top: -6px;
+  opacity: 1;
+  border: 2px solid var(--pp-focus-color, #333333);
+}
+
+.pp-podcast[id] input[type=range]:focus-visible::-moz-range-thumb,
+.pp-modal-window[id] input[type=range]:focus-visible::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+  border: 2px solid var(--pp-focus-color, #333333);
+}
+
+@supports selector(:has(*)) {
+  .pp-podcast[id] .episode-list__search input:focus-visible,
+  .pp-modal-window[id] .episode-list__search input:focus-visible {
+    outline: none !important;
+  }
+
+  .pp-podcast[id] .episode-list__search:has(input:focus-visible)::after,
+  .pp-modal-window[id] .episode-list__search:has(input:focus-visible)::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border: 2px dotted var(--pp-focus-color, #333333);
+    pointer-events: none;
+  }
+
+  [dir="ltr"] .pp-podcast[id] .episode-list__search:has(input:focus-visible)::after,
+  [dir="ltr"] .pp-modal-window[id] .episode-list__search:has(input:focus-visible)::after {
+    right: 3px;
+    left: -8px;
+  }
+
+  [dir="rtl"] .pp-podcast[id] .episode-list__search:has(input:focus-visible)::after,
+  [dir="rtl"] .pp-modal-window[id] .episode-list__search:has(input:focus-visible)::after {
+    left: 3px;
+    right: -8px;
+  }
+}
+
+@supports selector(:has(*)) {
+  .pp-podcast[id] .pod-entry__title a:focus-visible,
+  .pp-podcast[id] .pod-entry__excerpt a:focus-visible,
+  .pp-modal-window[id] .pod-entry__title a:focus-visible,
+  .pp-modal-window[id] .pod-entry__excerpt a:focus-visible {
+    outline: none !important;
+  }
+
+  .pp-podcast[id] .pod-entry:has(.pod-entry__title a:focus-visible),
+  .pp-podcast[id] .pod-entry:has(.pod-entry__excerpt a:focus-visible),
+  .pp-modal-window[id] .pod-entry:has(.pod-entry__title a:focus-visible),
+  .pp-modal-window[id] .pod-entry:has(.pod-entry__excerpt a:focus-visible) {
+    outline: 2px dotted var(--pp-focus-color, #333333) !important;
+    outline-offset: -2px !important;
+  }
+}
+
+.pp-podcast[id] .pod-entry__play:focus-visible {
+  outline-color: #ffffff !important;
+}
+
+.pp-podcast[id].light-accent:is(.lv3, .lv4, .gv2) .pod-entry__play:focus-visible {
+  outline-color: #333333 !important;
+}
+
 @media only screen and (min-width: 450px){
   .wide-player .pod-content {
     font-size: 16px;
@@ -3975,6 +4110,10 @@ a.ppjs__episode-excerpt .ppjs__more {
   .modern.wide-player.single-audio .pod-launch a.subscribe-item, .modern.wide-player.single-episode .pod-launch a.subscribe-item {
     border-width: 0;
   }
+
+  .pp-podcast[id].modern.wide-player .ppjs__audio .ppjs__playpause-button > button:focus-visible {
+    outline-offset: 3px !important;
+  }
 }
 
 @media only screen and (min-width: 640px){
@@ -4348,5 +4487,39 @@ a.ppjs__episode-excerpt .ppjs__more {
   .pp-podcast.light-text.postview[id^=pp-podcast-] .ppjs__head-container .head-wrapper,
   .inline-view.light-color .ppjs__head-container .head-wrapper {
     border-color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+@media (forced-colors: active){
+  .ppjs__controls input[type=range] {
+    forced-color-adjust: none;
+  }
+
+  [dir="ltr"] .ppjs__controls input[type=range]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, Highlight 0%, Highlight var(--pp-progress-value, 0%), GrayText var(--pp-progress-value, 0%), GrayText 100%) !important;
+  }
+
+  [dir="rtl"] .ppjs__controls input[type=range]::-webkit-slider-runnable-track {
+    background: linear-gradient(to left, Highlight 0%, Highlight var(--pp-progress-value, 0%), GrayText var(--pp-progress-value, 0%), GrayText 100%) !important;
+  }
+
+  [dir="ltr"] .ppjs__controls input[type=range]::-moz-range-track {
+    background: linear-gradient(to right, Highlight 0%, Highlight var(--pp-progress-value, 0%), GrayText var(--pp-progress-value, 0%), GrayText 100%) !important;
+  }
+
+  [dir="rtl"] .ppjs__controls input[type=range]::-moz-range-track {
+    background: linear-gradient(to left, Highlight 0%, Highlight var(--pp-progress-value, 0%), GrayText var(--pp-progress-value, 0%), GrayText 100%) !important;
+  }
+
+  .ppjs__controls input[type=range]::-webkit-slider-thumb {
+    opacity: 1;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .ppjs__controls input[type=range]::-moz-range-thumb {
+    opacity: 1;
+    background: Highlight;
+    border-color: Highlight;
   }
 }

@@ -73,6 +73,7 @@ const EXPANDABLE = [
 		},
 	},
 	{ selector: '.pod-launch__info', isOpen: (btn) => btn.classList.contains('toggled-on') },
+	{ selector: '.pp-text-aux-btn', isOpen: (btn) => btn.classList.contains('toggled') },
 ];
 
 /**
@@ -92,4 +93,118 @@ function syncExpanded() {
 	});
 }
 
-export { ppString, ensureName, blurIfPointer, syncExpanded };
+/**
+ * Whether a click came from the keyboard (Enter/Space on a control): such
+ * clicks have no pointer, so their detail is 0.
+ *
+ * @param {Event|jQuery.Event} event Click event (may be undefined).
+ * @return {boolean}
+ */
+function isKeyboardClick(event) {
+	if (!event) return false;
+	const detail = event.detail || (event.originalEvent && event.originalEvent.detail) || 0;
+	return 0 === detail;
+}
+
+/**
+ * The toggle button of the popup (speed, share or subscribe menu) that holds
+ * an element, or null. Popups are marked open with the .toggled-window class.
+ *
+ * @param {Element} el Element inside a popup (usually document.activeElement).
+ * @return {Element|null}
+ */
+function popupToggle(el) {
+	const popup = el && el.closest ? el.closest('.toggled-window') : null;
+	if (!popup) return null;
+	return popup.querySelector('.pod-items__menu-open') || popup.querySelector(':scope > button');
+}
+
+/**
+ * Move focus to an element if it is still in the page and visible.
+ *
+ * @param {Element|jQuery} target Element to focus.
+ * @return {boolean} Whether focus moved.
+ */
+function focusIfPresent(target) {
+	const el = target && target.jquery ? target[0] : target;
+	if (!el || !document.contains(el) || !el.getClientRects().length) return false;
+	el.focus();
+	return document.activeElement === el;
+}
+
+/**
+ * Whether keyboard focus is inside an element, or has been lost to the page body.
+ *
+ * @param {Element|jQuery} container Element to test.
+ * @return {boolean}
+ */
+function focusInsideOrLost(container) {
+	const el = container && container.jquery ? container[0] : container;
+	const active = document.activeElement;
+	return !active || active === document.body || (!!el && el.contains(active));
+}
+
+/**
+ * Keys for elements that act as buttons (role="button") but are not <button>s: Space activates
+ * links and other elements, Enter activates non-links (links handle Enter themselves).
+ * Registered once for the whole page; only elements inside a player are affected.
+ */
+let spaceListening = false;
+function spaceActivatesButtonLinks() {
+	if (spaceListening) return;
+	spaceListening = true;
+	document.addEventListener('keydown', (event) => {
+		if ((' ' !== event.key && 'Enter' !== event.key) || event.defaultPrevented || event.repeat) return;
+		const el = event.target;
+		if (!el || !el.matches || !el.matches('[role="button"]:not(button)')) return;
+		if ('Enter' === event.key && el.matches('a[href]')) return;
+		if (!el.closest('.pp-podcast, .pp-modal-window')) return;
+		event.preventDefault();
+		el.click();
+	});
+}
+
+/**
+ * "Play <title>" for a play button, from an episode title that may hold HTML entities.
+ *
+ * @param {string} title Episode title (HTML).
+ * @return {string} Plain text, to set with textContent.
+ */
+function episodePlayLabel(title) {
+	const text = jQuery('<div />').html(title || '').text().trim();
+	return ppString('playEpisode', 'Play %s').replace('%s', text);
+}
+
+/**
+ * Keyboard-focusable elements inside a container that are currently shown.
+ *
+ * @param {Element|jQuery} container Element to search.
+ * @return {Element[]}
+ */
+function focusableIn(container) {
+	const el = container && container.jquery ? container[0] : container;
+	if (!el) return [];
+	const selector = 'a[href], button, input, select, textarea, [tabindex]';
+	return Array.from(el.querySelectorAll(selector)).filter((node) => {
+		if (node.disabled || node.tabIndex < 0) return false;
+		if (!node.getClientRects().length) return false;
+		return 'hidden' !== getComputedStyle(node).visibility;
+	});
+}
+
+/**
+ * Name a Modern list row's play button after its episode ("Play <title>"), so each row's
+ * button has its own name. Rows rendered by PHP already have it (entry-modern.php 1.0.1);
+ * rows cloned in JS (load more, search results) start with the first row's name.
+ *
+ * @param {jQuery} entry A .pod-entry row.
+ */
+function nameEpisodePlay(entry) {
+	if (!entry || !entry.find) return;
+	const title = entry.find('.pod-entry__title').first().text().trim();
+	const label = entry.find('.pod-entry__mplay .ppjs__offscreen').first();
+	if (!title || !label.length) return;
+	label.text(ppString('playEpisode', 'Play %s').replace('%s', title));
+}
+
+export { ppString, ensureName, blurIfPointer, syncExpanded, isKeyboardClick, popupToggle, focusIfPresent, focusInsideOrLost, spaceActivatesButtonLinks, focusableIn, nameEpisodePlay, episodePlayLabel };

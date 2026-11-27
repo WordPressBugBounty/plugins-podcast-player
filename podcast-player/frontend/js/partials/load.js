@@ -1,4 +1,5 @@
 import props from './variables';
+import { nameEpisodePlay, episodePlayLabel } from './a11y';
 
 class LoadmoreEpisodes {
 
@@ -130,7 +131,7 @@ class LoadmoreEpisodes {
 				const pseason = season ? season : '';
 				let alltax = cats + ' ' + ptags + ' ' + pseason;
 				let linkMarkup = jQuery('<a />', { href: link, class: epititle }).html( title );
-				let excerptLink = jQuery('<a />', { href: link, class: epititle }).html( '[...]' );
+				let excerptLink = jQuery('<a />', { href: link, class: epititle, tabindex: '-1', 'aria-hidden': 'true' }).html( '[...]' );
 				let titleMarkup = jQuery('<div />', { class: 'pod-entry__title' }).html( linkMarkup );
 				let dateMarkup = jQuery('<div />', { class: 'pod-entry__date' }).text( date );
 				let authorMarkup = jQuery('<div />', { class: 'pod-entry__author' }).html( author );
@@ -141,7 +142,7 @@ class LoadmoreEpisodes {
 					const style = details.args.display;
 					const hideFeatured = 0 != details.args.hdfeat;
 					const fullText = description ? jQuery(description).text() : '';
-					const pplay = jQuery('<div />', { class: 'pod-entry__play' }).html( this.settings.ppPlayCircle + this.settings.ppPauseBtn );
+					const pplay = jQuery('<div />', { class: 'pod-entry__play', role: 'button', tabindex: '0' }).html( this.settings.ppPlayCircle + this.settings.ppPauseBtn ).prepend( jQuery('<span />', { class: 'ppjs__offscreen' }).text( episodePlayLabel( title ) ) );
 					let imgMarkup, eHtml = '';
 					if (style && this.isStyleSupport(style, 'playbtn')) {
 						imgMarkup = '';
@@ -187,6 +188,7 @@ class LoadmoreEpisodes {
 					markup.attr( 'data-cats', alltax.trim() )
 					markup.find('.pod-entry__title').replaceWith( titleMarkup );
 					markup.find('.pp-entry__mpost').attr( 'href', link );
+					nameEpisodePlay(markup);
 				} else {
 					markup = this.episodes.find('.episode-list__entry').first().clone();
 					markup.removeClass('activeEpisode media-playing');

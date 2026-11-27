@@ -4,7 +4,7 @@ Tags: podcast, podcasting, rss feed, feed to audio, podcaster
 Requires at least: 4.9
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 8.3.9
+Stable tag: 8.4.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,26 @@ Podcast player plugin (on its own) does not create and save any cookies and does
 5. Podcast player on large size container
 
 ==Changelog ==
+= 8.4.0 =
+* New: Podcasting 2.0 funding links (podcast:funding). The podcast's links appear in the podcast information and an episode's own links in its show notes, with the podcaster's text from the feed, or "Support the show" / "Support this episode" when the feed has none. Turn them off for the whole site in Settings > Design > "Show funding links", for one player with the shortcode option hide_funding="true", or with the podcast_player_show_funding filter.
+* Improvement: Feeds that declare the Podcasting 2.0 namespace with its original address (github.com/Podcastindex-org/podcast-namespace) now have their transcripts, chapters, alternate enclosures and funding links read. Existing episodes keep their media and IDs.
+* Accessibility: Every player control now shows a clear keyboard focus indicator: a 2px dotted ring just inside the control, in the player's text colour, so it stands out on light and dark players. This includes subscribe buttons, the season filter, the search box and the Play button. Episode titles mark their whole row, and the seek bar enlarges its handle instead of ringing the whole bar. Mouse use looks the same as before.
+* Accessibility: Play/pause is now the first control keyboard users reach in every player. The controls look and sit exactly as before.
+* Accessibility: The sticky player's episode text window (All Episodes / Shownotes) works from the keyboard: its tabs take Enter, Space and the arrow keys, opening it moves focus to the selected tab, and Escape closes it and returns focus to its button.
+* Accessibility: While the episode window of list and grid styles covers the page, it is announced as a dialog and Tab stays inside it. Closing it, with the keyboard or the mouse, returns focus to the episode link.
+* Accessibility: Each episode's play button is named after its episode ("Play <episode title>") and is announced as a button. In the list and grid styles it can now be reached and pressed with the keyboard (Enter or Space). The "[...]" link next to an excerpt, which opens the same episode as its title, is no longer a separate Tab stop.
+* Accessibility: Modern show notes take focus when they open, however they were opened, and Escape closes them.
+* Accessibility: In the list and grid styles, the sticky player now sits right after the playing episode for keyboard users: Tab from that episode goes into the sticky player's controls, and Tab from its last control continues with the next episode (Shift+Tab the other way). Screen readers announce the sticky player as a region named "Now playing: <podcast>".
+* Bug Fix: Moving into the episode search box with the keyboard no longer starts an empty search (which showed the clear button and hid Load More).
+* Improvement: The captions strip above the sticky player stays hidden until its first caption is ready, instead of showing empty while the audio or captions load.
+* Accessibility: Escape closes the speed, share and subscribe menus and returns keyboard focus to their button. Choosing a speed returns focus too, and the current speed is announced to screen readers.
+* Accessibility: Opening the podcast information or an episode's show notes from the keyboard moves focus into them, and closing them returns focus to where it was. The episode window of list and grid styles returns focus to the episode link when it closes.
+* Accessibility: The Amazon Music subscribe button now has an accessible name ("Listen On Amazon Music").
+* Accessibility: The sticky player no longer hides focused page content behind it (WCAG 2.4.11).
+* Accessibility: The seek bar stays visible in Windows high contrast (forced colours) mode.
+* Accessibility: The Podchaser subscribe button's text is a little darker, to meet the 4.5:1 text contrast minimum.
+* Template update: subscribe/amazon.php, subscribe/podchaser.php, episode/single.php and list/entry-modern.php (all 1.0.1), and misc/js/controls.php (1.0.2). Overridden copies keep working; update them to get the new markup.
+
 = 8.3.9 =
 * Accessibility: The footer SVG icon sprite is now hidden from assistive technology (aria-hidden, focusable="false").
 * Accessibility: The seek slider now has an accessible name ("Playback position") and announces its position as readable time, e.g. "03:12 of 45:00".

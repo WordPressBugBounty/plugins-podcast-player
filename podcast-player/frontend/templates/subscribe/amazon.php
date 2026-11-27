@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  */
 
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 ?>
 <span class="pp-amazon-subscribe-btn">
-	<span class="sub-text"><span class="sub-listen-text"><?php esc_html_e( 'Listen On', 'podcast-player' ); ?></span></span>
+	<span class="sub-text"><span class="sub-listen-text"><?php esc_html_e( 'Listen On', 'podcast-player' ); ?></span> <span class="ppjs__offscreen"><?php esc_html_e( 'Amazon Music', 'podcast-player' ); ?></span></span>
 	<span class="pp-amazon-subscribe-icon">
 		<?php
 		Markup_Fn::the_icon( array( 'icon' => 'pp-amazon' ) );

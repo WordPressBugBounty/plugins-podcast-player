@@ -228,6 +228,14 @@ class ItemData extends StoreBase {
 	protected $chapters;
 
 	/**
+	 * Holds the episode's own funding links (Podcasting 2.0 podcast:funding).
+	 *
+	 * @access protected
+	 * @var    array
+	 */
+	protected $funding;
+
+	/**
 	 * Get escape functions.
 	 *
 	 * @since 1.0.0
@@ -258,6 +266,7 @@ class ItemData extends StoreBase {
 			'transcript'      => 'transcript',
 			'captions'        => 'captions',
 			'chapters'        => 'arrUrlStr',
+			'funding'         => 'arrUrlStr',
 		);
 	}
 

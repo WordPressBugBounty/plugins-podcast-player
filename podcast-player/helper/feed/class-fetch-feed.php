@@ -107,6 +107,18 @@ class Fetch_Feed {
 	private $item_podcast;
 
 	/**
+	 * Podcasting 2.0 namespace URI declared by the current feed.
+	 *
+	 * Most feeds use https://podcastindex.org/namespace/1.0; some (the Podcasting
+	 * 2.0 show's own feed among them) still declare the namespace's original
+	 * GitHub URI. Both mean the same namespace.
+	 *
+	 * @access private
+	 * @var    string
+	 */
+	private $podcast_ns = 'https://podcastindex.org/namespace/1.0';
+
+	/**
 	 * Holds ID of current podcast item.
 	 *
 	 * @since  6.5.0
@@ -237,10 +249,30 @@ class Fetch_Feed {
 		$this->feed    = $xml_data->channel;
 		$this->itunes  = $this->feed->children( 'http://www.itunes.com/dtds/podcast-1.0.dtd' );
 		$this->atom    = $this->feed->children( 'http://www.w3.org/2005/Atom' );
-		$this->podcast = $this->feed->children( 'https://podcastindex.org/namespace/1.0' );
+		$this->podcast_ns = $this->get_podcast_namespace( $xml_data );
+		$this->podcast    = $this->feed->children( $this->podcast_ns );
 
 		$this->etag          = wp_remote_retrieve_header( $this->response, 'etag' );
 		$this->last_modified = wp_remote_retrieve_header( $this->response, 'last-modified' );
+	}
+
+	/**
+	 * Get the Podcasting 2.0 namespace URI declared by the feed.
+	 *
+	 * The current URI wins; the original GitHub URI is used only when the feed
+	 * declares it and not the current one.
+	 *
+	 * @param \SimpleXMLElement $xml_data Parsed feed document.
+	 * @return string
+	 */
+	private function get_podcast_namespace( $xml_data ) {
+		$current    = 'https://podcastindex.org/namespace/1.0';
+		$original   = 'https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md';
+		$namespaces = method_exists( $xml_data, 'getDocNamespaces' ) ? (array) $xml_data->getDocNamespaces( true ) : array();
+		if ( ! in_array( $current, $namespaces, true ) && in_array( $original, $namespaces, true ) ) {
+			return $original;
+		}
+		return $current;
 	}
 
 	/**
@@ -488,7 +520,7 @@ class Fetch_Feed {
 				$this->item         = $item;
 				$this->item_tunes   = $item->children( 'http://www.itunes.com/dtds/podcast-1.0.dtd' );
 				$this->item_atom    = $item->children( 'http://www.w3.org/2005/Atom' );
-				$this->item_podcast = $item->children( 'https://podcastindex.org/namespace/1.0' );
+				$this->item_podcast = $item->children( $this->podcast_ns );
 				$data               = $this->get_item_data();
 				if ( $data ) {
 					$item_key            = $this->get_item_storage_key( $nitems, $data );
@@ -574,6 +606,7 @@ class Fetch_Feed {
 		$item->set( 'episodetype', $this->get_item_episodetype() );
 		$item->set( 'transcript', $this->get_episode_transcript() );
 		$item->set( 'chapters', $this->get_episode_chapters() );
+		$item->set( 'funding', $this->get_funding_links( $this->item_podcast ) );
 		return $item;
 	}
 
@@ -719,7 +752,7 @@ class Fetch_Feed {
 
 			$attrs       = $alternate->attributes();
 			$type        = isset( $attrs->type ) ? sanitize_text_field( (string) $attrs->type ) : '';
-			$alt_sources = $alternate->children( 'https://podcastindex.org/namespace/1.0' )->source;
+			$alt_sources = $alternate->children( $this->podcast_ns )->source;
 
 			if ( ! Validation_Fn::is_iterable( $alt_sources ) ) {
 				$alt_sources = isset( $alternate->source ) ? $alternate->source : false;
@@ -1445,8 +1478,18 @@ class Fetch_Feed {
 	 * @since 7.4.0
 	 */
 	private function get_feed_funding() {
+		return $this->get_funding_links( $this->podcast );
+	}
+
+	/**
+	 * Podcasting 2.0 funding links (podcast:funding) of the channel or an item.
+	 *
+	 * @param \SimpleXMLElement|null $ns_children Children in the podcast namespace.
+	 * @return array Link URL => label (the label may be empty).
+	 */
+	private function get_funding_links( $ns_children ) {
 		$funding_arr = array();
-		$fundings = $this->podcast && isset( $this->podcast->funding ) ? $this->podcast->funding : false;
+		$fundings = $ns_children && isset( $ns_children->funding ) ? $ns_children->funding : false;
 		if ( $fundings && Validation_Fn::is_iterable( $fundings ) ) {
 			foreach ( $fundings as $funding ) {
 				if ( ! method_exists( $funding, 'attributes' ) ) {

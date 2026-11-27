@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.1
+ * @version 1.0.2
  * @since   1.0.0
  */
 
@@ -35,6 +35,19 @@ use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 </div>
 <div class="ppjs__secondary-controls">
 	<div class="ppjs__control_btns">
+		<?php // Play/pause comes first, so it is the first control keyboard users reach; CSS keeps the visual order. ?>
+		<div class="ppjs__button ppjs__playpause-button">
+			<button type="button">
+				<span class="ppjs__offscreen">
+					<?php esc_html_e( 'Play Pause', 'podcast-player' ); ?>
+				</span>
+				<?php
+				Markup_Fn::the_icon( array( 'icon' => 'pp-play' ) );
+				Markup_Fn::the_icon( array( 'icon' => 'pp-pause' ) );
+				Markup_Fn::the_icon( array( 'icon' => 'pp-refresh' ) );
+				?>
+			</button>
+		</div>
 		<div class="ppjs__button ppjs__play-rate-button">
 			<button type="button">
 				<span class="ppjs__offscreen">
@@ -67,18 +80,6 @@ use Podcast_Player\Helper\Functions\Markup as Markup_Fn;
 					<?php esc_html_e( 'Skip Backward', 'podcast-player' ); ?>
 				</span>
 				<?php Markup_Fn::the_icon( array( 'icon' => 'pp-rotate-ccw' ) ); ?>
-			</button>
-		</div>
-		<div class="ppjs__button ppjs__playpause-button">
-			<button type="button">
-				<span class="ppjs__offscreen">
-					<?php esc_html_e( 'Play Pause', 'podcast-player' ); ?>
-				</span>
-				<?php
-				Markup_Fn::the_icon( array( 'icon' => 'pp-play' ) );
-				Markup_Fn::the_icon( array( 'icon' => 'pp-pause' ) );
-				Markup_Fn::the_icon( array( 'icon' => 'pp-refresh' ) );
-				?>
 			</button>
 		</div>
 		<div class="ppjs__button ppjs__jump-forward-button">

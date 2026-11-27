@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: podcast player 8.3.9\n"
+"Project-Id-Version: podcast player 8.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/podcast-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T01:08:21+05:30\n"
+"POT-Creation-Date: 2026-11-25T14:18:59+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: podcast-player\n"
@@ -389,23 +389,23 @@ msgid "Home"
 msgstr ""
 
 #: backend/admin/class-options.php:364
-#: backend/admin/class-options.php:550
+#: backend/admin/class-options.php:559
 msgid "Shortcode"
 msgstr ""
 
 #: backend/admin/class-options.php:367
-#: backend/admin/class-options.php:551
+#: backend/admin/class-options.php:560
 #: backend/inc/class-misc.php:51
 msgid "Settings"
 msgstr ""
 
 #: backend/admin/class-options.php:374
-#: backend/admin/class-options.php:555
+#: backend/admin/class-options.php:564
 msgid "Toolkit"
 msgstr ""
 
 #: backend/admin/class-options.php:379
-#: backend/admin/class-options.php:557
+#: backend/admin/class-options.php:566
 #: backend/admin/templates/help.php:132
 msgid "Help & Support"
 msgstr ""
@@ -516,43 +516,51 @@ msgid "Framework 7 Icons"
 msgstr ""
 
 #: backend/admin/class-options.php:493
-msgid "Protect Podcast Data from Exposure"
+msgid "Show funding links"
 msgstr ""
 
 #: backend/admin/class-options.php:495
-msgid "Hide sensitive podcast details, such as feed and audio URLs, from the front-end page source when possible."
+msgid "Show the podcaster's support links from the feed (Podcasting 2.0 funding) in the podcast information and in episode show notes."
 msgstr ""
 
 #: backend/admin/class-options.php:502
-msgid "Episode date timezone"
+msgid "Protect Podcast Data from Exposure"
 msgstr ""
 
 #: backend/admin/class-options.php:504
+msgid "Hide sensitive podcast details, such as feed and audio URLs, from the front-end page source when possible."
+msgstr ""
+
+#: backend/admin/class-options.php:511
+msgid "Episode date timezone"
+msgstr ""
+
+#: backend/admin/class-options.php:513
 msgid "Choose which timezone Podcast Player should use when showing episode dates."
 msgstr ""
 
-#: backend/admin/class-options.php:508
+#: backend/admin/class-options.php:517
 msgid "GMT/ UTC Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:509
+#: backend/admin/class-options.php:518
 msgid "Website Local Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:510
+#: backend/admin/class-options.php:519
 msgid "Feed Data Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:520
+#: backend/admin/class-options.php:529
 msgid "Show helpful Pro Tips"
 msgstr ""
 
-#: backend/admin/class-options.php:522
+#: backend/admin/class-options.php:531
 msgid "Keep this on to see occasional podcast-specific tips for layouts, search, filters, and episode importing. Turn it off if you prefer a quieter dashboard."
 msgstr ""
 
-#: backend/admin/class-options.php:541
-#: backend/admin/class-options.php:542
+#: backend/admin/class-options.php:550
+#: backend/admin/class-options.php:551
 #: backend/admin/templates/main.php:87
 #: backend/inc/class-widget.php:148
 #: integration/class-elementor-widget.php:17
@@ -560,180 +568,180 @@ msgstr ""
 msgid "Podcast Player"
 msgstr ""
 
-#: backend/admin/class-options.php:558
+#: backend/admin/class-options.php:567
 msgid "Other Products"
 msgstr ""
 
-#: backend/admin/class-options.php:790
+#: backend/admin/class-options.php:799
 msgid "Working on it..."
 msgstr ""
 
-#: backend/admin/class-options.php:791
+#: backend/admin/class-options.php:800
 msgid "Choose a podcast first."
 msgstr ""
 
-#: backend/admin/class-options.php:792
+#: backend/admin/class-options.php:801
 msgid "Enter a valid source URL first."
 msgstr ""
 
-#: backend/admin/class-options.php:793
+#: backend/admin/class-options.php:802
 msgid "Edit Title"
 msgstr ""
 
-#: backend/admin/class-options.php:794
+#: backend/admin/class-options.php:803
 msgid "Edit Author"
 msgstr ""
 
-#: backend/admin/class-options.php:795
+#: backend/admin/class-options.php:804
 msgid "Add/ Edit Season"
 msgstr ""
 
-#: backend/admin/class-options.php:796
+#: backend/admin/class-options.php:805
 msgid "Add/ Edit categories"
 msgstr ""
 
-#: backend/admin/class-options.php:797
+#: backend/admin/class-options.php:806
 msgid "Add/ Edit Custom Featured Image"
 msgstr ""
 
-#: backend/admin/class-options.php:798
+#: backend/admin/class-options.php:807
 msgid "Comma separated episode categories"
 msgstr ""
 
-#: backend/admin/class-options.php:799
+#: backend/admin/class-options.php:808
 msgid "Save Changes"
 msgstr ""
 
-#: backend/admin/class-options.php:800
+#: backend/admin/class-options.php:809
 msgid "+ Add"
 msgstr ""
 
-#: backend/admin/class-options.php:801
+#: backend/admin/class-options.php:810
 msgid "Select All"
 msgstr ""
 
-#: backend/admin/class-options.php:802
+#: backend/admin/class-options.php:811
 msgid "Unselect All"
 msgstr ""
 
-#: backend/admin/class-options.php:803
+#: backend/admin/class-options.php:812
 msgid "Inverse Selection"
 msgstr ""
 
-#: backend/admin/class-options.php:804
+#: backend/admin/class-options.php:813
 msgid "Import Aborted"
 msgstr ""
 
-#: backend/admin/class-options.php:805
+#: backend/admin/class-options.php:814
 msgid "Aborting Import"
 msgstr ""
 
-#: backend/admin/class-options.php:806
+#: backend/admin/class-options.php:815
 msgid "No changes to save."
 msgstr ""
 
-#: backend/admin/class-options.php:807
+#: backend/admin/class-options.php:816
 msgid "Load More Episodes"
 msgstr ""
 
-#: backend/admin/class-options.php:808
+#: backend/admin/class-options.php:817
 msgid "Remove Custom Image"
 msgstr ""
 
-#: backend/admin/class-options.php:809
+#: backend/admin/class-options.php:818
 msgid "Upload Custom Image"
 msgstr ""
 
-#: backend/admin/class-options.php:810
-#: backend/admin/class-options.php:812
+#: backend/admin/class-options.php:819
+#: backend/admin/class-options.php:821
 #: backend/inc/class-loader.php:70
 #: backend/inc/class-loader.php:72
 msgid "Set Image"
 msgstr ""
 
-#: backend/admin/class-options.php:811
+#: backend/admin/class-options.php:820
 #: backend/inc/class-loader.php:71
 msgid "Select"
 msgstr ""
 
-#: backend/admin/class-options.php:813
+#: backend/admin/class-options.php:822
 msgid "Fetching Apple Podcast ID"
 msgstr ""
 
-#: backend/admin/class-options.php:814
+#: backend/admin/class-options.php:823
 msgid "Looking for apple podcast reviews in"
 msgstr ""
 
-#: backend/admin/class-options.php:815
+#: backend/admin/class-options.php:824
 msgid "Deleting Podcast Reviews"
 msgstr ""
 
-#: backend/admin/class-options.php:816
+#: backend/admin/class-options.php:825
 msgid "Podcast reviews deleted."
 msgstr ""
 
-#: backend/admin/class-options.php:881
+#: backend/admin/class-options.php:890
 msgid "Invalid feed key provided."
 msgstr ""
 
-#: backend/admin/class-options.php:897
-#: frontend/inc/class-feed.php:168
+#: backend/admin/class-options.php:906
+#: frontend/inc/class-feed.php:180
 msgid "RSS Error:"
 msgstr ""
 
-#: backend/admin/class-options.php:899
+#: backend/admin/class-options.php:908
 msgid "Podcast data refreshed."
 msgstr ""
 
-#: backend/admin/class-options.php:911
+#: backend/admin/class-options.php:920
 msgid "Podcast data deleted."
 msgstr ""
 
-#: backend/admin/class-options.php:914
+#: backend/admin/class-options.php:923
 msgid "Unexpected user input."
 msgstr ""
 
-#: backend/admin/class-options.php:945
+#: backend/admin/class-options.php:954
 msgid "Invalid source URL provided."
 msgstr ""
 
-#: backend/admin/class-options.php:953
+#: backend/admin/class-options.php:962
 msgid "Valid Podcast Key Not Available."
 msgstr ""
 
-#: backend/admin/class-options.php:965
+#: backend/admin/class-options.php:974
 msgid "Source URL does not contain valid feed data."
 msgstr ""
 
-#: backend/admin/class-options.php:995
+#: backend/admin/class-options.php:1004
 msgid "Podcast records merged and the source URL was saved."
 msgstr ""
 
-#: backend/admin/class-options.php:999
+#: backend/admin/class-options.php:1008
 msgid "The matching podcast record must update its episode identity before the source can be merged."
 msgstr ""
 
-#: backend/admin/class-options.php:1003
+#: backend/admin/class-options.php:1012
 msgid "Unable to merge the matching podcast records."
 msgstr ""
 
-#: backend/admin/class-options.php:1012
+#: backend/admin/class-options.php:1021
 msgid "Unable to update source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1019
+#: backend/admin/class-options.php:1028
 msgid "Source URL saved. Existing players can keep using this podcast entry."
 msgstr ""
 
-#: backend/admin/class-options.php:1037
+#: backend/admin/class-options.php:1046
 msgid "Choose a valid podcast before removing the source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1048
+#: backend/admin/class-options.php:1057
 msgid "Unable to delete source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1055
+#: backend/admin/class-options.php:1064
 msgid "Source URL removed from this podcast."
 msgstr ""
 
@@ -743,33 +751,33 @@ msgstr ""
 
 #: backend/admin/class-shortcodegen.php:116
 #: backend/inc/class-block.php:239
-#: backend/inc/class-shortcode.php:298
+#: backend/inc/class-shortcode.php:301
 #: backend/inc/class-widget.php:101
-#: frontend/inc/class-display.php:192
+#: frontend/inc/class-display.php:193
 msgid "Episode will play after this message."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:148
 #: backend/inc/class-block.php:251
-#: backend/inc/class-shortcode.php:328
+#: backend/inc/class-shortcode.php:331
 #: backend/inc/class-widget.php:133
-#: frontend/inc/class-display.php:195
+#: frontend/inc/class-display.php:196
 msgid "Are you enjoying this episode?"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:149
 #: backend/inc/class-block.php:255
-#: backend/inc/class-shortcode.php:329
+#: backend/inc/class-shortcode.php:332
 #: backend/inc/class-widget.php:134
-#: frontend/inc/class-display.php:196
+#: frontend/inc/class-display.php:197
 msgid "Thanks for your feedback."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:151
 #: backend/inc/class-block.php:263
-#: backend/inc/class-shortcode.php:331
+#: backend/inc/class-shortcode.php:334
 #: backend/inc/class-widget.php:136
-#: frontend/inc/class-display.php:198
+#: frontend/inc/class-display.php:199
 msgid "Sorry you did not like it. Please share your feedback to help us improve."
 msgstr ""
 
@@ -1688,22 +1696,22 @@ msgstr ""
 msgid "Get Pro"
 msgstr ""
 
-#: backend/inc/class-shortcode.php:348
-#: backend/inc/class-shortcode.php:426
-#: backend/inc/class-shortcode.php:459
+#: backend/inc/class-shortcode.php:351
+#: backend/inc/class-shortcode.php:429
+#: backend/inc/class-shortcode.php:462
 msgid "Invalid data provided"
 msgstr ""
 
-#: backend/inc/class-shortcode.php:397
-#: backend/inc/class-shortcode.php:490
+#: backend/inc/class-shortcode.php:400
+#: backend/inc/class-shortcode.php:493
 msgid "Shortcode data not provided correctly."
 msgstr ""
 
-#: backend/inc/class-shortcode.php:409
+#: backend/inc/class-shortcode.php:412
 msgid "Shortcode created successfully."
 msgstr ""
 
-#: backend/inc/class-shortcode.php:498
+#: backend/inc/class-shortcode.php:501
 msgid "Shortcode updated successfully."
 msgstr ""
 
@@ -1855,8 +1863,8 @@ msgstr ""
 msgid "Podcast fetch class does not exist."
 msgstr ""
 
-#: frontend/inc/class-feed.php:527
-#: frontend/inc/class-feed.php:592
+#: frontend/inc/class-feed.php:546
+#: frontend/inc/class-feed.php:611
 msgid "Invalid request payload."
 msgstr ""
 
@@ -1900,7 +1908,7 @@ msgstr ""
 
 #: frontend/inc/class-loader.php:435
 #: frontend/templates/misc/buttons/playpause.php:27
-#: frontend/templates/misc/js/controls.php:75
+#: frontend/templates/misc/js/controls.php:42
 msgid "Play Pause"
 msgstr ""
 
@@ -1913,7 +1921,7 @@ msgid "Exit fullscreen"
 msgstr ""
 
 #: frontend/inc/class-loader.php:438
-#: frontend/templates/misc/js/controls.php:157
+#: frontend/templates/misc/js/controls.php:158
 #: frontend/templates/misc/js/vshare.php:76
 msgid "Episode link"
 msgstr ""
@@ -1934,15 +1942,50 @@ msgstr ""
 msgid "I do not like this episode"
 msgstr ""
 
-#: frontend/inc/class-loader.php:533
+#. translators: %s: episode title. Name of the button that plays this episode.
+#: frontend/inc/class-loader.php:444
+#: frontend/templates/list/entry-modern.php:37
+#, php-format
+msgid "Play %s"
+msgstr ""
+
+#. translators: %s: podcast title. Name of the sticky player for screen readers.
+#: frontend/inc/class-loader.php:446
+#, php-format
+msgid "Now playing: %s"
+msgstr ""
+
+#: frontend/inc/class-loader.php:447
+msgid "Podcast player"
+msgstr ""
+
+#: frontend/inc/class-loader.php:449
+msgid "Episode player"
+msgstr ""
+
+#: frontend/inc/class-loader.php:451
+msgid "Episode text"
+msgstr ""
+
+#: frontend/inc/class-loader.php:453
+#: frontend/inc/class-render.php:739
+msgid "Support the show"
+msgstr ""
+
+#: frontend/inc/class-loader.php:454
+#: frontend/inc/class-render.php:766
+msgid "Support this episode"
+msgstr ""
+
+#: frontend/inc/class-loader.php:545
 msgid "Minimize or Close the player"
 msgstr ""
 
-#: frontend/inc/class-render.php:1000
+#: frontend/inc/class-render.php:1058
 msgid "Listen More Episodes"
 msgstr ""
 
-#: frontend/inc/class-render.php:1027
+#: frontend/inc/class-render.php:1085
 msgid "Search Results placeholder"
 msgstr ""
 
@@ -1966,12 +2009,8 @@ msgstr ""
 msgid "RSS Feed"
 msgstr ""
 
-#: frontend/templates/list/entry-modern.php:34
-msgid "Episode play icon"
-msgstr ""
-
-#: frontend/templates/list/entry-modern.php:43
 #: frontend/templates/list/entry-modern.php:48
+#: frontend/templates/list/entry-modern.php:53
 msgid "Episode Description"
 msgstr ""
 
@@ -2032,84 +2071,84 @@ msgstr ""
 msgid "[...]"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:41
+#: frontend/templates/misc/js/controls.php:54
 msgid "Change Playback Rate"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:59
+#: frontend/templates/misc/js/controls.php:72
 msgid "Go to previous episode"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:67
+#: frontend/templates/misc/js/controls.php:80
 msgid "Skip Backward"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:87
+#: frontend/templates/misc/js/controls.php:88
 msgid "Jump Forward"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:95
+#: frontend/templates/misc/js/controls.php:96
 msgid "Skip to next episode"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:101
-#: frontend/templates/misc/js/controls.php:104
-#: frontend/templates/misc/js/controls.php:150
-#: frontend/templates/misc/js/controls.php:153
+#: frontend/templates/misc/js/controls.php:102
+#: frontend/templates/misc/js/controls.php:105
+#: frontend/templates/misc/js/controls.php:151
+#: frontend/templates/misc/js/controls.php:154
 #: frontend/templates/misc/js/vshare.php:69
 #: frontend/templates/misc/js/vshare.php:72
 msgid "Download"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:111
+#: frontend/templates/misc/js/controls.php:112
 #: frontend/templates/misc/js/vshare.php:30
 msgid "Share This Episode"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:117
+#: frontend/templates/misc/js/controls.php:118
 #: frontend/templates/misc/js/vshare.php:36
 msgid "Share on Facebook"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:120
+#: frontend/templates/misc/js/controls.php:121
 #: frontend/templates/misc/js/vshare.php:39
 msgid "Facebook"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:125
+#: frontend/templates/misc/js/controls.php:126
 #: frontend/templates/misc/js/vshare.php:44
 msgid "Share on Twitter"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:128
+#: frontend/templates/misc/js/controls.php:129
 #: frontend/templates/misc/js/vshare.php:47
 msgid "Twitter"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:133
+#: frontend/templates/misc/js/controls.php:134
 #: frontend/templates/misc/js/vshare.php:52
 msgid "Share on Linkedin"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:136
+#: frontend/templates/misc/js/controls.php:137
 #: frontend/templates/misc/js/vshare.php:55
 msgid "Linkedin"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:141
-#: frontend/templates/misc/js/controls.php:144
+#: frontend/templates/misc/js/controls.php:142
+#: frontend/templates/misc/js/controls.php:145
 #: frontend/templates/misc/js/vshare.php:60
 #: frontend/templates/misc/js/vshare.php:63
 msgid "Copy episode link"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:146
+#: frontend/templates/misc/js/controls.php:147
 #: frontend/templates/misc/js/vshare.php:65
 msgid "Copied"
 msgstr ""
 
-#: frontend/templates/misc/js/controls.php:161
-#: frontend/templates/misc/js/controls.php:164
+#: frontend/templates/misc/js/controls.php:162
+#: frontend/templates/misc/js/controls.php:165
 msgid "Captions"
 msgstr ""
 
@@ -2135,6 +2174,11 @@ msgstr ""
 #: frontend/templates/subscribe/tunein.php:27
 #: frontend/templates/subscribe/youtube.php:27
 msgid "Listen On"
+msgstr ""
+
+#: frontend/templates/subscribe/amazon.php:25
+#: helper/functions/class-getters.php:784
+msgid "Amazon Music"
 msgstr ""
 
 #: frontend/templates/subscribe/apple.php:28
@@ -2272,11 +2316,11 @@ msgstr ""
 msgid "Cannot unserialize a singleton."
 msgstr ""
 
-#: helper/feed/class-fetch-feed.php:232
+#: helper/feed/class-fetch-feed.php:244
 msgid "Feed Data Not Available"
 msgstr ""
 
-#: helper/feed/class-fetch-feed.php:446
+#: helper/feed/class-fetch-feed.php:478
 msgid "No feed items available."
 msgstr ""
 
@@ -2376,10 +2420,6 @@ msgstr ""
 
 #: helper/functions/class-getters.php:782
 msgid "Google"
-msgstr ""
-
-#: helper/functions/class-getters.php:784
-msgid "Amazon Music"
 msgstr ""
 
 #: helper/functions/class-getters.php:788

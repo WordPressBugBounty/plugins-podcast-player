@@ -1,4 +1,4 @@
-import { ppString } from './a11y';
+import { ppString, focusIfPresent, focusInsideOrLost, syncExpanded, focusableIn } from './a11y';
 
 class Modal {
 
@@ -25,9 +25,14 @@ class Modal {
 
 		// Create modal markup.
 		this.setup();
+		this.setupAuxTabs();
 
 		// Run methods.
 		this.events();
+
+		// Element that opened the modal view from the keyboard (set by play.js).
+		this.returnFocusTo = null;
+		this.watchState();
 
 		this.pauseMedia = this.mediaPause.bind(this);
 		this.playMedia = this.mediaPlay.bind(this);
@@ -96,6 +101,7 @@ class Modal {
 				auxList.hide();
 				auxContent.empty();
 				auxWrap.hide().removeClass('aux-open');
+				syncExpanded();
 			}
 		});
 
@@ -115,7 +121,10 @@ class Modal {
 				auxWrap.find('.content-tab').addClass('selected');
 				auxContent.empty().html(html).show();
 				auxWrap.addClass('aux-open').animate({height: 'toggle'}, 200);
+				// WCAG 2.4.3: focus moves into what opened; Escape brings it back (below).
+				focusIfPresent(auxWrap.find('.pp-modal-tabs-item.selected'));
 			}
+			syncExpanded();
 		});
 
 		this.modal.on('click', '.pp-modal-tabs-item', function() {
@@ -139,6 +148,11 @@ class Modal {
 
 		jQuery(document).on('keyup', function(event) {
 			if ('Escape' === event.key) {
+				// The episode text window closes first, on its own.
+				if (auxWrap.hasClass('aux-open')) {
+					_this.closeAux();
+					return;
+				}
 				if ( !_this.modal.hasClass('media-paused') ) {
 					if (_this.modal.hasClass('modal-view') && !_this.mediaObj.isVideo) {
 						_this.modal.removeClass('modal-view').addClass('inline-view');
@@ -148,6 +162,31 @@ class Modal {
 					_this.modalClose();
 				}
 			}
+		});
+
+		// WCAG 2.4.3: while the modal view covers the page, Tab and Shift+Tab stay inside it.
+		jQuery(document).on('keydown', function(event) {
+			if ('Tab' !== event.key || !_this.modal.hasClass('pp-modal-open') || !_this.modal.hasClass('modal-view')) return;
+			const items = focusableIn(_this.modal);
+			if (!items.length) return;
+			const first = items[0];
+			const last = items[items.length - 1];
+			const active = document.activeElement;
+			if (!_this.modal[0].contains(active)) {
+				event.preventDefault();
+				first.focus();
+			} else if (event.shiftKey && active === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && active === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		});
+
+		// List and grid styles: for the keyboard, the sticky player sits right after the playing episode.
+		jQuery(document).on('keydown', function(event) {
+			if ('Tab' === event.key) _this.bridgeTab(event);
 		});
 
 		this.modal.on('click', function(e) {
@@ -165,6 +204,174 @@ class Modal {
 				}
 			}
 		});
+	}
+
+	/**
+	 * The episode text window's tabs (All Episodes, Shownotes) are list items in an
+	 * overridable template (auxmodal.php). Make them a keyboard-operable tab list from here, so
+	 * theme overrides get it too (WCAG 2.1.1, 4.1.2): Enter or Space selects, arrow keys,
+	 * Home and End move between them. Their state follows the existing "selected" class.
+	 */
+	setupAuxTabs() {
+		const auxWrap = this.modal.find('.pp-modal-aux-wrapper');
+		const tablist = auxWrap.find('.pp-modal-tabs').first();
+		const tabs = tablist.find('.pp-modal-tabs-item');
+		if (!tabs.length) return;
+		tablist.attr({ role: 'tablist', 'aria-label': ppString('episodeText', 'Episode text') });
+		[['lists-tab', '.pp-modal-tabs-list'], ['content-tab', '.pp-modal-tabs-content']].forEach(([tabClass, panelSelector]) => {
+			const tab = tabs.filter('.' + tabClass);
+			const panel = auxWrap.find(panelSelector).first();
+			if (!tab.length || !panel.length) return;
+			const tabId = 'pp-aux-' + tabClass;
+			tab.attr({ role: 'tab', id: tabId, 'aria-controls': tabId + '-panel' });
+			panel.attr({ role: 'tabpanel', id: tabId + '-panel', 'aria-labelledby': tabId });
+		});
+		// Show notes may hold no links: focusable, so keyboard users can scroll them.
+		auxWrap.find('.pp-modal-tabs-content').first().attr('tabindex', '0');
+
+		const sync = () => tabs.each(function() {
+			const selected = this.classList.contains('selected');
+			if (this.getAttribute('aria-selected') !== String(selected)) this.setAttribute('aria-selected', String(selected));
+			if (this.getAttribute('tabindex') !== (selected ? '0' : '-1')) this.setAttribute('tabindex', selected ? '0' : '-1');
+		});
+		sync();
+		if ('undefined' !== typeof MutationObserver) {
+			new MutationObserver(sync).observe(tablist[0], { subtree: true, attributes: true, attributeFilter: ['class'] });
+		}
+
+		tablist.on('keydown', '.pp-modal-tabs-item', function(event) {
+			const list = tabs.toArray();
+			const index = list.indexOf(this);
+			const rtl = 'rtl' === getComputedStyle(this).direction;
+			let next = null;
+			if ('Enter' === event.key || ' ' === event.key) {
+				event.preventDefault();
+				jQuery(this).trigger('click');
+				return;
+			}
+			if ('ArrowRight' === event.key) next = list[(index + (rtl ? -1 : 1) + list.length) % list.length];
+			if ('ArrowLeft' === event.key) next = list[(index + (rtl ? 1 : -1) + list.length) % list.length];
+			if ('Home' === event.key) next = list[0];
+			if ('End' === event.key) next = list[list.length - 1];
+			if (next) {
+				event.preventDefault();
+				next.focus();
+				jQuery(next).trigger('click');
+			}
+		});
+	}
+
+	/**
+	 * List and grid styles play in the sticky player, which sits at the end of the page. For the
+	 * keyboard it sits right after the playing episode: Tab from that episode's last control goes
+	 * into the sticky player, and Tab from its last control on to what follows the episode;
+	 * Shift+Tab the other way. The window stays at the end of <body> (inside the post content,
+	 * theme styles would reach it), so the keys are redirected rather than the window moved.
+	 * Reached from the end of the page instead, Tab leaves it as usual, so nobody goes round in a loop.
+	 *
+	 * @param {jQuery.Event} event Tab keydown.
+	 */
+	bridgeTab(event) {
+		const win = this.modal[0];
+		const inBar = win.contains(event.target);
+		const entered = this.barEnteredFromList;
+		this.barEnteredFromList = inBar && entered;
+		if (!this.modal.hasClass('pp-modal-open') || !this.modal.hasClass('inline-view')) return;
+		const podcast = jQuery('#pp-modal-placeholder').closest('.pp-podcast');
+		if (!podcast.length || !podcast.hasClass('postview')) return;
+		const entry = podcast.find('.episode-list .pod-entry.activeEpisode')[0];
+		if (!entry) return;
+		const barItems = focusableIn(this.modal);
+		const pageItems = focusableIn(podcast);
+		const entryItems = pageItems.filter((node) => entry.contains(node));
+		if (!barItems.length || !entryItems.length) return;
+		const lastOfEntry = entryItems[entryItems.length - 1];
+		const after = pageItems[pageItems.indexOf(lastOfEntry) + 1] || null;
+		let target = null;
+		if (!inBar) {
+			if (!event.shiftKey && event.target === lastOfEntry) target = barItems[0];
+			else if (event.shiftKey && after && event.target === after) target = barItems[barItems.length - 1];
+			this.barEnteredFromList = !!target;
+		} else if (entered) {
+			if (!event.shiftKey && event.target === barItems[barItems.length - 1]) target = after;
+			else if (event.shiftKey && event.target === barItems[0]) target = lastOfEntry;
+			if (target) this.barEnteredFromList = false;
+		}
+		if (!target) return;
+		event.preventDefault();
+		target.focus();
+	}
+
+	/**
+	 * Close the episode text window, as its toggle button does. Focus goes back to that
+	 * button when it was inside the window (or lost).
+	 */
+	closeAux() {
+		const auxWrap = this.modal.find('.pp-modal-aux-wrapper');
+		const btn = this.modal.find('.pp-text-aux-btn.toggled').first();
+		if (!btn.length) return;
+		const focusWasInside = focusInsideOrLost(auxWrap);
+		btn.trigger('click');
+		if (focusWasInside) focusIfPresent(btn);
+	}
+
+	/**
+	 * Accessibility follow-ups of the modal's state, whichever code changes it
+	 * (its classes are toggled from several places):
+	 * - WCAG 2.4.3: when the modal view closes (Escape, close button, backdrop)
+	 *   with focus inside it or lost, focus returns to what opened it.
+	 * - WCAG 2.4.11: while the sticky inline player covers the bottom of the
+	 *   window, the page scrolls focused content into view above it.
+	 */
+	watchState() {
+		if ('undefined' === typeof MutationObserver) return;
+		this.wasModalView = false;
+		new MutationObserver(this.stateChanged.bind(this)).observe(this.modal[0], { attributes: true, attributeFilter: ['class'] });
+		const container = this.modal.find('.pp-modal-container')[0];
+		if (container && 'undefined' !== typeof ResizeObserver) {
+			new ResizeObserver(this.reserveScrollSpace.bind(this)).observe(container);
+		}
+	}
+
+	stateChanged() {
+		const isModalView = this.modal.hasClass('pp-modal-open') && this.modal.hasClass('modal-view');
+		if (this.wasModalView && ! isModalView && this.returnFocusTo) {
+			const target = this.returnFocusTo;
+			this.returnFocusTo = null;
+			if (focusInsideOrLost(this.modal)) focusIfPresent(target);
+		}
+		this.wasModalView = isModalView;
+		// The modal view is a dialog over the page; the sticky inline player is not.
+		const win = this.modal[0];
+		if (isModalView) {
+			win.setAttribute('role', 'dialog');
+			win.setAttribute('aria-modal', 'true');
+			win.setAttribute('aria-label', ppString('episodePlayer', 'Episode player'));
+		} else if (this.modal.hasClass('pp-modal-open') && this.modal.hasClass('inline-view')) {
+			// The sticky player: a region screen-reader users can jump to, named after what it plays.
+			const title = this.modal.find('.ppjs__podcast-title').first().text().trim();
+			win.setAttribute('role', 'region');
+			win.removeAttribute('aria-modal');
+			win.setAttribute('aria-label', title ? ppString('nowPlaying', 'Now playing: %s').replace('%s', title) : ppString('stickyPlayer', 'Podcast player'));
+		} else if (win.getAttribute('role')) {
+			win.removeAttribute('role');
+			win.removeAttribute('aria-modal');
+			win.removeAttribute('aria-label');
+		}
+		this.reserveScrollSpace();
+	}
+
+	reserveScrollSpace() {
+		const root = document.documentElement;
+		const reserve = this.modal.hasClass('pp-modal-open') && this.modal.hasClass('inline-view');
+		const height = reserve ? Math.ceil(this.modal.find('.pp-modal-container').outerHeight() || 0) : 0;
+		if (height > 0) {
+			if ('undefined' === typeof this.savedScrollPadding) this.savedScrollPadding = root.style.scrollPaddingBottom;
+			root.style.scrollPaddingBottom = height + 'px';
+		} else if ('undefined' !== typeof this.savedScrollPadding) {
+			root.style.scrollPaddingBottom = this.savedScrollPadding;
+			this.savedScrollPadding = undefined;
+		}
 	}
 
 	// Create & display modal markup.
@@ -308,6 +515,7 @@ class Modal {
 			auxWrapper.removeClass('aux-open').hide();
 			this.modal.find('.ppjs__secondary-controls').find('.toggled').removeClass('toggled');
 		}
+		syncExpanded();
 
 		auxWrapper.removeClass().addClass('pp-modal-aux-wrapper');
 

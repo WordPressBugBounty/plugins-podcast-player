@@ -1,5 +1,6 @@
 import props from './variables';
-import { blurIfPointer } from './a11y';
+import { blurIfPointer, focusIfPresent } from './a11y';
+import { updateEpisodeFunding } from './funding';
 
 class PlayEpisode {
 
@@ -121,6 +122,21 @@ class PlayEpisode {
 				const listItem = $this.closest('.episode-list__entry, .episode-list__search-entry');
 				e.preventDefault();
 				_this.showModernEpisodeContent(listItem);
+
+				// The notes open above the list: focus moves into them (however they were
+				// opened, as in the hosted player), and comes back to this link when they
+				// close (media.js#hidetranscript). Escape closes them.
+				_this.episode.data('ppNotesTrigger', this);
+				focusIfPresent(_this.episode.find('.episode-single__close').first());
+			});
+			// keyup, like the sticky player's Escape (modal.js): stopping it here keeps that one
+			// from also acting on the same key press.
+			_this.episode.on('keyup', function(e) {
+				if ('Escape' !== e.key) return;
+				const close = _this.episode.find('.episode-single__close').first();
+				if (!close.length || !close.is(':visible')) return;
+				e.stopPropagation();
+				close.trigger('click');
 			});
 		} else if (! _this.podcast.hasClass('postview')) {
 			_this.list.on('click', '.episode-list__entry, .episode-list__search-entry', function(e) {
@@ -149,6 +165,9 @@ class PlayEpisode {
 				_this.listItem = $this.closest('.pod-entry');
 				_this.modPrevBtn();
 				_this.modNextBtn();
+				// Focus comes back here when the modal view closes (modal.js#stateChanged), whether it
+				// was opened with the keyboard or the mouse: Escape then lands on this episode.
+				if (isModalView && _this.modalObj) _this.modalObj.returnFocusTo = this;
 				_this.playModal(isModalView);
 
 				// Let's shift focus inside modal window for better keyboard navigation.
@@ -516,6 +535,8 @@ class PlayEpisode {
 		this.single.find('.episode-single__title').html(details.title);
 		this.single.find('.episode-single__author').html(details.author);
 		this.single.find('.episode-single__description').html(details.description);
+		const info = this.data[pid] ? this.data[pid].load_info : false;
+		updateEpisodeFunding(this.single, details, this.data[pid] ? this.data[pid].rdata : false, info && info.args && info.args.hddesc);
 
 		this.episode.slideDown('fast');
 	}
@@ -604,6 +625,7 @@ class PlayEpisode {
 		this.episode.find( '.episode-single__author > .single-author' ).html( details.author );
 		this.controls.find('.ppjs__episode-title').html(details.title);
 		this.episode.find( '.episode-single__description' ).html( details.description );
+		updateEpisodeFunding(this.episode, details, rdata, args && args.hddesc);
 
 		if (this.modalObj) {
 			const auxWrap = this.modalObj.modal.find('.pp-modal-aux-wrapper.aux-open');
@@ -611,6 +633,7 @@ class PlayEpisode {
 				auxWrap.find( '.episode-single__title' ).html( details.title );
 				auxWrap.find( '.episode-single__author > .single-author' ).html( details.author );
 				auxWrap.find( '.episode-single__description' ).html( details.description );
+				updateEpisodeFunding(auxWrap, details, rdata, args && args.hddesc);
 				auxWrap.find('.pp-modal-tabs-list').hide();
 				auxWrap.find('.lists-tab').removeClass('selected');
 				auxWrap.find('.content-tab').addClass('selected');

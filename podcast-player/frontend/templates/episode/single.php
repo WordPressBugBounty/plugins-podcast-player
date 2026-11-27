@@ -11,7 +11,7 @@
  * the readme will list any important changes.
  *
  * @package Podcast Player
- * @version 1.0.0
+ * @version 1.0.1
  * @since   1.0.0
  */
 
@@ -36,5 +36,9 @@ $item = $this->items[0];
 		<div class="episode-single__description">
 			<?php echo wp_kses_post( $item['description'] ); ?>
 		</div>
+	<?php endif; ?>
+	<?php $pp_funding = method_exists( $this, 'episode_funding' ) ? $this->episode_funding( $item ) : ''; ?>
+	<?php if ( $pp_funding ) : ?>
+		<div class="pp-funding episode-single__funding"><?php echo $pp_funding; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Render::funding_links(). ?></div>
 	<?php endif; ?>
 </div>
