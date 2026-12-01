@@ -4,7 +4,7 @@ Tags: podcast, podcasting, rss feed, feed to audio, podcaster
 Requires at least: 4.9
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 8.4.0
+Stable tag: 8.4.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +106,9 @@ Podcast player plugin (on its own) does not create and save any cookies and does
 5. Podcast player on large size container
 
 ==Changelog ==
+= 8.4.1 =
+* Bug Fix: With Podcast Player Pro active, the player preview in the block editor was blank, and pressing Tab in the editor logged an error. Both came from 8.4.0 and are fixed.
+
 = 8.4.0 =
 * New: Podcasting 2.0 funding links (podcast:funding). The podcast's links appear in the podcast information and an episode's own links in its show notes, with the podcaster's text from the feed, or "Support the show" / "Support this episode" when the feed has none. Turn them off for the whole site in Settings > Design > "Show funding links", for one player with the shortcode option hide_funding="true", or with the podcast_player_show_funding filter.
 * Improvement: Feeds that declare the Podcasting 2.0 namespace with its original address (github.com/Podcastindex-org/podcast-namespace) now have their transcripts, chapters, alternate enclosures and funding links read. Existing episodes keep their media and IDs.

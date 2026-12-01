@@ -273,6 +273,7 @@ class Modal {
 	 */
 	bridgeTab(event) {
 		const win = this.modal[0];
+		if (!win) return; // Modal not mounted (see watchState).
 		const inBar = win.contains(event.target);
 		const entered = this.barEnteredFromList;
 		this.barEnteredFromList = inBar && entered;
@@ -324,7 +325,8 @@ class Modal {
 	 *   window, the page scrolls focused content into view above it.
 	 */
 	watchState() {
-		if ('undefined' === typeof MutationObserver) return;
+		// Not mounted when created before <body> exists (block editor iframe runs scripts in <head>).
+		if ('undefined' === typeof MutationObserver || !this.modal.length) return;
 		this.wasModalView = false;
 		new MutationObserver(this.stateChanged.bind(this)).observe(this.modal[0], { attributes: true, attributeFilter: ['class'] });
 		const container = this.modal.find('.pp-modal-container')[0];
