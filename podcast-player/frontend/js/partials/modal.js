@@ -454,15 +454,15 @@ class Modal {
 		}
 		this.mediaObj = mediaObj;
 		this.msgMediaObj = msgMediaObj;
-		this.mediaObj.media.addEventListener('ended', this.pauseMedia);
-		this.mediaObj.media.addEventListener('pause', this.pauseMedia);
-		this.mediaObj.media.addEventListener('play', this.playMedia);
-		this.mediaObj.media.addEventListener('playing', this.playMedia);
+		this.mediaObj.on('ended', this.pauseMedia);
+		this.mediaObj.on('pause', this.pauseMedia);
+		this.mediaObj.on('play', this.playMedia);
+		this.mediaObj.on('playing', this.playMedia);
 		if (this.msgMediaObj) {
-			this.msgMediaObj.media.addEventListener('ended', this.pauseMedia);
-			this.msgMediaObj.media.addEventListener('pause', this.pauseMedia);
-			this.msgMediaObj.media.addEventListener('play', this.playMedia);
-			this.msgMediaObj.media.addEventListener('playing', this.playMedia);
+			this.msgMediaObj.on('ended', this.pauseMedia);
+			this.msgMediaObj.on('pause', this.pauseMedia);
+			this.msgMediaObj.on('play', this.playMedia);
+			this.msgMediaObj.on('playing', this.playMedia);
 		}
 	}
 
@@ -502,15 +502,15 @@ class Modal {
 		const placeHolder = jQuery('#pp-modal-placeholder');
 		const closeBtn = this.modal.find('.pp-modal-close');
 
-		this.mediaObj.media.removeEventListener('ended', this.pauseMedia);
-		this.mediaObj.media.removeEventListener('pause', this.pauseMedia);
-		this.mediaObj.media.removeEventListener('play', this.pauseMedia);
-		this.mediaObj.media.removeEventListener('playing', this.pauseMedia);
+		this.mediaObj.off('ended', this.pauseMedia);
+		this.mediaObj.off('pause', this.pauseMedia);
+		this.mediaObj.off('play', this.pauseMedia);
+		this.mediaObj.off('playing', this.pauseMedia);
 		if (this.msgMediaObj) {
-			this.msgMediaObj.media.removeEventListener('ended', this.pauseMedia);
-			this.msgMediaObj.media.removeEventListener('pause', this.pauseMedia);
-			this.msgMediaObj.media.removeEventListener('play', this.playMedia);
-			this.msgMediaObj.media.removeEventListener('playing', this.playMedia);
+			this.msgMediaObj.off('ended', this.pauseMedia);
+			this.msgMediaObj.off('pause', this.pauseMedia);
+			this.msgMediaObj.off('play', this.playMedia);
+			this.msgMediaObj.off('playing', this.playMedia);
 		}
 
 		if (auxWrapper.length && auxWrapper.hasClass('aux-open')) {

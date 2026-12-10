@@ -4,6 +4,7 @@ import MediaElements from './media';
 import PlayEpisode from './play';
 import LoadMore from './load';
 import SearchEpisodes from './search';
+import VideoView from './video-view';
 
 class Podcast {
 
@@ -41,6 +42,11 @@ class Podcast {
 		// Podcast play episode.
 		this.entryEpisodes();
 
+		// The video player, for players with video (8.5.0).
+		if (props[this.id].podcast.hasClass('has-video')) {
+			this.videoView = new VideoView(this.id, this);
+		}
+
 		// Load more episodes.
 		this.loadMore();
 
@@ -68,7 +74,7 @@ class Podcast {
 	destroy() {
 		clearTimeout(this.resizeTimeout);
 		jQuery(window).off('resize.ppPodcast' + this.id);
-		[this.mediaManager, this.playManager, this.searchManager, props[this.id]?.loadMore].filter(Boolean).forEach(controller => controller.destroy());
+		[this.videoView, this.mediaManager, this.playManager, this.searchManager, props[this.id]?.loadMore].filter(Boolean).forEach(controller => controller.destroy());
 	}
 
 	/**

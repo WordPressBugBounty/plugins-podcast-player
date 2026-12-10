@@ -1193,7 +1193,11 @@ class Fetch_Feed {
 				}
 				$url  = (string) $transcript->attributes()->url;
 				$type = (string) $transcript->attributes()->type;
-				$lang = (string) $transcript->attributes()->lang;
+				// Podcasting 2.0 names it "language" (8.5.0); "lang" is still read for feeds that used it.
+				$lang = (string) $transcript->attributes()->language;
+				if ( ! $lang ) {
+					$lang = (string) $transcript->attributes()->lang;
+				}
 				$rel  = (string) $transcript->attributes()->rel;
 
 				if ( ! $url || ! $type ) {

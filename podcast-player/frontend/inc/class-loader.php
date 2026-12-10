@@ -308,9 +308,8 @@ class Loader extends Singleton {
 		// Scripts data.
 		$cdata         = apply_filters( 'podcast_player_script_data', array() );
 		$ppjs_settings = apply_filters( 'podcast_player_mediaelement_settings', array() );
-		$has_hls       = $this->has_hls_source( $cdata );
 
-		$this->enqueue_public_script( $has_hls );
+		$this->enqueue_public_script();
 
 		wp_localize_script( 'pppublic', 'podcastPlayerData', $cdata );
 		wp_localize_script( 'pppublic', 'ppmejsSettings', $ppjs_settings );
@@ -321,14 +320,11 @@ class Loader extends Singleton {
 	 *
 	 * @since 8.0.0
 	 */
-	private function enqueue_public_script( $has_hls = false ) {
+	private function enqueue_public_script() {
 
+		// hls.build.js is not enqueued here (8.5.0): the player loads it on
+		// Play, from ppmejsSettings.hlsSrc, and only where it is needed.
 		$deps = array( 'jquery' );
-		if ( $has_hls ) {
-			$this->enqueue_hls_script();
-			$deps[] = 'podcast-player-hls';
-			$this->add_public_script_dependency( 'podcast-player-hls' );
-		}
 
 		/**
 		 * Register public facing javascripts.
@@ -340,67 +336,6 @@ class Loader extends Singleton {
 			PODCAST_PLAYER_VERSION,
 			true
 		);
-	}
-
-	/**
-	 * Enqueue HLS playback support script.
-	 *
-	 * @since 8.2.0
-	 */
-	private function enqueue_hls_script() {
-		wp_enqueue_script(
-			'podcast-player-hls',
-			PODCAST_PLAYER_URL . 'frontend/js/hls.build.js',
-			array(),
-			PODCAST_PLAYER_VERSION,
-			true
-		);
-	}
-
-	/**
-	 * Add a dependency to the public script if it was registered earlier.
-	 *
-	 * @since 8.2.0
-	 *
-	 * @param string $dependency Script dependency handle.
-	 */
-	private function add_public_script_dependency( $dependency ) {
-		$scripts = wp_scripts();
-		if ( empty( $scripts->registered['pppublic'] ) ) {
-			return;
-		}
-
-		if ( ! in_array( $dependency, $scripts->registered['pppublic']->deps, true ) ) {
-			$scripts->registered['pppublic']->deps[] = $dependency;
-		}
-	}
-
-	/**
-	 * Check whether current frontend data includes an active HLS source.
-	 *
-	 * @since 8.2.0
-	 *
-	 * @param array $data Podcast player script data.
-	 * @return bool
-	 */
-	private function has_hls_source( $data ) {
-		foreach ( $data as $instance ) {
-			if ( ! is_array( $instance ) ) {
-				continue;
-			}
-
-			foreach ( $instance as $key => $episode ) {
-				if ( 0 !== strpos( (string) $key, 'ppe-' ) || ! is_array( $episode ) ) {
-					continue;
-				}
-
-				if ( ! empty( $episode['is_hls'] ) ) {
-					return true;
-				}
-			}
-		}
-
-		return false;
 	}
 
 	/**
@@ -420,6 +355,9 @@ class Loader extends Singleton {
 			'features'    => array( 'current', 'progress', 'duration', 'fullscreen' ),
 			'isMeJs'      => $this->has_mediaelement(),
 			'hlsSrc'      => esc_url( add_query_arg( 'ver', PODCAST_PLAYER_VERSION, PODCAST_PLAYER_URL . 'frontend/js/hls.build.js' ) ),
+			// The video player (8.5.0): loaded only when an episode is watched.
+			'videoSrc'    => esc_url( add_query_arg( 'ver', PODCAST_PLAYER_VERSION, PODCAST_PLAYER_URL . 'frontend/js/video.build.js' ) ),
+			'videoCss'    => esc_url( add_query_arg( 'ver', PODCAST_PLAYER_VERSION, PODCAST_PLAYER_URL . 'frontend/css/podcast-player-video' . ( is_rtl() ? '-rtl' : '' ) . '.css' ) ),
 			'i18n'        => array(
 				'message' => esc_html__( 'Your Message', 'podcast-player' ),
 				'email'   => esc_html__( 'Your Email', 'podcast-player' ),
@@ -452,6 +390,53 @@ class Loader extends Singleton {
 				// Label of a funding link (podcast:funding) without its own text. Escaped in JS.
 				'supportShow'    => __( 'Support the show', 'podcast-player' ),
 				'supportEpisode' => __( 'Support this episode', 'podcast-player' ),
+				// The video player (8.5.0). Keyboard shortcuts are added after the names, e.g. "Play (k)".
+				'vpPlay'         => __( 'Play', 'podcast-player' ),
+				'vpPause'        => __( 'Pause', 'podcast-player' ),
+				'vpPlayVideo'    => __( 'Play video', 'podcast-player' ),
+				/* translators: %s: episode length, e.g. "45:00". Name of the large Play button over a video. */
+				'vpPlayVideoLen' => __( 'Play video, %s', 'podcast-player' ),
+				'vpBack'         => __( 'Back 10 seconds', 'podcast-player' ),
+				'vpForward'      => __( 'Forward 30 seconds', 'podcast-player' ),
+				/* translators: %s: playback speed, e.g. "1.5". */
+				'vpSpeed'        => __( 'Playback speed %sx', 'podcast-player' ),
+				'vpCaptions'     => __( 'Captions', 'podcast-player' ),
+				/* translators: Name of the captions button, which shows "CC". Keep the name starting with the text the button shows. */
+				'vpCaptionsButton' => __( 'CC (captions)', 'podcast-player' ),
+				'vpCaptionsOn'   => __( 'Captions on', 'podcast-player' ),
+				'vpCaptionsOff'  => __( 'Captions off', 'podcast-player' ),
+				'vpMute'         => __( 'Mute', 'podcast-player' ),
+				'vpUnmute'       => __( 'Unmute', 'podcast-player' ),
+				'vpMuted'        => __( 'Muted', 'podcast-player' ),
+				'vpSoundOn'      => __( 'Sound on', 'podcast-player' ),
+				'vpPip'          => __( 'Picture-in-picture', 'podcast-player' ),
+				'vpPipPlaying'   => __( 'Playing in picture-in-picture', 'podcast-player' ),
+				'vpPipClosed'    => __( 'Picture-in-picture closed', 'podcast-player' ),
+				'vpPipBack'      => __( 'Bring it back', 'podcast-player' ),
+				'vpPipFailed'    => __( 'Picture-in-picture is not available.', 'podcast-player' ),
+				'vpPlaying'      => __( 'Playing', 'podcast-player' ),
+				'vpPaused'       => __( 'Paused', 'podcast-player' ),
+				// Said by screen readers when a video ends and its end screen (Replay) shows.
+				'vpEnded'        => __( 'Episode ended', 'podcast-player' ),
+				'vpMinimize'     => __( 'Minimize: keep listening in the bar', 'podcast-player' ),
+				'vpClose'        => __( 'Close video', 'podcast-player' ),
+				'vpReplay'       => __( 'Replay', 'podcast-player' ),
+				// Label over the next episode's title on the video's end screen.
+				'vpUpNext'       => __( 'Next episode', 'podcast-player' ),
+				/* translators: %s: episode title. Name of the end screen's next-episode button. */
+				'vpNextEpisode'  => __( 'Next episode: %s', 'podcast-player' ),
+				'vpFallback'     => __( 'This video could not load. Playing the audio instead.', 'podcast-player' ),
+				/* translators: %s: episode title. Name of the window that plays a video (List and Grid styles). */
+				'vpVideoTitle'   => __( 'Video: %s', 'podcast-player' ),
+				// The sticky player's camera button.
+				'vpWatchVideo'   => __( 'Watch video', 'podcast-player' ),
+				'vpBackToVideo'  => __( 'Back to video', 'podcast-player' ),
+				// Listen / Watch: the switch at the right of the title row.
+				'vpWatchOrListen' => __( 'Watch or listen', 'podcast-player' ),
+				'vpWatch'        => __( 'Watch', 'podcast-player' ),
+				'vpListen'       => __( 'Listen', 'podcast-player' ),
+				'vpWatching'     => __( 'Watching the video.', 'podcast-player' ),
+				'vpListening'    => __( 'Listening to the audio.', 'podcast-player' ),
 			),
 		);
 		$settings = array_merge( $mejs, $markup, $settings );

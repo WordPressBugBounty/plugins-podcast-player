@@ -71,6 +71,15 @@ class Render {
 	public $info = array();
 
 	/**
+	 * Whether an episode has video (has_video_episode(), worked out once).
+	 *
+	 * @since  8.5.0
+	 * @access private
+	 * @var bool|null
+	 */
+	private $has_video = null;
+
+	/**
 	 * Constructor method.
 	 *
 	 * @since  3.3.0
@@ -113,7 +122,8 @@ class Render {
 		$style      = $this->args['display-style'];
 		$is_basic   = ! $style || 'legacy' === $style || 'modern' === $style;
 		$first_item = isset( $this->items[0] ) ? $this->items[0] : '';
-		$mediatype  = $first_item ? $first_item['mediatype'] : '';
+		$has_video  = $this->has_video_episode();
+		$mediatype  = $has_video ? 'audio' : ( $first_item ? $first_item['mediatype'] : '' );
 		$noshare    = $this->args['hide-download'] && $this->args['hide-social'];
 
 		$no_scroll = ( '' === $this->args['display-style'] || 'modern' === $this->args['display-style'] ) && $this->args['no-scroll'] ? 'pp-no-scroll' : '';
@@ -145,6 +155,7 @@ class Render {
 		$cls[] = $is_basic ? 'playerview' : '';
 		$cls[] = $is_basic && $this->args['list-default'] ? 'list-default' : '';
 		$cls[] = $mediatype ? 'media-' . $mediatype : '';
+		$cls[] = $has_video ? 'has-video' : '';
 		$cls[] = $noshare ? 'hide-share' : '';
 		$cls[] = ! $noshare && $this->args['hide-download'] ? 'hide-download' : '';
 		$cls[] = ! $noshare && $this->args['hide-social'] ? 'hide-social' : '';
@@ -859,6 +870,63 @@ class Render {
 	}
 
 	/**
+	 * Whether any episode on the page has video (8.5.0).
+	 *
+	 * Feed episodes with video carry `media`; others (WordPress posts, data
+	 * cached before 8.5.0) say so in `mediatype`. Single-link players have
+	 * no `mediatype`, so their file decides, as in get_player_markup().
+	 * A page without video renders exactly as before. Public, so Pro's player
+	 * markup (audio message) renders the same element.
+	 *
+	 * @since 8.5.0
+	 *
+	 * @return bool
+	 */
+	public function has_video_episode() {
+		if ( null !== $this->has_video ) {
+			return $this->has_video;
+		}
+		$this->has_video = false;
+		foreach ( (array) $this->items as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+			$type = isset( $item['mediatype'] ) ? $item['mediatype'] : '';
+			if ( ! $type && 'link' === $this->args['fetch-method'] && ! empty( $item['src'] ) ) {
+				$type = Get_Fn::get_media_type( $this->resolve_src( $item['src'] ), isset( $item['source_mime'] ) ? $item['source_mime'] : '' );
+			}
+			if ( ! empty( $item['media']['video'] ) || 'video' === $type ) {
+				$this->has_video = true;
+				break;
+			}
+		}
+		if ( $this->has_video ) {
+			// The video player's icons, printed with the page's other icons.
+			$icons = Icon_Loader::get_instance();
+			foreach ( array( 'pp-play', 'pp-pause', 'pp-next', 'pp-rotate-ccw', 'pp-rotate-cw', 'pp-x', 'pp-video', 'pp-pip', 'pp-volume', 'pp-volume-off', 'pp-window-minimize', 'pp-replay', 'pp-fullscreen', 'pp-listen' ) as $icon ) {
+				$icons->add( $icon );
+			}
+		}
+		return $this->has_video;
+	}
+
+	/**
+	 * A masked media URL (pp_media_src_index), or the URL itself.
+	 *
+	 * @since 8.5.0
+	 *
+	 * @param string $src Media URL or its key.
+	 * @return string
+	 */
+	private function resolve_src( $src ) {
+		if ( Validation_Fn::is_valid_url( $src ) ) {
+			return $src;
+		}
+		$option = get_option( 'pp_media_src_index' );
+		return ( $option && is_array( $option ) && isset( $option[ $src ] ) ) ? $option[ $src ] : '';
+	}
+
+	/**
 	 * Render podcast audio/video player markup.
 	 *
 	 * @since  1.0.0
@@ -872,6 +940,8 @@ class Render {
 			$src         = isset( $first_item['src'] ) ? $first_item['src'] : '';
 			$mediatype   = isset( $first_item['mediatype'] ) ? $first_item['mediatype'] : '';
 			$source_mime = isset( $first_item['source_mime'] ) ? $first_item['source_mime'] : '';
+			// Players with video get the audio player too; the script adds the video (8.5.0).
+			$mediatype   = $this->has_video_episode() ? 'audio' : $mediatype;
 			$player      = Markup_Fn::get_player_markup( $src, $this->instance, $mediatype, $source_mime );
 		}
 		if ( $player ) {

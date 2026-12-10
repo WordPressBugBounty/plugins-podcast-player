@@ -312,6 +312,7 @@ class PodcastPlayer extends Component {
 			hideContent,
 			hideLoadmore,
 			hideDownload,
+			videoFirst,
 			ahideDownload,
 			hideSocial,
 			hideFeatured,
@@ -1028,6 +1029,11 @@ class PodcastPlayer extends Component {
 								label={ __( 'Hide Episodes Featured Image', 'podcast-player' ) }
 								checked={ !! hideFeatured }
 								onChange={ ( value ) => setAttributes( { hideFeatured: value } ) }
+							/>
+							<ToggleControl
+								label={ __( 'Show Video First (Episodes with Video and Audio)', 'podcast-player' ) }
+								checked={ !! videoFirst }
+								onChange={ ( value ) => setAttributes( { videoFirst: value } ) }
 							/>
 						</PanelBody>
 					}

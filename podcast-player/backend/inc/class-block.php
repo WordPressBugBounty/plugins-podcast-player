@@ -199,6 +199,10 @@ class Block extends Singleton {
 							'type'    => 'boolean',
 							'default' => false,
 						),
+						'videoFirst'       => array(
+							'type'    => 'boolean',
+							'default' => false,
+						),
 						'ahideDownload'    => array(
 							'type'    => 'boolean',
 							'default' => false,
@@ -445,6 +449,7 @@ class Block extends Singleton {
 				'hide-content'      => true === $atts['hideContent'] ? 1 : 0,
 				'hide-loadmore'     => true === $atts['hideLoadmore'] ? 1 : 0,
 				'hide-download'     => true === $atts['hideDownload'] ? 1 : 0,
+				'video-first'       => true === $atts['videoFirst'] ? 1 : 0,
 				'hide-social'       => true === $atts['hideSocial'] ? 1 : 0,
 				'hide-featured'     => true === $atts['hideFeatured'] ? 1 : 0,
 				'accent-color'      => $atts['accentColor'],

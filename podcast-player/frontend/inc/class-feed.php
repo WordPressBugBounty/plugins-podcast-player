@@ -101,6 +101,15 @@ class Feed extends Singleton {
 		$show_funding         = empty( $args['hide-funding'] ) && 'no' !== Get_Fn::get_plugin_option( 'show_funding' );
 		$args['hide-funding'] = apply_filters( 'podcast_player_show_funding', $show_funding, $args ) ? 0 : 1;
 
+		/**
+		 * Filters whether episodes with both video and audio play the video first (8.5.0).
+		 *
+		 * @param bool  $video_first True with the global option "Show video first" or the player's own setting.
+		 * @param array $args        Podcast player display arguments.
+		 */
+		$video_first         = ! empty( $args['video-first'] ) || 'yes' === Get_Fn::get_plugin_option( 'video_first' );
+		$args['video-first'] = apply_filters( 'podcast_player_video_first', $video_first, $args ) ? 1 : 0;
+
 		// Required item data fields.
 		$data_fields = $this->get_required_data_fields( $args );
 
@@ -499,6 +508,11 @@ class Feed extends Singleton {
 			'funding'   => isset( $args['funding'] ) ? $args['funding'] : array(),
 		);
 
+		// Only when on, so players without it get the same data as before (8.5.0).
+		if ( ! empty( $args['video-first'] ) ) {
+			$script_data['rdata']['vfirst'] = 1;
+		}
+
 		/**
 		 * Filters the current podcast instance data available to front-end scripts.
 		 *
@@ -694,14 +708,20 @@ class Feed extends Singleton {
 	 * Fetch podcast episodes for Ajax calls.
 	 *
 	 * @since 1.0.0
+	 * @since 8.5.0 No longer requires the front-end nonce (pages served from a page cache).
 	 */
 	private function get_ajax_variables() {
 
-		// Nounce Verification.
-		$nounce = check_ajax_referer( 'podcast-player-ajax-nonce', 'security', false );
-		if ( ! $nounce ) {
-			return false;
-		}
+		/*
+		 * No nonce check (since 8.5.0). These actions only read public episode
+		 * data of registered feeds and change nothing. A logged-out visitor's
+		 * nonce is the same for everyone and printed in the page, so it is not
+		 * access control (developer.wordpress.org/apis/security/nonces/), and a
+		 * page cache keeps serving it after it expires (12 to 24 hours), which
+		 * stopped Load More and search on cached pages. The real guards stay
+		 * below: the registered feed key, sanitised args, the URL restore.
+		 */
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
 
 		// Get common variables from Ajax request.
 		$loaded    = isset( $_POST['loaded'] ) ? wp_unslash( $_POST['loaded'] ) : '';
@@ -716,6 +736,7 @@ class Feed extends Singleton {
 		$term      = isset( $_POST['search'] ) ? wp_unslash( $_POST['search'] ) : false;
 		$lotsize   = isset( $_POST['step'] ) ? wp_unslash( $_POST['step'] ) : '';
 		$offset    = isset( $_POST['offset'] ) ? wp_unslash( $_POST['offset'] ) : 0;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( ! is_array( $args ) ) {
 			return null;

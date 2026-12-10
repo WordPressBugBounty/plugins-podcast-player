@@ -2,110 +2,227 @@
 Contributors: vedathemes
 Tags: podcast, podcasting, rss feed, feed to audio, podcaster
 Requires at least: 4.9
-Tested up to: 7.1
-Requires PHP: 5.6
-Stable tag: 8.4.1
+Tested up to: 7.2
+Requires PHP: 7.1
+Stable tag: 8.5.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Showcase your podcast only using podcasting feed url. Use widget, shortcode or editor block to display podcast player anywhere on your site.
+Podcast player for WordPress. Show your podcast from its RSS feed: audio and video episodes, search and subscribe buttons. Works with any host.
 
 == Description ==
-The [Podcast Player](https://easypodcastpro.com/podcast-player/) is your ultimate solution for playing podcast on your website. It is designed to make the process of playing and showcasing your podcast simple and straightforward. All you need to do is provide the podcasting feed URL and the Podcast Player will take care of the rest. This plugin is a must-have for any podcast website, as it provides a seamless and convenient way for your listeners to access all your episodes. They can do so from any page on your website, giving them the flexibility to enjoy your content whenever and wherever they want. The Podcast Player is the perfect way to enhance the user experience on your podcast website and keep your listeners engaged and entertained.
 
-Watch this introductory video to learn about the podcast player.
+Podcast Player shows your podcast on your WordPress site. Paste your podcast's RSS feed URL and every episode appears in a player that fits your theme. New episodes show up on their own. Your files stay with your podcast host, so nothing about your podcast changes.
+
+**New in 8.5: a new video player.** Video episodes play in a player of their own, with fullscreen and picture-in-picture, and one player can now hold both audio and video episodes. It's part of the free plugin.
+
+**See it working:** [live demo](https://easypodcastpro.com/pp-demo/), a real podcast in every layout. Or install it and try it with your own feed; it takes about two minutes.
 
 [youtube https://www.youtube.com/watch?v=0FqVN5-Ja0A]
 
-Learn More About the Podcast Player Pro
+= What you get, free =
+
+* **Your whole archive.** Every episode from your feed, with search, speed control, skip buttons and sharing.
+* **Video episodes.** MP4 files and HLS streams play as video, in the same player as your audio episodes.
+* **Subscribe buttons.** Apple Podcasts, Spotify, Amazon Music and others, so visitors can follow your show.
+* **Your look.** Three player styles: Default, Modern and Catalogue. Pick your accent colour, and show or hide any part.
+* **Your page builder.** A block, a shortcode, a widget and an Elementor widget, so it works with your theme.
+* **Your host's stats.** The player plays the exact file in your feed, so your host's download stats and tracking prefixes keep working.
+* **Light pages.** Nothing downloads until someone presses Play, so page views don't count as downloads.
+* **Accessible.** Works with a keyboard and screen readers, and in right-to-left languages.
+* **Support the show.** Podcasting 2.0 funding links from your feed.
+
+= A podcast player for any podcast host =
+
+Podcast Player reads your podcast's RSS feed, the same feed Apple Podcasts and Spotify read. Every podcast host gives you one. If your show is already in Apple Podcasts or Spotify, it has a feed you can use, and if that feed is public, the player can show it.
+
+It isn't a hosting plugin. You don't upload episodes to WordPress or move your podcast anywhere. Your host keeps your files and your feed, and the player shows them on your site. The player checks your feed every 12 hours for new episodes, and you can update it straight away from the dashboard.
+
+= Video podcast player =
+
+Podcast Player plays video podcasts, and version 8.5 gives them a new video player. When an episode in your feed is a video, an MP4 file or an HLS stream, it plays as video. Audio and video episodes can sit in the same player, and each one plays the right way. The picture fills the frame, with the controls over its bottom edge: play, back 10 and forward 30 seconds, speed, mute, picture-in-picture where the browser supports it, and fullscreen. Before Play, visitors see the episode artwork, a large Play button and the episode's length. Keyboard shortcuts work too.
+
+Some feeds offer an episode as both a video file and an audio file (Podcasting 2.0 alternate enclosures). Then visitors can switch between Listen and Watch, and the player keeps their place. The "Show video first" setting decides which one plays first; it's off by default, so your feed's main file plays first. The player doesn't turn video into audio; it plays the files your feed provides.
+
+= Embed your podcast anywhere on your site =
+
+Add the podcast player wherever it fits:
+
+* **Block:** add the Podcast Player block to any post or page and paste your feed URL.
+* **Shortcode:** `[podcastplayer feed_url="https://example.com/feed.xml"]` works in classic editors and most page builders.
+* **Widget:** put your podcast in a sidebar or footer.
+* **Elementor:** use the Podcast Player widget in Elementor.
+
+Add more than one player to a page if you like; each player shows one podcast. The layout adjusts to the space it has, from a narrow sidebar to a full-width page, on phones and desktops.
+
+= Make it look like your site =
+
+Choose one of three styles, set an accent colour that matches your brand, and hide what you don't need: the header, cover image, title, description, search, author name or the Load More button. Choose how many episodes show at a time, sort them by date or title, or show only episodes whose titles contain a word you choose. Under each episode, show a short excerpt, the full show notes or nothing.
+
+= Subscribe buttons that grow your audience =
+
+Visitors who like an episode can follow your show in their own app. Add buttons for Apple Podcasts, Spotify, Amazon Music, YouTube, Pocket Casts, Overcast, Castbox, iHeartRadio, Podcast Addict, Pandora, TuneIn, Podchaser and more. If your feed has a Podcasting 2.0 funding link, the player shows a "Support the show" link too.
+
+= Your download stats stay with your host =
+
+Podcast Player plays the exact audio or video file listed in your feed, the same file podcast apps download. Your host counts those plays by its own rules, and tracking prefixes in your feed, such as Podtrac or OP3, still see them. Nothing downloads until a visitor presses Play, so page views don't count as downloads and your pages stay light.
+
+= Accessible =
+
+The player works with a keyboard and with screen readers, and it supports right-to-left languages such as Arabic and Hebrew.
+
+= Podcast Player Pro: give each episode its own WordPress post =
+
+Pro imports your episodes as WordPress posts or pages, each with its own link, image, show notes and player. New episodes can be imported automatically, or saved as drafts so you can check them first. Then edit each post like any other: add guest bios, links or extra notes. Your episodes become part of your website, not just a player on it.
+
+Pro also adds:
+
+* List, grid and card layouts.
+* More colour options: the player's background and text colours.
+* Choose which seasons, categories or episodes a player shows, with a season and category menu for visitors.
+* Search that looks inside show notes, not just titles.
+* Transcripts, and captions on video episodes.
+* A sticky player that keeps playing while visitors move around the page.
+* Player statistics in your dashboard: see which episodes are played on your site.
+* A player for a single audio file, and players built from your posts.
+
+[See what Pro adds](https://easypodcastpro.com/podcast-player/)
 
 [youtube https://www.youtube.com/watch?v=w8Y-ncR9Nwk]
 
-We've created a quick walkthrough video series to help you get started with the podcast player easily.
+= Getting started =
+
+1. Install and activate the plugin.
+2. Copy your podcast's RSS feed URL. Every podcast host shows it, usually under Settings or Distribution, named "RSS feed".
+3. Add the Podcast Player block to a page and paste the URL. Or use the shortcode, the widget or the Elementor widget.
+
+That's it. Your episodes are on the page, and new ones appear by themselves.
+
+Step-by-step guides:
+
+* [Add the player with the block editor](https://easypodcastpro.com/docs7/?easyDocId=17189)
+* [Add the player with a shortcode](https://easypodcastpro.com/docs7/?easyDocId=17191)
+* [Add the player with a widget](https://easypodcastpro.com/docs7/?easyDocId=17192)
+* [Add the player with Elementor](https://easypodcastpro.com/docs7/?easyDocId=17190)
+* [Show new episodes straight away](https://easypodcastpro.com/docs7/?easyDocId=17206)
+* [All help articles](https://easypodcastpro.com/docs7/)
+
+Prefer video? Here is the short tutorial series:
 
 [youtube https://www.youtube.com/watch?list=PLc4vyDJIvG8ehh-P7c2j_ZwIN_oVzXGXi&v=R_TpPo5f1fM]
 
-Setting up the Podcast Player is incredibly easy. All you need to do is provide the podcast feed URL, and the player will take care of the rest. The feed URL is a simple, unique link that contains all the information about your podcast and its episodes. Once you provide the feed URL, the player will automatically pull in your podcast information and episodes, allowing you to start playing and showcasing your podcast right away. No technical skills are required to set up the player, and the process can be completed in just a few minutes. Whether you're a seasoned podcaster or just starting out, the ease of setting up the Podcast Player makes it the perfect solution for your podcasting needs.
+= What users say =
 
-[Podcast Player Pro](https://easypodcastpro.com/podcast-player/) | [Documentation](https://easypodcastpro.com/docs7/)
+> "Easy to set up and use. Excellent support. I recommend it."
 
-= Podcast player key features =
-Podcast player has everything you expect from a premium player.
+> "I've tried just about every podcast plugin and this is by far the best! It's easy to use, is flexible, and has several customization options to make your podcasts unique."
 
-* The player has a responsive design that adapts to the size of the device it is being viewed on or the size of its container on the web page. This means that the player will adjust its layout and display elements to ensure an optimal viewing experience on any device, whether it's a desktop computer, a tablet, or a smartphone. The responsive design of the Podcast Player ensures that your podcast is accessible and enjoyable to listen to no matter how your listeners choose to access it. They can enjoy your episodes on the go, at home, or at work, and the player will always look and function perfectly, providing a seamless and consistent user experience. The responsive design of the Podcast Player is a crucial aspect of its overall design, helping to ensure that your podcast is always accessible and easy to listen to.
-* The Live Search Episode feature of the Podcast Player allows you to search through your podcast archive in real-time. You no longer have to navigate through a long list of episodes to find the one you want. Whether you're a listener or a podcaster, the Live Search Episode feature of the Podcast Player is a valuable tool that will improve your podcasting experience.
-* It offers a range of control buttons to enhance your podcast listening experience. The play/pause button is the basic control to play or pause the episode. The play speed controller allows you to adjust the speed of the podcast, giving you the flexibility to listen at a pace that suits you. The next and previous episode buttons allow you to easily navigate between episodes, ensuring that you never miss a beat. The social sharing feature enables you to share your favorite episodes with others on your preferred social media platforms, making it easier to spread the word about your podcast. Additionally, the jump forward and skip backward buttons allow you to quickly move to a specific point in the episode, making it easier to revisit important moments or skip over parts that you've already heard. The combination of these control buttons makes the Podcast Player a powerful tool that provides a seamless and enjoyable podcast listening experience.
-* The plugin also provides the ability to add subscription buttons from popular platforms such as Apple Podcasts, Google Podcasts, Spotify, and many others. This allows your listeners to easily subscribe to your podcast and stay up-to-date with the latest episodes. Adding these subscription buttons to your Podcast Player makes it easier for your listeners to connect with your podcast and stay engaged with your content. Whether they are new listeners or dedicated fans, the ability to subscribe to your podcast through the Podcast Player will help you grow your audience and reach more people.
-* The Podcast Player provides a range of customization options that allow you to tailor the player to suit your needs. You can choose to show or hide specific player elements, such as the episode title, episode description, or episode artwork, to create a player that aligns with your brand and style. The accent color of the player can also be changed to match your website's color scheme, helping to create a consistent and cohesive look. The sorting options allow you to arrange your episodes in the order that makes sense for your listeners. Additionally, the player offers various display layouts, giving you the flexibility to choose the display that best suits your needs. The customization options of the Podcast Player provide you with the tools you need to create a player that is as unique as your podcast.
+> "Absolute brilliant support which can be half the battle with a lot of plugins!"
 
-= Podcast player pro features =
+From [reviews on wordpress.org](https://wordpress.org/support/plugin/podcast-player/reviews/).
 
-* In addition to the features offered in the free version, the pro version of the Podcast Player also provides a variety of additional podcast player layouts. These additional layouts provide you with even more options for customizing the look and feel of your player, giving you the ability to create a player that perfectly reflects your brand and style. Whether you're looking for a player view, a list view or a grid view, the pro version of the Podcast Player provides the flexibility and customization options you need to create a player that is truly unique. With the pro version, you can take your podcast to the next level and provide your listeners with an even better and more enjoyable listening experience.
-* The pro version of the Podcast Player provides powerful filtering options that allow you to choose which episodes or seasons you want to display on your website. This gives you greater control over the content that your listeners see and makes it easy to showcase specific episodes or seasons based on your needs. For example, you can choose to only display the latest season of your podcast, or you can select a specific range of episodes. With these filtering options, you can easily curate your podcast archive and ensure that your listeners are only presented with the content that is most relevant and interesting to them. The powerful filtering options in the pro version of the Podcast Player provide you with the tools you need to create a player that truly represents your podcast and your vision.
-* With the pro version of the Podcast Player, you have the option to import your podcast episodes as WordPress posts or any other post type. This makes it easy to manage and organize your podcast content within your website and ensures that your episodes are accessible and searchable by your listeners. Importing your episodes as posts also makes it easy to include additional information and media, such as episode descriptions, show notes, and images, that can enhance the listening experience for your listeners. By integrating your podcast episodes directly into your website as posts, you can create a seamless and cohesive experience for your listeners and help build your brand and audience.
-* The Podcast player Pro offers a convenient and flexible way to showcase your podcast, without requiring a feed URL. You can easily add audio MP3 files to your WordPress posts or any other post type. This makes it easy to display and share your podcast content, giving you more control over how your episodes are presented and consumed by your audience.
-* The pro version of the Podcast Player provides an approximate search feature that helps to get better results when searching for podcast episodes. It searches not only the episode titles, but also the episode summaries, allowing for a more comprehensive search experience for your listeners.
+= Support =
 
-
-= Getting Started with Podcast player =
-
-* [How to display podcast player using Widget?](https://easypodcastpro.com/docs7/?easyDocId=17192)
-* [How to display podcast player using Editor Block?](https://easypodcastpro.com/docs7/?easyDocId=17189)
-* [How to display podcast player using Shortcode?](https://easypodcastpro.com/docs7/?easyDocId=17191)
-* [How to update podcast player for latest changes?](https://easypodcastpro.com/docs7/?easyDocId=17206)
-* [How to display podcast player using Elementor?](https://easypodcastpro.com/docs7/?easyDocId=17190)
+We're a small team and we've been making this WordPress podcast plugin since 2019. Ask in the [support forum](https://wordpress.org/support/plugin/podcast-player/) and we'll answer. The plugin adds no branding to your player.
 
 == Installation ==
 
-Installing “Podcast player” can be done either by searching for “Podcast Player” via the “Plugins > Add New” screen in your WordPress dashboard, or by using the following steps:
+1. In your dashboard, go to Plugins > Add New, search for "Podcast Player" and click Install, then Activate.
+2. Add the Podcast Player block to a page (or use the shortcode, the widget or the Elementor widget).
+3. Paste your podcast's RSS feed URL. Your episodes appear straight away.
 
-1. Download the plugin via WordPress.org
-1. Upload the ZIP file through the ‘Plugins > Add New > Upload’ in your WordPress dashboard
-1. Activate the plugin through the ‘Plugins’ menu in WordPress
+To install by hand, download the ZIP from this page and upload it at Plugins > Add New > Upload Plugin.
 
 == Frequently Asked Questions ==
 
-= Why my latest episode is NOT visible in Podcast Player? =
-By default, WordPress cache RSS feeds for 12 hours. Therefore, new episodes will be visible after 12 hours from last update. However, you can manually refresh your podcast by going to WordPress Dashboard > Settings > Podcast player. Use "Feed updation tool" in toolkit section.
+= Is it free? What does Pro add? =
 
-= Why podcast player is not visible on the front-end? =
-If Podcast player is not visible on the front-end, most probably there is some JavaScript error on the webpage. Refer [this link](https://wordpress.org/support/article/using-your-browser-to-diagnose-javascript-errors/) to know how to diagnose JavaScript errors.
+The player is free, video included. Pro adds episode import as WordPress posts, more layouts, season and category filters, deeper search, transcripts and captions, a sticky player and player statistics. [See Pro](https://easypodcastpro.com/podcast-player/).
 
-= Why podcast player download podcast images to my media folder =
-Podcast Player download images to your WordPress media folder to serve smaller images and help make your site load faster. However, you can disable this feature by going to WordPress Dashboard > Settings > Podcast player. Uncheck "Download & Serve responsive images" in settings section.
+= Does it work with my podcast host? =
 
-= Is podcast player compatible with AMP =
-Presently, Podcast player is not compatible with AMP (Accelerated mobile pages).
+Yes, if your podcast has an RSS feed, and every podcast host gives you one. Your host shows it, usually under Settings or Distribution. The player reads the feed; your files stay where they are.
 
-= Where can I host my podcast files? =
-You can host your podcast files anywhere. This plugin only uses rss feed link to fetch and display your podcast episodes.
+= Does it change my download stats? =
+
+The player plays the exact file in your feed, the same file podcast apps download. Your host counts those requests by its own rules, and tracking prefixes in your feed (such as Podtrac or OP3) still see them. Nothing is downloaded until a visitor presses Play, so a page view alone doesn't create a download.
 
 = Does it support video podcasts? =
-Yes, this plugin supports video podcasts, including MP4 files and HLS/m3u8 streams when provided by the podcast feed.
 
-= Can it support multiple feeds in a single player? =
-No, you cannot use multiple podcast feed urls in one player instance.
+Yes. Video episodes, MP4 files and HLS streams, play as video, with fullscreen and picture-in-picture. Version 8.5 brought a new video player, and one player can now hold both audio and video episodes. If your feed gives an episode both a video file and an audio file, visitors can switch between Listen and Watch, and "Show video first" in Podcast Player > Settings decides which plays first. The player doesn't turn video into audio; it plays the files your feed provides.
 
-= Is podcast player responsive? =
-Yes, podcast player is completely mobile responsive. It can even change its layout according to its container width. For example, on larger screen, layout of podcast player on a narrow sidebar will be different than on a wider content section.
+= Why isn't my latest episode showing? =
 
-= Can I show multiple podcast players on a single page? =
-Yes. You can display multiple instances of podcast player on a single page/post.
+The plugin checks your feed every 12 hours. To show a new episode straight away, go to Podcast Player in your dashboard and click Update next to your podcast. You can change how often it checks in Podcast Player > Settings ("Podcast update interval").
 
-= I have added podcast player block, but I cannot play episodes in edit screen? =
-Podcast player block, which appear in post's or page's edit screen is only for previewing purpose. Though, it will play nicely on front-end.
+= I moved my podcast to a new host. What do I do? =
 
-= Does this plugin respect end-user privacy? =
-Podcast player plugin (on its own) does not create and save any cookies and does not use or store end-user's IP address. However, website owners (who uses this plugin to display podcast player on their website) are  solely responsible for all user privacy on their site.
+Go to Podcast Player in your dashboard and add the new feed URL as the podcast's new source. Your existing players keep working with the same podcast.
+
+= Why isn't the player showing on my page? =
+
+Usually there is a JavaScript error on the page, often from another plugin or the theme. [This guide](https://developer.wordpress.org/advanced-administration/debug/debug-javascript/) shows how to find it. If you're stuck, ask in the support forum.
+
+= Why does the plugin save podcast images to my Media Library? =
+
+So it can serve smaller images and your pages load faster. You can turn this off in Podcast Player > Settings ("Image Optimization").
+
+= Why can't I play episodes in the block editor? =
+
+The block in the editor is a preview. Episodes play on the published page.
+
+= Can I show more than one podcast on a page? =
+
+Yes. Add as many players as you like to a page. Each player shows one podcast feed.
+
+= Is it responsive? =
+
+Yes. The player changes its layout to fit the space it's in, from a narrow sidebar to a full-width page, on any screen.
+
+= Is it compatible with AMP? =
+
+Not at the moment.
+
+= Does it respect my visitors' privacy? =
+
+The plugin on its own doesn't set cookies and doesn't use or store visitors' IP addresses. As the site owner, you are responsible for privacy on your site as a whole.
 
 == Screenshots ==
-1. Display podcast player using custom widget
-2. Display podcast player using shortcodex
-3. Display podcast player using editor block
-4. Podcats player on small size container
-5. Podcast player on large size container
 
-==Changelog ==
+1. Add the Podcast Player block to any page and paste your feed URL. Its settings are in the sidebar.
+2. Or build a reusable shortcode in Podcast Player > Shortcode, with a live preview.
+3. Or use the Podcast Player widget in Elementor.
+4. Your whole podcast on one page of your site, with search and subscribe buttons.
+5. The Catalogue style fits a sidebar, next to your posts.
+6. Video episodes play as video, with fullscreen and picture-in-picture.
+7. Video episodes play on phones too.
+8. The Modern style with your own accent colour.
+
+== Changelog ==
+= 8.5.0 =
+* New: Video podcasts. Episodes with video (a video enclosure, an HLS stream, or a video podcast:alternateEnclosure) play in a video player of their own: the picture fills its frame, with one row of controls over its bottom edge (play/pause, back 10 and forward 30 seconds, seek bar, speed, captions, mute, picture-in-picture where the browser supports it, and fullscreen). Before Play it shows the episode artwork with a large Play button and the episode length. Keyboard: k or Space, j, l, f, c and m. When a video ends and nothing plays next, it offers Replay and the next episode.
+* New: In the Default, Legacy and Modern styles, the video shows above the player while an episode is watched. Scrolling away hands the sound to the sticky player, as before.
+* New: In the list and grid styles, Play on a video episode opens a window that holds only the video, with Minimize and Close. Close (also Escape, or a click outside) stops the video. Minimize carries on with the episode's audio in the sticky player; its camera button ("Back to video") brings the video back.
+* New: Listen / Watch. For episodes that have both video and audio, two icon buttons at the right of the title row switch between them, keeping the position and whether it was playing. The choice applies to the player's other episodes during the visit; nothing is stored on the visitor's device. In the sticky player, a camera button ("Watch video") switches to the video.
+* New: "Show video first" (Settings > Design), for episodes with both video and audio. Off by default, so the feed's main file plays first, as before. Also for one player: the shortcode option video_first="true", and an option in the block, the widget and Elementor. Filter: podcast_player_video_first.
+* New: Captions on the video (Pro, episodes with a timed transcript): drawn on the picture in the visitor's own caption style, also in fullscreen and picture-in-picture. The video's CC button and the sticky player's share one on/off setting. The captions strip above the sticky player is for listening.
+* Improvement: HLS streams play through the browser only on Safari and iPhone and iPad browsers; elsewhere the HLS library loads when Play is pressed, no longer with the page. This fixes HLS episodes on Android Chrome, and nothing of the stream is requested before Play. If an HLS video can't load, the video file plays instead, then the audio, with a short message.
+* Improvement: The CC button shows whether captions are on (Pro). Turning captions off now lasts across pause, play and the next episodes, and the CC button stays visible while paused.
+* Security: Captions above the sticky player (Pro 5.9.8) now show a caption file's text only. Markup in a podcast host's caption file is no longer added to the page, so nothing in it can run on the site. Update Podcast Player Pro to 5.9.8.
+* Bug Fix: Caption files that write times without hours (WebVTT "01:02.500") now show their captions (Pro 5.9.8). Before, they showed none.
+* Bug Fix: A transcript's language is now read from the feed (the Podcasting 2.0 "language" attribute; "lang" is still read). Captions on the video carry it.
+* Bug Fix: On pages kept in a page cache for more than a day (LiteSpeed, WP Rocket and others), Load More, episode search, captions and Pro's post and single-file players stopped loading (the page's security token, a nonce, had expired). These requests only read public episodes, so they no longer need it and work however long a page is cached; Pro statistics, likes and feedback keep it. Pro's part needs Pro 5.9.8.
+* Bug Fix: A player whose first episode was audio can now play later video episodes as video, and the other way round (before, the first episode decided for the whole player).
+* Bug Fix: In Firefox, every player downloaded its first episode as soon as the page loaded, although nothing should load before Play. Now no audio is requested until a visitor presses Play, in Firefox as in other browsers. This saves visitors' data, and page views in Firefox can no longer count as downloads in a podcast host's statistics.
+* Bug Fix: On right-to-left sites (Arabic, Hebrew and others), the play buttons of the list and grid styles whose play circle is filled with the accent colour (Pro) sat out of place, and the first one could be cut off. The loading spinner on the Play button was also off-centre. Pro's part needs Pro 5.9.8.
+* Bug Fix: On dark players, the Amazon Music logo is now light, so it shows on the dark background.
+* Bug Fix: Narrow players with a featured image and a light colour scheme no longer show a dark band behind the bottom row.
+* Change: Players that showed video before (feeds whose first episode is a video) now use the new video player. Overridden copies of the templates misc/js/vshare.php, and the video part of misc/buttons/playpause.php, no longer apply to them.
+* Accessibility: In the list and grid styles whose play circle is filled with the accent colour (Pro), the keyboard focus ring now has two colours, a dotted ring and a solid one beside it, so it stays visible on any accent colour. On the default green it was too faint.
+* Players without video episodes look and work exactly as before.
+* Change: The minimum PHP version is now stated as 7.1 (it was 5.6). Parts of the plugin have needed PHP 7.1 since before 8.4.0, so WordPress no longer offers the update to sites on older PHP, where it could not run.
+* For developers: listeners added with the player's mediaObj.on() / off() follow the current media element (audio or video), and mediaObj.media always returns the current element.
+
 = 8.4.1 =
 * Bug Fix: With Podcast Player Pro active, the player preview in the block editor was blank, and pressing Tab in the editor logged an error. Both came from 8.4.0 and are fixed.
 
@@ -733,6 +850,9 @@ Modify: Support for better episode sharing on pro version.
 * First version.
 
 == Upgrade Notice ==
+
+= 8.5.0 =
+A new video player, and one player can now hold both audio and video episodes. If you use Podcast Player Pro, update it to 5.9.8 too: it includes a security fix for captions.
 
 = 1.6.0 =
 * Update for many new and improved features.

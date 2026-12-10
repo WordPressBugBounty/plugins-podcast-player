@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: podcast player 8.4.0\n"
+"Project-Id-Version: podcast player 8.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/podcast-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T14:18:59+05:30\n"
+"POT-Creation-Date: 2026-12-03T10:27:08+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: podcast-player\n"
@@ -389,23 +389,23 @@ msgid "Home"
 msgstr ""
 
 #: backend/admin/class-options.php:364
-#: backend/admin/class-options.php:559
+#: backend/admin/class-options.php:568
 msgid "Shortcode"
 msgstr ""
 
 #: backend/admin/class-options.php:367
-#: backend/admin/class-options.php:560
+#: backend/admin/class-options.php:569
 #: backend/inc/class-misc.php:51
 msgid "Settings"
 msgstr ""
 
 #: backend/admin/class-options.php:374
-#: backend/admin/class-options.php:564
+#: backend/admin/class-options.php:573
 msgid "Toolkit"
 msgstr ""
 
 #: backend/admin/class-options.php:379
-#: backend/admin/class-options.php:566
+#: backend/admin/class-options.php:575
 #: backend/admin/templates/help.php:132
 msgid "Help & Support"
 msgstr ""
@@ -524,224 +524,232 @@ msgid "Show the podcaster's support links from the feed (Podcasting 2.0 funding)
 msgstr ""
 
 #: backend/admin/class-options.php:502
-msgid "Protect Podcast Data from Exposure"
+msgid "Show video first"
 msgstr ""
 
 #: backend/admin/class-options.php:504
-msgid "Hide sensitive podcast details, such as feed and audio URLs, from the front-end page source when possible."
+msgid "When an episode has both video and audio, play the video first. Listeners can switch with Listen / Watch. Off: the feed's main file plays first."
 msgstr ""
 
 #: backend/admin/class-options.php:511
-msgid "Episode date timezone"
+msgid "Protect Podcast Data from Exposure"
 msgstr ""
 
 #: backend/admin/class-options.php:513
+msgid "Hide sensitive podcast details, such as feed and audio URLs, from the front-end page source when possible."
+msgstr ""
+
+#: backend/admin/class-options.php:520
+msgid "Episode date timezone"
+msgstr ""
+
+#: backend/admin/class-options.php:522
 msgid "Choose which timezone Podcast Player should use when showing episode dates."
 msgstr ""
 
-#: backend/admin/class-options.php:517
+#: backend/admin/class-options.php:526
 msgid "GMT/ UTC Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:518
+#: backend/admin/class-options.php:527
 msgid "Website Local Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:519
+#: backend/admin/class-options.php:528
 msgid "Feed Data Timezone"
 msgstr ""
 
-#: backend/admin/class-options.php:529
+#: backend/admin/class-options.php:538
 msgid "Show helpful Pro Tips"
 msgstr ""
 
-#: backend/admin/class-options.php:531
+#: backend/admin/class-options.php:540
 msgid "Keep this on to see occasional podcast-specific tips for layouts, search, filters, and episode importing. Turn it off if you prefer a quieter dashboard."
 msgstr ""
 
-#: backend/admin/class-options.php:550
-#: backend/admin/class-options.php:551
+#: backend/admin/class-options.php:559
+#: backend/admin/class-options.php:560
 #: backend/admin/templates/main.php:87
-#: backend/inc/class-widget.php:148
+#: backend/inc/class-widget.php:149
 #: integration/class-elementor-widget.php:17
 #: backend/js/partials/blocks/index.js:7
 msgid "Podcast Player"
 msgstr ""
 
-#: backend/admin/class-options.php:567
+#: backend/admin/class-options.php:576
 msgid "Other Products"
 msgstr ""
 
-#: backend/admin/class-options.php:799
+#: backend/admin/class-options.php:808
 msgid "Working on it..."
 msgstr ""
 
-#: backend/admin/class-options.php:800
+#: backend/admin/class-options.php:809
 msgid "Choose a podcast first."
 msgstr ""
 
-#: backend/admin/class-options.php:801
+#: backend/admin/class-options.php:810
 msgid "Enter a valid source URL first."
 msgstr ""
 
-#: backend/admin/class-options.php:802
+#: backend/admin/class-options.php:811
 msgid "Edit Title"
 msgstr ""
 
-#: backend/admin/class-options.php:803
+#: backend/admin/class-options.php:812
 msgid "Edit Author"
 msgstr ""
 
-#: backend/admin/class-options.php:804
+#: backend/admin/class-options.php:813
 msgid "Add/ Edit Season"
 msgstr ""
 
-#: backend/admin/class-options.php:805
+#: backend/admin/class-options.php:814
 msgid "Add/ Edit categories"
 msgstr ""
 
-#: backend/admin/class-options.php:806
+#: backend/admin/class-options.php:815
 msgid "Add/ Edit Custom Featured Image"
 msgstr ""
 
-#: backend/admin/class-options.php:807
+#: backend/admin/class-options.php:816
 msgid "Comma separated episode categories"
 msgstr ""
 
-#: backend/admin/class-options.php:808
+#: backend/admin/class-options.php:817
 msgid "Save Changes"
 msgstr ""
 
-#: backend/admin/class-options.php:809
+#: backend/admin/class-options.php:818
 msgid "+ Add"
 msgstr ""
 
-#: backend/admin/class-options.php:810
+#: backend/admin/class-options.php:819
 msgid "Select All"
 msgstr ""
 
-#: backend/admin/class-options.php:811
+#: backend/admin/class-options.php:820
 msgid "Unselect All"
 msgstr ""
 
-#: backend/admin/class-options.php:812
+#: backend/admin/class-options.php:821
 msgid "Inverse Selection"
 msgstr ""
 
-#: backend/admin/class-options.php:813
+#: backend/admin/class-options.php:822
 msgid "Import Aborted"
 msgstr ""
 
-#: backend/admin/class-options.php:814
+#: backend/admin/class-options.php:823
 msgid "Aborting Import"
 msgstr ""
 
-#: backend/admin/class-options.php:815
+#: backend/admin/class-options.php:824
 msgid "No changes to save."
 msgstr ""
 
-#: backend/admin/class-options.php:816
+#: backend/admin/class-options.php:825
 msgid "Load More Episodes"
 msgstr ""
 
-#: backend/admin/class-options.php:817
+#: backend/admin/class-options.php:826
 msgid "Remove Custom Image"
 msgstr ""
 
-#: backend/admin/class-options.php:818
+#: backend/admin/class-options.php:827
 msgid "Upload Custom Image"
 msgstr ""
 
-#: backend/admin/class-options.php:819
-#: backend/admin/class-options.php:821
+#: backend/admin/class-options.php:828
+#: backend/admin/class-options.php:830
 #: backend/inc/class-loader.php:70
 #: backend/inc/class-loader.php:72
 msgid "Set Image"
 msgstr ""
 
-#: backend/admin/class-options.php:820
+#: backend/admin/class-options.php:829
 #: backend/inc/class-loader.php:71
 msgid "Select"
 msgstr ""
 
-#: backend/admin/class-options.php:822
+#: backend/admin/class-options.php:831
 msgid "Fetching Apple Podcast ID"
 msgstr ""
 
-#: backend/admin/class-options.php:823
+#: backend/admin/class-options.php:832
 msgid "Looking for apple podcast reviews in"
 msgstr ""
 
-#: backend/admin/class-options.php:824
+#: backend/admin/class-options.php:833
 msgid "Deleting Podcast Reviews"
 msgstr ""
 
-#: backend/admin/class-options.php:825
+#: backend/admin/class-options.php:834
 msgid "Podcast reviews deleted."
 msgstr ""
 
-#: backend/admin/class-options.php:890
+#: backend/admin/class-options.php:899
 msgid "Invalid feed key provided."
 msgstr ""
 
-#: backend/admin/class-options.php:906
-#: frontend/inc/class-feed.php:180
+#: backend/admin/class-options.php:915
+#: frontend/inc/class-feed.php:189
 msgid "RSS Error:"
 msgstr ""
 
-#: backend/admin/class-options.php:908
+#: backend/admin/class-options.php:917
 msgid "Podcast data refreshed."
 msgstr ""
 
-#: backend/admin/class-options.php:920
+#: backend/admin/class-options.php:929
 msgid "Podcast data deleted."
 msgstr ""
 
-#: backend/admin/class-options.php:923
+#: backend/admin/class-options.php:932
 msgid "Unexpected user input."
 msgstr ""
 
-#: backend/admin/class-options.php:954
+#: backend/admin/class-options.php:963
 msgid "Invalid source URL provided."
 msgstr ""
 
-#: backend/admin/class-options.php:962
+#: backend/admin/class-options.php:971
 msgid "Valid Podcast Key Not Available."
 msgstr ""
 
-#: backend/admin/class-options.php:974
+#: backend/admin/class-options.php:983
 msgid "Source URL does not contain valid feed data."
 msgstr ""
 
-#: backend/admin/class-options.php:1004
+#: backend/admin/class-options.php:1013
 msgid "Podcast records merged and the source URL was saved."
 msgstr ""
 
-#: backend/admin/class-options.php:1008
+#: backend/admin/class-options.php:1017
 msgid "The matching podcast record must update its episode identity before the source can be merged."
 msgstr ""
 
-#: backend/admin/class-options.php:1012
+#: backend/admin/class-options.php:1021
 msgid "Unable to merge the matching podcast records."
 msgstr ""
 
-#: backend/admin/class-options.php:1021
+#: backend/admin/class-options.php:1030
 msgid "Unable to update source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1028
+#: backend/admin/class-options.php:1037
 msgid "Source URL saved. Existing players can keep using this podcast entry."
 msgstr ""
 
-#: backend/admin/class-options.php:1046
+#: backend/admin/class-options.php:1055
 msgid "Choose a valid podcast before removing the source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1057
+#: backend/admin/class-options.php:1066
 msgid "Unable to delete source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1064
+#: backend/admin/class-options.php:1073
 msgid "Source URL removed from this podcast."
 msgstr ""
 
@@ -750,39 +758,39 @@ msgid "You are not allowed to dismiss this offer."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:116
-#: backend/inc/class-block.php:239
-#: backend/inc/class-shortcode.php:301
-#: backend/inc/class-widget.php:101
-#: frontend/inc/class-display.php:193
+#: backend/inc/class-block.php:243
+#: backend/inc/class-shortcode.php:304
+#: backend/inc/class-widget.php:102
+#: frontend/inc/class-display.php:194
 msgid "Episode will play after this message."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:148
-#: backend/inc/class-block.php:251
-#: backend/inc/class-shortcode.php:331
-#: backend/inc/class-widget.php:133
-#: frontend/inc/class-display.php:196
+#: backend/inc/class-block.php:255
+#: backend/inc/class-shortcode.php:334
+#: backend/inc/class-widget.php:134
+#: frontend/inc/class-display.php:197
 msgid "Are you enjoying this episode?"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:149
-#: backend/inc/class-block.php:255
-#: backend/inc/class-shortcode.php:332
-#: backend/inc/class-widget.php:134
-#: frontend/inc/class-display.php:197
+#: backend/inc/class-block.php:259
+#: backend/inc/class-shortcode.php:335
+#: backend/inc/class-widget.php:135
+#: frontend/inc/class-display.php:198
 msgid "Thanks for your feedback."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:151
-#: backend/inc/class-block.php:263
-#: backend/inc/class-shortcode.php:334
-#: backend/inc/class-widget.php:136
-#: frontend/inc/class-display.php:199
+#: backend/inc/class-block.php:267
+#: backend/inc/class-shortcode.php:337
+#: backend/inc/class-widget.php:137
+#: frontend/inc/class-display.php:200
 msgid "Sorry you did not like it. Please share your feedback to help us improve."
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:251
-#: backend/inc/class-widget.php:273
+#: backend/inc/class-widget.php:275
 #: helper/functions/class-getters.php:412
 msgid "None"
 msgstr ""
@@ -793,7 +801,7 @@ msgstr ""
 
 #. translators: %s: Subcription service label
 #: backend/admin/class-shortcodegen.php:263
-#: backend/inc/class-widget.php:282
+#: backend/inc/class-widget.php:284
 #, php-format
 msgid "%s Subscription Link"
 msgstr ""
@@ -811,37 +819,37 @@ msgid "Number of primary subscription links"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:308
-#: backend/inc/class-widget.php:327
+#: backend/inc/class-widget.php:329
 msgid "General Options"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:312
-#: backend/inc/class-widget.php:331
+#: backend/inc/class-widget.php:333
 msgid "Title"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:317
-#: backend/inc/class-widget.php:336
+#: backend/inc/class-widget.php:338
 msgid "Podcast Feed URL"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:326
-#: backend/inc/class-widget.php:345
+#: backend/inc/class-widget.php:347
 msgid "Customize Podcast Content"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:330
 #: backend/admin/class-shortcodegen.php:829
 #: backend/admin/class-shortcodegen.php:832
-#: backend/inc/class-widget.php:349
-#: backend/inc/class-widget.php:946
-#: backend/inc/class-widget.php:949
+#: backend/inc/class-widget.php:351
+#: backend/inc/class-widget.php:954
+#: backend/inc/class-widget.php:957
 msgid "Podcast Cover Image"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:335
-#: backend/inc/class-widget.php:354
-#: backend/js/partials/blocks/edit.js:668
+#: backend/inc/class-widget.php:356
+#: backend/js/partials/blocks/edit.js:669
 msgid "Brief Description"
 msgstr ""
 
@@ -858,22 +866,22 @@ msgid "Episodes to skip from the beginning"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:378
-#: backend/inc/class-widget.php:397
-#: backend/js/partials/blocks/edit.js:704
+#: backend/inc/class-widget.php:399
+#: backend/js/partials/blocks/edit.js:705
 msgid "Teaser Text"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:381
-#: backend/inc/class-widget.php:400
+#: backend/inc/class-widget.php:402
 #: helper/functions/class-getters.php:444
-#: backend/js/partials/blocks/edit.js:708
+#: backend/js/partials/blocks/edit.js:709
 msgid "Show Excerpt"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:382
-#: backend/inc/class-widget.php:401
+#: backend/inc/class-widget.php:403
 #: helper/functions/class-getters.php:445
-#: backend/js/partials/blocks/edit.js:709
+#: backend/js/partials/blocks/edit.js:710
 msgid "Show Full Content"
 msgstr ""
 
@@ -883,39 +891,39 @@ msgid "Hide Teaser Text"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:391
-#: backend/inc/class-widget.php:410
-#: backend/js/partials/blocks/edit.js:717
+#: backend/inc/class-widget.php:412
+#: backend/js/partials/blocks/edit.js:718
 msgid "Excerpt Length"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:405
-#: backend/inc/class-widget.php:424
-#: backend/js/partials/blocks/edit.js:727
+#: backend/inc/class-widget.php:426
+#: backend/js/partials/blocks/edit.js:728
 msgid "Excerpt Length Unit"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:408
-#: backend/inc/class-widget.php:427
+#: backend/inc/class-widget.php:429
 #: helper/functions/class-getters.php:453
-#: backend/js/partials/blocks/edit.js:731
+#: backend/js/partials/blocks/edit.js:732
 msgid "Number of words"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:409
-#: backend/inc/class-widget.php:428
+#: backend/inc/class-widget.php:430
 #: helper/functions/class-getters.php:454
-#: backend/js/partials/blocks/edit.js:732
+#: backend/js/partials/blocks/edit.js:733
 msgid "Number of characters"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:418
-#: backend/inc/class-widget.php:437
+#: backend/inc/class-widget.php:439
 msgid "Subscription Button Links"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:422
-#: backend/inc/class-widget.php:441
-#: backend/js/partials/blocks/edit.js:940
+#: backend/inc/class-widget.php:443
+#: backend/js/partials/blocks/edit.js:941
 msgid "Show/Hide Player Items"
 msgstr ""
 
@@ -932,7 +940,7 @@ msgid "Hide podcast header information"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:450
-#: backend/js/partials/blocks/edit.js:965
+#: backend/js/partials/blocks/edit.js:966
 msgid "Hide cover image"
 msgstr ""
 
@@ -977,74 +985,74 @@ msgid "Hide episode featured images"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:521
-#: backend/inc/class-widget.php:540
-#: backend/js/partials/blocks/edit.js:1034
+#: backend/inc/class-widget.php:547
+#: backend/js/partials/blocks/edit.js:1040
 msgid "Podcast Player Styling"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:525
-#: backend/inc/class-widget.php:544
-#: backend/js/partials/blocks/edit.js:1098
+#: backend/inc/class-widget.php:551
+#: backend/js/partials/blocks/edit.js:1104
 msgid "Accent Color"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:530
-#: backend/inc/class-widget.php:549
-#: backend/js/partials/blocks/edit.js:1036
+#: backend/inc/class-widget.php:556
+#: backend/js/partials/blocks/edit.js:1042
 msgid "Podcast Player Display Style"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:537
-#: backend/inc/class-widget.php:556
-#: backend/js/partials/blocks/edit.js:1110
+#: backend/inc/class-widget.php:563
+#: backend/js/partials/blocks/edit.js:1116
 msgid "Sort & Filter Options"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:544
-#: backend/inc/class-widget.php:563
-#: backend/js/partials/blocks/edit.js:1112
+#: backend/inc/class-widget.php:570
+#: backend/js/partials/blocks/edit.js:1118
 msgid "Sort Podcast Episodes By"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:547
-#: backend/inc/class-widget.php:566
+#: backend/inc/class-widget.php:573
 #: helper/functions/class-getters.php:420
-#: backend/js/partials/blocks/edit.js:1116
+#: backend/js/partials/blocks/edit.js:1122
 msgid "Title Descending"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:548
-#: backend/inc/class-widget.php:567
+#: backend/inc/class-widget.php:574
 #: helper/functions/class-getters.php:421
-#: backend/js/partials/blocks/edit.js:1117
+#: backend/js/partials/blocks/edit.js:1123
 msgid "Title Ascending"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:549
-#: backend/inc/class-widget.php:568
+#: backend/inc/class-widget.php:575
 #: helper/functions/class-getters.php:422
-#: backend/js/partials/blocks/edit.js:1118
+#: backend/js/partials/blocks/edit.js:1124
 msgid "Date Descending"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:550
-#: backend/inc/class-widget.php:569
+#: backend/inc/class-widget.php:576
 #: helper/functions/class-getters.php:423
-#: backend/js/partials/blocks/edit.js:1119
+#: backend/js/partials/blocks/edit.js:1125
 msgid "Date Ascending"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:551
-#: backend/inc/class-widget.php:570
+#: backend/inc/class-widget.php:577
 #: helper/functions/class-getters.php:424
-#: backend/js/partials/blocks/edit.js:1120
+#: backend/js/partials/blocks/edit.js:1126
 msgid "Do Not Sort"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:552
-#: backend/inc/class-widget.php:571
+#: backend/inc/class-widget.php:578
 #: helper/functions/class-getters.php:425
-#: backend/js/partials/blocks/edit.js:1121
+#: backend/js/partials/blocks/edit.js:1127
 msgid "Reverse Sort"
 msgstr ""
 
@@ -1053,97 +1061,97 @@ msgid "Only show episodes whose title contains"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:562
-#: backend/inc/class-widget.php:581
-#: backend/js/partials/blocks/edit.js:1130
+#: backend/inc/class-widget.php:588
+#: backend/js/partials/blocks/edit.js:1136
 msgid "Autoplay Behavior"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:565
-#: backend/inc/class-widget.php:584
-#: backend/js/partials/blocks/edit.js:1134
+#: backend/inc/class-widget.php:591
+#: backend/js/partials/blocks/edit.js:1140
 msgid "Default (Follow visual list order)"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:566
-#: backend/inc/class-widget.php:585
-#: backend/js/partials/blocks/edit.js:1135
+#: backend/inc/class-widget.php:592
+#: backend/js/partials/blocks/edit.js:1141
 msgid "Reverse (Opposite of visual list order)"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:567
-#: backend/inc/class-widget.php:586
-#: backend/js/partials/blocks/edit.js:1136
+#: backend/inc/class-widget.php:593
+#: backend/js/partials/blocks/edit.js:1142
 msgid "Disabled (No autoplay)"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:836
-#: backend/inc/class-widget.php:953
+#: backend/inc/class-widget.php:961
 msgid "Click the image to edit/update"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:837
-#: backend/inc/class-widget.php:954
+#: backend/inc/class-widget.php:962
 msgid "Remove Featured Image"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:872
-#: backend/inc/class-widget.php:989
+#: backend/inc/class-widget.php:997
 msgid "Get Episodes by Taxonomy"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:899
 #: backend/admin/templates/toolkit/feed-review.php:29
 #: backend/inc/class-misc.php:114
-#: backend/inc/class-widget.php:1016
+#: backend/inc/class-widget.php:1024
 msgid "Select a Podcast"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:905
-#: backend/inc/class-widget.php:1022
+#: backend/inc/class-widget.php:1030
 msgid "Enter Your Podcast Feed URL"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:943
-#: backend/inc/class-widget.php:1060
+#: backend/inc/class-widget.php:1068
 msgid "Select Terms"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:981
 #: backend/admin/class-shortcodegen.php:1086
-#: backend/inc/class-widget.php:1098
-#: backend/inc/class-widget.php:1203
+#: backend/inc/class-widget.php:1106
+#: backend/inc/class-widget.php:1211
 msgid "Season"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1021
-#: backend/inc/class-widget.php:1138
+#: backend/inc/class-widget.php:1146
 msgid "Show All Episodes"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1056
-#: backend/inc/class-widget.php:1173
-#: backend/js/partials/blocks/edit.js:1163
+#: backend/inc/class-widget.php:1181
+#: backend/js/partials/blocks/edit.js:1169
 msgid "Select Episodes to be displayed"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1125
-#: backend/inc/class-widget.php:1242
+#: backend/inc/class-widget.php:1250
 msgid "Show All Seasons"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1144
-#: backend/inc/class-widget.php:1261
+#: backend/inc/class-widget.php:1269
 msgid "Select seasons to be displayed"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1160
-#: backend/inc/class-widget.php:1277
+#: backend/inc/class-widget.php:1285
 msgid "Show All Categories"
 msgstr ""
 
 #: backend/admin/class-shortcodegen.php:1179
-#: backend/inc/class-widget.php:1296
-#: backend/js/partials/blocks/edit.js:1154
+#: backend/inc/class-widget.php:1304
+#: backend/js/partials/blocks/edit.js:1160
 msgid "Select Categories to be displayed"
 msgstr ""
 
@@ -1676,7 +1684,7 @@ msgstr ""
 msgid "Auto update has been disabled."
 msgstr ""
 
-#: backend/inc/class-block.php:271
+#: backend/inc/class-block.php:275
 msgid "Default"
 msgstr ""
 
@@ -1685,7 +1693,7 @@ msgid "Resources & Articles"
 msgstr ""
 
 #: backend/inc/class-loader.php:255
-msgid "There is an update available to Podcast Player Pro. Please update to Podcast Player Pro v5.9.7. If you have not received an automated update notice, please login to our website and download latest version."
+msgid "There is an update available to Podcast Player Pro. Please update to Podcast Player Pro v5.9.8. If you have not received an automated update notice, please login to our website and download latest version."
 msgstr ""
 
 #: backend/inc/class-misc.php:62
@@ -1696,138 +1704,142 @@ msgstr ""
 msgid "Get Pro"
 msgstr ""
 
-#: backend/inc/class-shortcode.php:351
-#: backend/inc/class-shortcode.php:429
-#: backend/inc/class-shortcode.php:462
+#: backend/inc/class-shortcode.php:354
+#: backend/inc/class-shortcode.php:432
+#: backend/inc/class-shortcode.php:465
 msgid "Invalid data provided"
 msgstr ""
 
-#: backend/inc/class-shortcode.php:400
-#: backend/inc/class-shortcode.php:493
+#: backend/inc/class-shortcode.php:403
+#: backend/inc/class-shortcode.php:496
 msgid "Shortcode data not provided correctly."
 msgstr ""
 
-#: backend/inc/class-shortcode.php:412
+#: backend/inc/class-shortcode.php:415
 msgid "Shortcode created successfully."
 msgstr ""
 
-#: backend/inc/class-shortcode.php:501
+#: backend/inc/class-shortcode.php:504
 msgid "Shortcode updated successfully."
 msgstr ""
 
-#: backend/inc/class-widget.php:145
+#: backend/inc/class-widget.php:146
 msgid "Create a podcast player widget."
 msgstr ""
 
-#: backend/inc/class-widget.php:287
-#: backend/js/partials/blocks/edit.js:743
-#: backend/js/partials/blocks/edit.js:752
-#: backend/js/partials/blocks/edit.js:761
-#: backend/js/partials/blocks/edit.js:770
-#: backend/js/partials/blocks/edit.js:779
-#: backend/js/partials/blocks/edit.js:788
-#: backend/js/partials/blocks/edit.js:797
-#: backend/js/partials/blocks/edit.js:806
-#: backend/js/partials/blocks/edit.js:815
-#: backend/js/partials/blocks/edit.js:824
-#: backend/js/partials/blocks/edit.js:833
-#: backend/js/partials/blocks/edit.js:842
-#: backend/js/partials/blocks/edit.js:851
-#: backend/js/partials/blocks/edit.js:860
-#: backend/js/partials/blocks/edit.js:869
-#: backend/js/partials/blocks/edit.js:878
-#: backend/js/partials/blocks/edit.js:887
-#: backend/js/partials/blocks/edit.js:896
-#: backend/js/partials/blocks/edit.js:905
-#: backend/js/partials/blocks/edit.js:914
+#: backend/inc/class-widget.php:289
+#: backend/js/partials/blocks/edit.js:744
+#: backend/js/partials/blocks/edit.js:753
+#: backend/js/partials/blocks/edit.js:762
+#: backend/js/partials/blocks/edit.js:771
+#: backend/js/partials/blocks/edit.js:780
+#: backend/js/partials/blocks/edit.js:789
+#: backend/js/partials/blocks/edit.js:798
+#: backend/js/partials/blocks/edit.js:807
+#: backend/js/partials/blocks/edit.js:816
+#: backend/js/partials/blocks/edit.js:825
+#: backend/js/partials/blocks/edit.js:834
+#: backend/js/partials/blocks/edit.js:843
+#: backend/js/partials/blocks/edit.js:852
+#: backend/js/partials/blocks/edit.js:861
+#: backend/js/partials/blocks/edit.js:870
+#: backend/js/partials/blocks/edit.js:879
+#: backend/js/partials/blocks/edit.js:888
+#: backend/js/partials/blocks/edit.js:897
+#: backend/js/partials/blocks/edit.js:906
+#: backend/js/partials/blocks/edit.js:915
 msgid "Add a Podcast Subscription link"
 msgstr ""
 
-#: backend/inc/class-widget.php:303
+#: backend/inc/class-widget.php:305
 msgid "Podcast Subscription Menu."
 msgstr ""
 
-#: backend/inc/class-widget.php:309
-#: backend/js/partials/blocks/edit.js:929
+#: backend/inc/class-widget.php:311
+#: backend/js/partials/blocks/edit.js:930
 msgid "Number of Primary Subscription Links"
 msgstr ""
 
-#: backend/inc/class-widget.php:363
+#: backend/inc/class-widget.php:365
 msgid "Number of episodes to show at a time."
 msgstr ""
 
-#: backend/inc/class-widget.php:376
+#: backend/inc/class-widget.php:378
 msgid "Show initial loaded episodes without scrolling."
 msgstr ""
 
-#: backend/inc/class-widget.php:384
+#: backend/inc/class-widget.php:386
 msgid "Number of episodes to skip from the beginning."
 msgstr ""
 
-#: backend/inc/class-widget.php:402
-#: backend/js/partials/blocks/edit.js:710
+#: backend/inc/class-widget.php:404
+#: backend/js/partials/blocks/edit.js:711
 msgid "Do not Show Teaser Text"
 msgstr ""
 
-#: backend/inc/class-widget.php:448
+#: backend/inc/class-widget.php:450
 msgid "Show Podcast Header by Default."
 msgstr ""
 
-#: backend/inc/class-widget.php:456
-#: backend/js/partials/blocks/edit.js:952
+#: backend/inc/class-widget.php:458
+#: backend/js/partials/blocks/edit.js:953
 msgid "Show episodes list by default on mini player."
 msgstr ""
 
-#: backend/inc/class-widget.php:464
+#: backend/inc/class-widget.php:466
 msgid "Hide Podcast Header Information."
 msgstr ""
 
-#: backend/inc/class-widget.php:469
+#: backend/inc/class-widget.php:471
 msgid "Hide cover image."
 msgstr ""
 
-#: backend/inc/class-widget.php:477
+#: backend/inc/class-widget.php:479
 msgid "Hide Podcast Title."
 msgstr ""
 
-#: backend/inc/class-widget.php:485
+#: backend/inc/class-widget.php:487
 msgid "Hide Podcast Description."
 msgstr ""
 
-#: backend/inc/class-widget.php:493
+#: backend/inc/class-widget.php:495
 msgid "Hide Custom menu."
 msgstr ""
 
-#: backend/inc/class-widget.php:501
+#: backend/inc/class-widget.php:503
 msgid "Hide Podcast Search."
 msgstr ""
 
-#: backend/inc/class-widget.php:506
+#: backend/inc/class-widget.php:508
 msgid "Hide Episode Author/Podcaster Name."
 msgstr ""
 
-#: backend/inc/class-widget.php:511
+#: backend/inc/class-widget.php:513
 msgid "Hide Episode Text Content/Transcript."
 msgstr ""
 
-#: backend/inc/class-widget.php:519
+#: backend/inc/class-widget.php:521
 msgid "Hide Load More Episodes Button."
 msgstr ""
 
-#: backend/inc/class-widget.php:524
+#: backend/inc/class-widget.php:526
 msgid "Hide Episode Download Link."
 msgstr ""
 
-#: backend/inc/class-widget.php:529
+#: backend/inc/class-widget.php:531
 msgid "Hide Social Share Links."
 msgstr ""
 
-#: backend/inc/class-widget.php:534
+#: backend/inc/class-widget.php:536
 msgid "Hide Episodes Featured Image."
 msgstr ""
 
-#: backend/inc/class-widget.php:576
-#: backend/js/partials/blocks/edit.js:1125
+#: backend/inc/class-widget.php:541
+msgid "Show video first (episodes with video and audio)."
+msgstr ""
+
+#: backend/inc/class-widget.php:583
+#: backend/js/partials/blocks/edit.js:1131
 msgid "Show episodes only if title contains following"
 msgstr ""
 
@@ -1863,129 +1875,288 @@ msgstr ""
 msgid "Podcast fetch class does not exist."
 msgstr ""
 
-#: frontend/inc/class-feed.php:546
-#: frontend/inc/class-feed.php:611
+#: frontend/inc/class-feed.php:560
+#: frontend/inc/class-feed.php:625
 msgid "Invalid request payload."
 msgstr ""
 
-#: frontend/inc/class-loader.php:424
+#: frontend/inc/class-loader.php:362
 msgid "Your Message"
 msgstr ""
 
-#: frontend/inc/class-loader.php:425
+#: frontend/inc/class-loader.php:363
 msgid "Your Email"
 msgstr ""
 
-#: frontend/inc/class-loader.php:426
+#: frontend/inc/class-loader.php:364
 msgid "Your Name"
 msgstr ""
 
-#: frontend/inc/class-loader.php:427
+#: frontend/inc/class-loader.php:365
 msgid "Send"
 msgstr ""
 
-#: frontend/inc/class-loader.php:428
+#: frontend/inc/class-loader.php:366
 msgid "Thanks for your feedback"
 msgstr ""
 
-#: frontend/inc/class-loader.php:430
+#: frontend/inc/class-loader.php:368
 msgid "Playback position"
 msgstr ""
 
 #. translators: Seek slider value. 1: elapsed time, 2: total duration, e.g. "03:12 of 45:00".
-#: frontend/inc/class-loader.php:432
+#: frontend/inc/class-loader.php:370
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: frontend/inc/class-loader.php:433
+#: frontend/inc/class-loader.php:371
 msgid "Audio Player"
 msgstr ""
 
-#: frontend/inc/class-loader.php:434
+#: frontend/inc/class-loader.php:372
 msgid "Video Player"
 msgstr ""
 
-#: frontend/inc/class-loader.php:435
+#: frontend/inc/class-loader.php:373
 #: frontend/templates/misc/buttons/playpause.php:27
 #: frontend/templates/misc/js/controls.php:42
 msgid "Play Pause"
 msgstr ""
 
-#: frontend/inc/class-loader.php:436
+#: frontend/inc/class-loader.php:374
 msgid "Fullscreen"
 msgstr ""
 
-#: frontend/inc/class-loader.php:437
+#: frontend/inc/class-loader.php:375
 msgid "Exit fullscreen"
 msgstr ""
 
-#: frontend/inc/class-loader.php:438
+#: frontend/inc/class-loader.php:376
 #: frontend/templates/misc/js/controls.php:158
 #: frontend/templates/misc/js/vshare.php:76
 msgid "Episode link"
 msgstr ""
 
-#: frontend/inc/class-loader.php:439
+#: frontend/inc/class-loader.php:377
 msgid "Close captions"
 msgstr ""
 
-#: frontend/inc/class-loader.php:440
+#: frontend/inc/class-loader.php:378
 msgid "Close feedback"
 msgstr ""
 
-#: frontend/inc/class-loader.php:441
+#: frontend/inc/class-loader.php:379
 msgid "I like this episode"
 msgstr ""
 
-#: frontend/inc/class-loader.php:442
+#: frontend/inc/class-loader.php:380
 msgid "I do not like this episode"
 msgstr ""
 
 #. translators: %s: episode title. Name of the button that plays this episode.
-#: frontend/inc/class-loader.php:444
+#: frontend/inc/class-loader.php:382
 #: frontend/templates/list/entry-modern.php:37
 #, php-format
 msgid "Play %s"
 msgstr ""
 
 #. translators: %s: podcast title. Name of the sticky player for screen readers.
-#: frontend/inc/class-loader.php:446
+#: frontend/inc/class-loader.php:384
 #, php-format
 msgid "Now playing: %s"
 msgstr ""
 
-#: frontend/inc/class-loader.php:447
+#: frontend/inc/class-loader.php:385
 msgid "Podcast player"
 msgstr ""
 
-#: frontend/inc/class-loader.php:449
+#: frontend/inc/class-loader.php:387
 msgid "Episode player"
 msgstr ""
 
-#: frontend/inc/class-loader.php:451
+#: frontend/inc/class-loader.php:389
 msgid "Episode text"
 msgstr ""
 
-#: frontend/inc/class-loader.php:453
-#: frontend/inc/class-render.php:739
+#: frontend/inc/class-loader.php:391
+#: frontend/inc/class-render.php:750
 msgid "Support the show"
 msgstr ""
 
-#: frontend/inc/class-loader.php:454
-#: frontend/inc/class-render.php:766
+#: frontend/inc/class-loader.php:392
+#: frontend/inc/class-render.php:777
 msgid "Support this episode"
 msgstr ""
 
-#: frontend/inc/class-loader.php:545
+#: frontend/inc/class-loader.php:394
+msgid "Play"
+msgstr ""
+
+#: frontend/inc/class-loader.php:395
+msgid "Pause"
+msgstr ""
+
+#: frontend/inc/class-loader.php:396
+msgid "Play video"
+msgstr ""
+
+#. translators: %s: episode length, e.g. "45:00". Name of the large Play button over a video.
+#: frontend/inc/class-loader.php:398
+#, php-format
+msgid "Play video, %s"
+msgstr ""
+
+#: frontend/inc/class-loader.php:399
+msgid "Back 10 seconds"
+msgstr ""
+
+#: frontend/inc/class-loader.php:400
+msgid "Forward 30 seconds"
+msgstr ""
+
+#. translators: %s: playback speed, e.g. "1.5".
+#: frontend/inc/class-loader.php:402
+#, php-format
+msgid "Playback speed %sx"
+msgstr ""
+
+#: frontend/inc/class-loader.php:403
+#: frontend/templates/misc/js/controls.php:162
+#: frontend/templates/misc/js/controls.php:165
+msgid "Captions"
+msgstr ""
+
+#. translators: Name of the captions button, which shows "CC". Keep the name starting with the text the button shows.
+#: frontend/inc/class-loader.php:405
+msgid "CC (captions)"
+msgstr ""
+
+#: frontend/inc/class-loader.php:406
+msgid "Captions on"
+msgstr ""
+
+#: frontend/inc/class-loader.php:407
+msgid "Captions off"
+msgstr ""
+
+#: frontend/inc/class-loader.php:408
+msgid "Mute"
+msgstr ""
+
+#: frontend/inc/class-loader.php:409
+msgid "Unmute"
+msgstr ""
+
+#: frontend/inc/class-loader.php:410
+msgid "Muted"
+msgstr ""
+
+#: frontend/inc/class-loader.php:411
+msgid "Sound on"
+msgstr ""
+
+#: frontend/inc/class-loader.php:412
+msgid "Picture-in-picture"
+msgstr ""
+
+#: frontend/inc/class-loader.php:413
+msgid "Playing in picture-in-picture"
+msgstr ""
+
+#: frontend/inc/class-loader.php:414
+msgid "Picture-in-picture closed"
+msgstr ""
+
+#: frontend/inc/class-loader.php:415
+msgid "Bring it back"
+msgstr ""
+
+#: frontend/inc/class-loader.php:416
+msgid "Picture-in-picture is not available."
+msgstr ""
+
+#: frontend/inc/class-loader.php:417
+msgid "Playing"
+msgstr ""
+
+#: frontend/inc/class-loader.php:418
+msgid "Paused"
+msgstr ""
+
+#: frontend/inc/class-loader.php:420
+msgid "Episode ended"
+msgstr ""
+
+#: frontend/inc/class-loader.php:421
+msgid "Minimize: keep listening in the bar"
+msgstr ""
+
+#: frontend/inc/class-loader.php:422
+msgid "Close video"
+msgstr ""
+
+#: frontend/inc/class-loader.php:423
+msgid "Replay"
+msgstr ""
+
+#: frontend/inc/class-loader.php:425
+msgid "Next episode"
+msgstr ""
+
+#. translators: %s: episode title. Name of the end screen's next-episode button.
+#: frontend/inc/class-loader.php:427
+#, php-format
+msgid "Next episode: %s"
+msgstr ""
+
+#: frontend/inc/class-loader.php:428
+msgid "This video could not load. Playing the audio instead."
+msgstr ""
+
+#. translators: %s: episode title. Name of the window that plays a video (List and Grid styles).
+#: frontend/inc/class-loader.php:430
+#, php-format
+msgid "Video: %s"
+msgstr ""
+
+#: frontend/inc/class-loader.php:432
+msgid "Watch video"
+msgstr ""
+
+#: frontend/inc/class-loader.php:433
+msgid "Back to video"
+msgstr ""
+
+#: frontend/inc/class-loader.php:435
+msgid "Watch or listen"
+msgstr ""
+
+#: frontend/inc/class-loader.php:436
+msgid "Watch"
+msgstr ""
+
+#: frontend/inc/class-loader.php:437
+msgid "Listen"
+msgstr ""
+
+#: frontend/inc/class-loader.php:438
+msgid "Watching the video."
+msgstr ""
+
+#: frontend/inc/class-loader.php:439
+msgid "Listening to the audio."
+msgstr ""
+
+#: frontend/inc/class-loader.php:530
 msgid "Minimize or Close the player"
 msgstr ""
 
-#: frontend/inc/class-render.php:1058
+#: frontend/inc/class-render.php:1128
 msgid "Listen More Episodes"
 msgstr ""
 
-#: frontend/inc/class-render.php:1085
+#: frontend/inc/class-render.php:1155
 msgid "Search Results placeholder"
 msgstr ""
 
@@ -1997,7 +2168,7 @@ msgstr ""
 #: frontend/templates/header/menu/default-links.php:28
 #: frontend/templates/header/menu/podcast-menu.php:26
 #: frontend/templates/header/menu/podcast-menu.php:28
-#: backend/js/partials/blocks/edit.js:921
+#: backend/js/partials/blocks/edit.js:922
 msgid "Podcast Subscription Menu"
 msgstr ""
 
@@ -2145,11 +2316,6 @@ msgstr ""
 #: frontend/templates/misc/js/controls.php:147
 #: frontend/templates/misc/js/vshare.php:65
 msgid "Copied"
-msgstr ""
-
-#: frontend/templates/misc/js/controls.php:162
-#: frontend/templates/misc/js/controls.php:165
-msgid "Captions"
 msgstr ""
 
 #: frontend/templates/subscribe/amazon.php:25
@@ -2345,72 +2511,72 @@ msgid "Catalogue (Legacy) Player"
 msgstr ""
 
 #: helper/functions/class-getters.php:477
-#: backend/js/partials/blocks/edit.js:1084
+#: backend/js/partials/blocks/edit.js:1090
 msgid "Dark Text"
 msgstr ""
 
 #: helper/functions/class-getters.php:478
-#: backend/js/partials/blocks/edit.js:1085
+#: backend/js/partials/blocks/edit.js:1091
 msgid "Light Text"
 msgstr ""
 
 #: helper/functions/class-getters.php:485
-#: backend/js/partials/blocks/edit.js:369
+#: backend/js/partials/blocks/edit.js:370
 msgid "No Cropping"
 msgstr ""
 
 #: helper/functions/class-getters.php:486
-#: backend/js/partials/blocks/edit.js:370
+#: backend/js/partials/blocks/edit.js:371
 msgid "Landscape (4:3)"
 msgstr ""
 
 #: helper/functions/class-getters.php:487
-#: backend/js/partials/blocks/edit.js:371
+#: backend/js/partials/blocks/edit.js:372
 msgid "Landscape (3:2)"
 msgstr ""
 
 #: helper/functions/class-getters.php:488
-#: backend/js/partials/blocks/edit.js:372
+#: backend/js/partials/blocks/edit.js:373
 msgid "Portrait (3:4)"
 msgstr ""
 
 #: helper/functions/class-getters.php:489
-#: backend/js/partials/blocks/edit.js:373
+#: backend/js/partials/blocks/edit.js:374
 msgid "Portrait (2:3)"
 msgstr ""
 
 #: helper/functions/class-getters.php:490
-#: backend/js/partials/blocks/edit.js:374
+#: backend/js/partials/blocks/edit.js:375
 msgid "Widescreen (16:9)"
 msgstr ""
 
 #: helper/functions/class-getters.php:491
-#: backend/js/partials/blocks/edit.js:375
+#: backend/js/partials/blocks/edit.js:376
 msgid "Square (1:1)"
 msgstr ""
 
 #: helper/functions/class-getters.php:497
-#: backend/js/partials/blocks/edit.js:378
+#: backend/js/partials/blocks/edit.js:379
 msgid "Top Left Cropping"
 msgstr ""
 
 #: helper/functions/class-getters.php:498
-#: backend/js/partials/blocks/edit.js:379
+#: backend/js/partials/blocks/edit.js:380
 msgid "Top Center Cropping"
 msgstr ""
 
 #: helper/functions/class-getters.php:499
-#: backend/js/partials/blocks/edit.js:380
+#: backend/js/partials/blocks/edit.js:381
 msgid "Center Cropping"
 msgstr ""
 
 #: helper/functions/class-getters.php:500
-#: backend/js/partials/blocks/edit.js:382
+#: backend/js/partials/blocks/edit.js:383
 msgid "Bottom Left Cropping"
 msgstr ""
 
 #: helper/functions/class-getters.php:501
-#: backend/js/partials/blocks/edit.js:381
+#: backend/js/partials/blocks/edit.js:382
 msgid "Bottom Center Cropping"
 msgstr ""
 
@@ -2625,370 +2791,374 @@ msgstr ""
 msgid "Season %s"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:500
+#: backend/js/partials/blocks/edit.js:501
 msgid "Enter URL here…"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:510
+#: backend/js/partials/blocks/edit.js:511
 msgid "Enter Audio/Video Link (i.e, mp3, ogg, m4a etc.)"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:517
+#: backend/js/partials/blocks/edit.js:518
 msgid "Show Podcast"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:524
-#: backend/js/partials/blocks/edit.js:558
+#: backend/js/partials/blocks/edit.js:525
+#: backend/js/partials/blocks/edit.js:559
 msgid "Setup Fetching Method"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:526
-#: backend/js/partials/blocks/edit.js:560
+#: backend/js/partials/blocks/edit.js:527
+#: backend/js/partials/blocks/edit.js:561
 msgid "Fetch Podcast Episodes"
-msgstr ""
-
-#: backend/js/partials/blocks/edit.js:530
-#: backend/js/partials/blocks/edit.js:564
-msgid "from Feed"
 msgstr ""
 
 #: backend/js/partials/blocks/edit.js:531
 #: backend/js/partials/blocks/edit.js:565
-msgid "from Post"
+msgid "from Feed"
 msgstr ""
 
 #: backend/js/partials/blocks/edit.js:532
 #: backend/js/partials/blocks/edit.js:566
+msgid "from Post"
+msgstr ""
+
+#: backend/js/partials/blocks/edit.js:533
+#: backend/js/partials/blocks/edit.js:567
 msgid "from Audio/Video URL"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:545
+#: backend/js/partials/blocks/edit.js:546
 msgid "Edit RSS URL"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:572
+#: backend/js/partials/blocks/edit.js:573
 msgid "Select Post Type"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:581
+#: backend/js/partials/blocks/edit.js:582
 msgid "Get items by Taxonomy"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:593
+#: backend/js/partials/blocks/edit.js:594
 msgid "Select Taxonomy Terms"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:599
+#: backend/js/partials/blocks/edit.js:600
 msgid "Episode Title"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:607
+#: backend/js/partials/blocks/edit.js:608
 msgid "Podcast episode link for social sharing (optional)"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:615
-#: backend/js/partials/blocks/edit.js:1018
+#: backend/js/partials/blocks/edit.js:616
+#: backend/js/partials/blocks/edit.js:1019
 msgid "Hide Episode Download Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:623
-#: backend/js/partials/blocks/edit.js:1023
+#: backend/js/partials/blocks/edit.js:624
+#: backend/js/partials/blocks/edit.js:1024
 msgid "Hide Social Share Links"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:631
+#: backend/js/partials/blocks/edit.js:632
 msgid "Change Podcast Content"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:635
+#: backend/js/partials/blocks/edit.js:636
 msgid "Podcast Title"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:649
+#: backend/js/partials/blocks/edit.js:650
 msgid "Upload Cover Image"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:654
+#: backend/js/partials/blocks/edit.js:655
 msgid "Cover Image"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:664
+#: backend/js/partials/blocks/edit.js:665
 msgid "Remove Cover Image"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:669
+#: backend/js/partials/blocks/edit.js:670
 msgid "Change Default Podcast Description"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:676
+#: backend/js/partials/blocks/edit.js:677
 msgid "Number of episodes to show at a time"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:686
+#: backend/js/partials/blocks/edit.js:687
 msgid "Show initial loaded episodes without scrolling"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:694
+#: backend/js/partials/blocks/edit.js:695
 msgid "Number of episodes to skip from the beginning"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:739
+#: backend/js/partials/blocks/edit.js:740
 msgid "Subscription Buttons"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:744
+#: backend/js/partials/blocks/edit.js:745
 msgid "Apple Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:753
+#: backend/js/partials/blocks/edit.js:754
 msgid "Google Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:762
+#: backend/js/partials/blocks/edit.js:763
 msgid "Spotify Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:771
+#: backend/js/partials/blocks/edit.js:772
 msgid "Breaker Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:780
+#: backend/js/partials/blocks/edit.js:781
 msgid "Castbox Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:789
+#: backend/js/partials/blocks/edit.js:790
 msgid "Castro Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:798
+#: backend/js/partials/blocks/edit.js:799
 msgid "iHeart Radio Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:807
+#: backend/js/partials/blocks/edit.js:808
 msgid "Amazon Music Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:816
+#: backend/js/partials/blocks/edit.js:817
 msgid "Overcast Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:825
+#: backend/js/partials/blocks/edit.js:826
 msgid "Pocket Casts Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:834
+#: backend/js/partials/blocks/edit.js:835
 msgid "Podcast Addict Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:843
+#: backend/js/partials/blocks/edit.js:844
 msgid "Podchaser Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:852
+#: backend/js/partials/blocks/edit.js:853
 msgid "Radio Public Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:861
+#: backend/js/partials/blocks/edit.js:862
 msgid "SoundCloud Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:870
+#: backend/js/partials/blocks/edit.js:871
 msgid "Pandora Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:879
+#: backend/js/partials/blocks/edit.js:880
 msgid "Tune In Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:888
+#: backend/js/partials/blocks/edit.js:889
 msgid "YouTube Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:897
+#: backend/js/partials/blocks/edit.js:898
 msgid "Bull Horn Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:906
+#: backend/js/partials/blocks/edit.js:907
 msgid "Podbean Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:915
+#: backend/js/partials/blocks/edit.js:916
 msgid "PlayerFM Subscription Link"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:944
+#: backend/js/partials/blocks/edit.js:945
 msgid "Show Podcast Header by Default"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:958
+#: backend/js/partials/blocks/edit.js:959
 msgid "Hide Podcast Header"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:973
+#: backend/js/partials/blocks/edit.js:974
 msgid "Hide Podcast Title"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:981
+#: backend/js/partials/blocks/edit.js:982
 msgid "Hide Podcast Description"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:989
+#: backend/js/partials/blocks/edit.js:990
 msgid "Hide Custom menu"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:995
+#: backend/js/partials/blocks/edit.js:996
 msgid "Hide Podcast Search"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1000
+#: backend/js/partials/blocks/edit.js:1001
 msgid "Hide Episode Author/Podcaster Name"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1007
+#: backend/js/partials/blocks/edit.js:1008
 msgid "Hide Episode Text Content/Transcript"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1013
+#: backend/js/partials/blocks/edit.js:1014
 msgid "Hide Load More Episodes Button"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1028
+#: backend/js/partials/blocks/edit.js:1029
 msgid "Hide Episodes Featured Image"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1044
+#: backend/js/partials/blocks/edit.js:1034
+msgid "Show Video First (Episodes with Video and Audio)"
+msgstr ""
+
+#: backend/js/partials/blocks/edit.js:1050
 msgid "Thumbnail Cropping"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1053
+#: backend/js/partials/blocks/edit.js:1059
 msgid "Thumbnail Cropping Position"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1062
+#: backend/js/partials/blocks/edit.js:1068
 msgid "Grid Columns"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1072
+#: backend/js/partials/blocks/edit.js:1078
 msgid "Select Font Family"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1081
+#: backend/js/partials/blocks/edit.js:1087
 msgid "Text Color Scheme"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1092
+#: backend/js/partials/blocks/edit.js:1098
 msgid "Podcast Player Color Scheme"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1103
+#: backend/js/partials/blocks/edit.js:1109
 msgid "Player Background Color"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1145
+#: backend/js/partials/blocks/edit.js:1151
 msgid "Select Seasons to be displayed"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1169
+#: backend/js/partials/blocks/edit.js:1175
 msgid "Show or Hide above selected episodes"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1173
+#: backend/js/partials/blocks/edit.js:1179
 msgid "Show above selected episodes"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1174
+#: backend/js/partials/blocks/edit.js:1180
 msgid "Hide above selected episodes"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1182
+#: backend/js/partials/blocks/edit.js:1188
 msgid "Custom Audio Message"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1184
+#: backend/js/partials/blocks/edit.js:1190
 msgid "Enter URL of mp3 audio file to be played"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1189
+#: backend/js/partials/blocks/edit.js:1195
 msgid "Replay Frequency"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1190
+#: backend/js/partials/blocks/edit.js:1196
 msgid "After how many episodes the audio should be replayed"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1197
+#: backend/js/partials/blocks/edit.js:1203
 msgid "When to start playing the audio message"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1201
+#: backend/js/partials/blocks/edit.js:1207
 msgid "Start of the Episode"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1202
+#: backend/js/partials/blocks/edit.js:1208
 msgid "End of the Episode"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1203
+#: backend/js/partials/blocks/edit.js:1209
 msgid "Custom Time"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1248
+#: backend/js/partials/blocks/edit.js:1254
 msgid "Message to be displayed while playing audio."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1256
+#: backend/js/partials/blocks/edit.js:1262
 msgid "Allow User Feedback"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1258
+#: backend/js/partials/blocks/edit.js:1264
 msgid "Enable User Feedback"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1266
+#: backend/js/partials/blocks/edit.js:1272
 msgid "Show Form After Play Time (Seconds)"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1267
+#: backend/js/partials/blocks/edit.js:1273
 msgid "Show the form only after the episode has played for the specified seconds."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1275
+#: backend/js/partials/blocks/edit.js:1281
 msgid "Feedback Text"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1278
+#: backend/js/partials/blocks/edit.js:1284
 msgid "Initial message to get listener feedback."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1281
+#: backend/js/partials/blocks/edit.js:1287
 msgid "Positive Feedback Response"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1284
+#: backend/js/partials/blocks/edit.js:1290
 msgid "Message for listeners if they give positive feedback."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1287
+#: backend/js/partials/blocks/edit.js:1293
 msgid "Positive Feedback URL"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1290
+#: backend/js/partials/blocks/edit.js:1296
 msgid "Apple podcast or other URL for listener to give positive rating."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1293
+#: backend/js/partials/blocks/edit.js:1299
 msgid "Negative Feedback Response"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1296
+#: backend/js/partials/blocks/edit.js:1302
 msgid "Message for listeners if they give negative feedback."
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1299
+#: backend/js/partials/blocks/edit.js:1305
 msgid "Show Negative Feedback Form"
 msgstr ""
 
-#: backend/js/partials/blocks/edit.js:1302
+#: backend/js/partials/blocks/edit.js:1308
 msgid "Show form to get detailed negative feedback."
 msgstr ""
 

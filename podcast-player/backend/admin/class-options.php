@@ -498,6 +498,15 @@ class Options {
 					'default'     => 'yes',
 					'section'     => 'design',
 				),
+				'video_first'      => array(
+					'name'        => esc_html__( 'Show video first', 'podcast-player' ),
+					'id'          => 'video_first',
+					'description' => esc_html__( 'When an episode has both video and audio, play the video first. Listeners can switch with Listen / Watch. Off: the feed\'s main file plays first.', 'podcast-player' ),
+					'link'        => '',
+					'type'        => 'checkbox',
+					'default'     => '',
+					'section'     => 'design',
+				),
 				'hide_data'        => array(
 					'name'        => esc_html__( 'Protect Podcast Data from Exposure', 'podcast-player' ),
 					'id'          => 'hide_data',

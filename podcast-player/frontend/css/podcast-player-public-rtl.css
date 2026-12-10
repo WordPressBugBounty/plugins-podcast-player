@@ -1538,6 +1538,10 @@ button.episode-list__load-more:hover, button.episode-list__load-more:focus {
   animation: ppjs__btn-spinner 1s linear infinite;
 }
 
+[dir=rtl] .ppjs__audio .ppjs__button.ppjs__playpause-button button.buffering .icon-pp-refresh {
+  animation-name: ppjs__btn-spinner-rtl;
+}
+
 .ppjs__audio .ppjs__button.ppjs__playpause-button button.playing .icon-pp-play {
   display: none;
 }
@@ -1607,6 +1611,10 @@ button.episode-list__load-more:hover, button.episode-list__load-more:focus {
 .ppjs__video .ppjs__button.ppjs__playpause-button button.buffering .icon-pp-refresh {
   display: block;
   animation: ppjs__btn-spinner 1s linear infinite;
+}
+
+[dir=rtl] .ppjs__video .ppjs__button.ppjs__playpause-button button.buffering .icon-pp-refresh {
+  animation-name: ppjs__btn-spinner-rtl;
 }
 
 .ppjs__video .ppjs__button.ppjs__playpause-button button.playing .icon-pp-play {
@@ -2163,6 +2171,16 @@ button.episode-list__load-more:hover, button.episode-list__load-more:focus {
   }
 }
 
+@keyframes ppjs__btn-spinner-rtl {
+  0% {
+    transform: translate(50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(50%, -50%) rotate(360deg);
+  }
+}
+
 @keyframes buffering-stripes {
   from {
     background-position: 0 0;
@@ -2257,6 +2275,23 @@ input.pp-copylink {
 .ppjs__control_btns > .ppjs__skip-prev-button,
 .ppjs__control_btns > .ppjs__skip-backward-button {
   order: -1;
+}
+
+.ppjs__button.ppjs__cc-button.pp-cc-on {
+  position: relative;
+}
+
+.ppjs__button.ppjs__cc-button.pp-cc-on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .ppjs__img-wrapper {
@@ -2838,10 +2873,6 @@ a.ppjs__episode-excerpt .ppjs__more {
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.has-featured.narrow-player.light-color .pod-launch {
-  background-color: rgba(0, 0, 0, 0.85);
-}
-
 .pod-launch button.pod-launch__button {
   background-color: transparent !important;
   color: #333333 !important;
@@ -2905,6 +2936,299 @@ a.ppjs__episode-excerpt .ppjs__more {
   margin-left: 15px;
 }
 
+.pp-video {
+  position: relative;
+  aspect-ratio: 16/9;
+  max-height: 70vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000;
+  container: pp-video/inline-size;
+}
+
+.pp-video[hidden] {
+  display: none !important;
+}
+
+.pp-video video {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: contain;
+  background: #000;
+  cursor: pointer;
+}
+
+.pp-podcast .pp-video-dialog {
+  box-sizing: border-box;
+  width: min(1100px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.pp-podcast .pp-video-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.pp-podcast .pp-video-dialog .pp-video {
+  max-height: calc(100vh - 32px);
+}
+
+.pp-modal-window.pp-video-open,
+.pp-modal-window.pp-video-open * {
+  visibility: hidden !important;
+}
+
+.pp-modal-window .ppjs__back-video-button {
+  position: relative;
+  margin: 0 14px !important;
+}
+
+.pp-modal-window .ppjs__back-video-button[hidden] {
+  display: none !important;
+}
+
+.pp-modal-window .ppjs__back-video-button::before, .pp-modal-window .ppjs__back-video-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 24px;
+  transform: translateY(-50%);
+  background: currentColor;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+[dir="ltr"] .pp-modal-window .ppjs__back-video-button::before {
+  left: -10px;
+}
+
+[dir="rtl"] .pp-modal-window .ppjs__back-video-button::before {
+  right: -10px;
+}
+
+[dir="ltr"] .pp-modal-window .ppjs__back-video-button::after {
+  right: -10px;
+}
+
+[dir="rtl"] .pp-modal-window .ppjs__back-video-button::after {
+  left: -10px;
+}
+
+.pp-podcast .ppjs__back-video-button[hidden] {
+  display: none !important;
+}
+
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__img-wrapper,
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__secondary-controls,
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__additional_controls,
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__atime-container,
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__audio-timer,
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__audio-time-rail {
+  display: none !important;
+}
+
+.pp-podcast.pp-watching:not(.postview) .pp-podcast__single .ppjs__head-content {
+  min-height: 0 !important;
+}
+
+.pp-podcast.pp-watching:not(.postview) .episode-list__filters {
+  border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-top-color: color-mix(in srgb, currentColor 25%, transparent) !important;
+}
+
+.has-media-switch {
+  position: relative;
+}
+
+[dir="ltr"] .has-media-switch:has(> .pp-media-switch:not([hidden])) .head-wrapper {
+  padding-right: 92px;
+}
+
+[dir="rtl"] .has-media-switch:has(> .pp-media-switch:not([hidden])) .head-wrapper {
+  padding-left: 92px;
+}
+
+.pp-podcast .pp-media-switch {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 999px;
+}
+
+[dir="ltr"] .pp-podcast .pp-media-switch {
+  right: 0;
+}
+
+[dir="rtl"] .pp-podcast .pp-media-switch {
+  left: 0;
+}
+
+.pp-podcast .pp-media-switch[hidden] {
+  display: none !important;
+}
+
+.pp-podcast .pp-media-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 38px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--pp-accent-color, #65b84f);
+}
+
+[dir="ltr"] .pp-podcast .pp-media-switch::before {
+  left: 2px;
+  transition: left 0.25s ease;
+}
+
+[dir="rtl"] .pp-podcast .pp-media-switch::before {
+  right: 2px;
+  transition: right 0.25s ease;
+}
+
+[dir="ltr"] .pp-podcast .pp-media-switch:has([data-media-kind=audio][aria-pressed=true])::before {
+  left: 42px;
+}
+
+[dir="rtl"] .pp-podcast .pp-media-switch:has([data-media-kind=audio][aria-pressed=true])::before {
+  right: 42px;
+}
+
+.pp-podcast .pp-media-switch button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px !important;
+  height: 30px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-size: 17px;
+  line-height: 1 !important;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.pp-podcast .pp-media-switch button .icon {
+  position: static !important;
+  top: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+.pp-podcast .pp-media-switch button[aria-pressed=true] {
+  color: #fff !important;
+}
+
+.pp-modal-window .pp-media-switch {
+  display: none !important;
+}
+
+@keyframes pp-video-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pp-video:not([hidden]) {
+  animation: pp-video-in 0.3s ease-out;
+}
+
+.pp-toast {
+  position: fixed;
+  inset: 16px auto auto 50%;
+  z-index: 2147483001;
+  box-sizing: border-box;
+  width: -webkit-max-content;
+  width: max-content;
+  max-width: min(480px, 100vw - 32px);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(24, 24, 24, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+[dir="ltr"] .pp-toast {
+  text-align: left;
+  transform: translate(-50%, 0);
+}
+
+[dir="rtl"] .pp-toast {
+  text-align: right;
+  transform: translate(50%, 0);
+}
+
+.pp-toast[hidden] {
+  display: none !important;
+}
+
+.pp-toast:not(:popover-open) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[dir="ltr"] .pp-toast:not(:popover-open) {
+  transform: translate(-50%, -150%);
+}
+
+[dir="rtl"] .pp-toast:not(:popover-open) {
+  transform: translate(50%, -150%);
+}
+
+@starting-style {
+  .pp-toast:popover-open {
+    opacity: 0;
+  }
+
+  [dir="ltr"] .pp-toast:popover-open {
+    transform: translate(-50%, -150%);
+  }
+
+  [dir="rtl"] .pp-toast:popover-open {
+    transform: translate(50%, -150%);
+  }
+}
+
 .pp-podcast.light-color.lv4[id^=pp-podcast-] .pod-entry {
   border-color: rgba(255, 255, 255, 0.5);
 }
@@ -2956,6 +3280,15 @@ a.ppjs__episode-excerpt .ppjs__more {
 .inline-view.light-color a.subscribe-item,
 .inline-view.light-color .pod-launch {
   border-color: rgba(255, 255, 255, 0.6);
+}
+
+.pp-podcast.light-color.playerview[id^=pp-podcast-] .pp-amazon-subscribe-icon .icon,
+.pp-podcast.light-text.postview[id^=pp-podcast-] .pp-amazon-subscribe-icon .icon,
+.inline-view.light-color .pp-amazon-subscribe-icon .icon {
+  --color1: #c4c4c4;
+  --color2: #e3e3e3;
+  --color3: #fff;
+  --color4: #b0b0b0;
 }
 
 .pp-podcast.light-color.playerview[id^=pp-podcast-] .episode-single,
@@ -3458,6 +3791,22 @@ a.ppjs__episode-excerpt .ppjs__more {
 
 .pp-podcast[id].light-accent:is(.lv3, .lv4, .gv2) .pod-entry__play:focus-visible {
   outline-color: #333333 !important;
+}
+
+.pp-podcast[id]:is(.lv3, .lv4) .pod-entry__play:focus-visible {
+  box-shadow: inset 0 0 0 2px #333333 !important;
+}
+
+.pp-podcast[id].gv2 .pod-entry__play:focus-visible {
+  box-shadow: inset 0 0 0 2px #333333, 0 0 0 4px #ffffff !important;
+}
+
+.pp-podcast[id].light-accent:is(.lv3, .lv4) .pod-entry__play:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffffff !important;
+}
+
+.pp-podcast[id].light-accent.gv2 .pod-entry__play:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 4px #ffffff !important;
 }
 
 @media only screen and (min-width: 450px){
@@ -4521,5 +4870,20 @@ a.ppjs__episode-excerpt .ppjs__more {
     opacity: 1;
     background: Highlight;
     border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .pp-video:not([hidden]) {
+    animation: none;
+  }
+
+  .pp-podcast .pp-media-switch::before,
+  .pp-podcast .pp-media-switch button {
+    transition: none;
+  }
+
+  .pp-toast {
+    transition: none;
   }
 }

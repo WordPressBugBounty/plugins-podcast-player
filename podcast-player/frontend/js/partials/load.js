@@ -290,8 +290,9 @@ class LoadmoreEpisodes {
 				data.src = details;
 				props[this.id].fetched = true;
 
-				// Update media src.
-				this.mediaObj.setSrc(data.src);
+				// Update media src. Players with video (8.5.0) already have this file in their
+				// engine, from the server's <audio> (play.js#mediaOf).
+				if (!this.podcast.hasClass('has-video')) this.mediaObj.setSrc(data.src);
 			},
 			error: () => {
 				data.src = '#';

@@ -4,6 +4,15 @@ import { ppString, ensureName, blurIfPointer, syncExpanded, isKeyboardClick, pop
 class MediaElements {
 
 	/**
+	 * The player's current audio or video element.
+	 *
+	 * @since 8.5.0 An accessor (was a copy taken at construction).
+	 */
+	get media() {
+		return this.mediaObj ? this.mediaObj.media : null;
+	}
+
+	/**
 	 * Media Elements JS display control.
 	 * 
 	 * @since 1.3
@@ -23,7 +32,6 @@ class MediaElements {
 		this.controls = jQuery(this.mediaObj.controls);
 		this.msgControls = this.msgMediaObj ? jQuery(this.msgMediaObj.controls) : false;
 		this.layers = this.controls.prev('.ppjs__layers');
-		this.media = this.mediaObj.media;
 		this.msgMedia = this.msgMediaObj ? this.msgMediaObj.media : false;
 		this.modalObj = props[id].modal;
 		this.settings = props[id].settings;
@@ -126,10 +134,10 @@ class MediaElements {
 		});
 
 		// Toggle play button class on play or pause events.
-		this.media.addEventListener('loadedmetadata', this.condbtnPauseMedia.bind(this));
-		this.media.addEventListener('play', this.btnPlayMedia.bind(this));
-		this.media.addEventListener('playing', this.btnPlayMedia.bind(this));
-		this.media.addEventListener('pause', this.btnPauseMedia.bind(this));
+		this.mediaObj.on('loadedmetadata', this.condbtnPauseMedia.bind(this));
+		this.mediaObj.on('play', this.btnPlayMedia.bind(this));
+		this.mediaObj.on('playing', this.btnPlayMedia.bind(this));
+		this.mediaObj.on('pause', this.btnPauseMedia.bind(this));
 		this.forBtn.on('click', this.forwardMedia.bind(this));
 		this.bckBtn.on('click', this.skipbackMedia.bind(this));
 		this.ttBtn.on('click', this.showtranscript.bind(this));

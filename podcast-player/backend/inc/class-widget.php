@@ -80,6 +80,7 @@ class Widget extends \WP_Widget {
 			'pp_hide_download'     => '',
 			'pp_hide_social'       => '',
 			'pp_hide_featured'     => '',
+			'pp_video_first'       => '',
 			'pp_accent_color'      => '',
 			'pp_display_style'     => '',
 			'pp_aspect_ratio'      => 'squr',
@@ -227,6 +228,7 @@ class Widget extends \WP_Widget {
 				'hide-download'     => $instance['pp_hide_download'],
 				'hide-social'       => $instance['pp_hide_social'],
 				'hide-featured'     => $instance['pp_hide_featured'],
+				'video-first'       => $instance['pp_video_first'],
 				'accent-color'      => $instance['pp_accent_color'],
 				'display-style'     => $instance['pp_display_style'],
 				'apple-sub'         => $instance['pp_apple_sub'],
@@ -534,6 +536,11 @@ class Widget extends \WP_Widget {
 							'label'   => esc_html__( 'Hide Episodes Featured Image.', 'podcast-player' ),
 							'type'    => 'checkbox',
 						),
+						'pp_video_first'      => array(
+							'setting' => 'pp_video_first',
+							'label'   => esc_html__( 'Show video first (episodes with video and audio).', 'podcast-player' ),
+							'type'    => 'checkbox',
+						),
 					),
 				),
 				'style'     => array(
@@ -807,6 +814,7 @@ class Widget extends \WP_Widget {
 			'pp_hide_download',
 			'pp_hide_social',
 			'pp_hide_featured',
+			'pp_video_first',
 		);
 		foreach ( $sanitize_bool as $setting ) {
 			$instance[ $setting ] = ( 'yes' === $new_instance[ $setting ] ) ? 'yes' : '';

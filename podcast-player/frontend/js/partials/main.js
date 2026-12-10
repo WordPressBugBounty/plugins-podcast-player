@@ -112,7 +112,8 @@ import { spaceActivatesButtonLinks } from './a11y';
 	// Adding global functions to control the podcast player globally.
 	window.podcastPlayerPlay = () => {
 		if ( MediaElem && MediaElem.currentlyPlayingInstance ) {
-			MediaElem.currentlyPlayingInstance.media.play();
+			// play() also attaches a waiting HLS stream (8.5.0).
+			MediaElem.currentlyPlayingInstance.play();
 		}
 	}
 

@@ -1,6 +1,7 @@
 import props from './variables';
 import { blurIfPointer, focusIfPresent } from './a11y';
 import { updateEpisodeFunding } from './funding';
+import { episodeMedia, hasVideo, kindFor } from './media-sources';
 
 class PlayEpisode {
 
@@ -20,6 +21,21 @@ class PlayEpisode {
 	statTimeOut = null;
 
 	/**
+	 * The data of the episode in the player (8.5.0; the video player shows its title).
+	 */
+	currentDetails = null;
+
+	/**
+	 * The player's current audio or video element (it changes when a video
+	 * episode switches between <audio> and <video>). Pro reads it as `instance.media`.
+	 *
+	 * @since 8.5.0 An accessor (was a copy taken at construction).
+	 */
+	get media() {
+		return this.mediaObj ? this.mediaObj.media : null;
+	}
+
+	/**
 	 * Manage podcast tabs elements.
 	 * 
 	 * @since 1.3
@@ -37,7 +53,6 @@ class PlayEpisode {
 		this.episode = props[id].episode;
 		this.player = props[id].player;
 		this.mediaObj = props[id].mediaObj;
-		this.media = this.mediaObj.media;
 		this.instance = props[id].instance;
 		this.modalObj = props[id].modal;
 		this.modal = this.modalObj ? this.modalObj.modal : false;
@@ -67,6 +82,7 @@ class PlayEpisode {
 		this.listItem = false;
 		this.audioFirstPlay = true;
 		this.schedule(() => {this.timeOut = true}, 3000);
+		this.loadFirstEpisode();
 
 		this.dispatchAnalyticsAction( 'podcast_player_analytics_ready' );
 
@@ -160,9 +176,12 @@ class PlayEpisode {
 				const info = _this.data[pid].load_info;
 				let hideDescription = info ? (info.args ? info.args.hddesc : false) : false;
 				hideDescription = hideDescription ? hideDescription : false;
-				const isModalView = (! $this.hasClass('pod-entry__featured') && ! hideDescription) || _this.mediaObj.isVideo;
 				e.preventDefault();
 				_this.listItem = $this.closest('.pod-entry');
+				// 8.5.0: an episode that is watched plays in the video window, not the episode window.
+				const videoView = props[_this.id].videoView;
+				const watch = !!videoView && videoView.watches(_this.listItem);
+				const isModalView = !watch && ((! $this.hasClass('pod-entry__featured') && ! hideDescription) || _this.mediaObj.isVideo);
 				_this.modPrevBtn();
 				_this.modNextBtn();
 				// Focus comes back here when the modal view closes (modal.js#stateChanged), whether it
@@ -246,18 +265,18 @@ class PlayEpisode {
 		const isCookieEnabled = this.settings.cookies || false;
 		// If cookie creation is allowed for podcast player.
 		if (this.isPremium && isCookieEnabled) {
-			this.mediaObj.media.addEventListener('playing', this.updateCookie.bind(this));
-			this.mediaObj.media.addEventListener('pause', this.stopCookieUpdate.bind(this));
-			this.mediaObj.media.addEventListener('ended', this.deleteCookie.bind(this));
+			this.mediaObj.on('playing', this.updateCookie.bind(this));
+			this.mediaObj.on('pause', this.stopCookieUpdate.bind(this));
+			this.mediaObj.on('ended', this.deleteCookie.bind(this));
 		}
 
-		this.mediaObj.media.addEventListener('ended', this.mediaEnded.bind(this));
+		this.mediaObj.on('ended', this.mediaEnded.bind(this));
 
 		// If analytics creation is allowed for podcast player.
 		if (this.settings.isPremium && this.settings.analytics) {
-		    this.media.addEventListener('play', this.playAnalytics.bind(this));
-			this.media.addEventListener('pause', this.pauseAnalytics.bind(this));
-			this.media.addEventListener('ended', this.endAnalytics.bind(this));
+			this.mediaObj.on('play', this.playAnalytics.bind(this));
+			this.mediaObj.on('pause', this.pauseAnalytics.bind(this));
+			this.mediaObj.on('ended', this.endAnalytics.bind(this));
 			document.addEventListener('visibilitychange', this.visibilityAnalytics.bind(this));
 			window.addEventListener('beforeunload', this.beforeUnloadAnalytics.bind(this));
 		}
@@ -682,18 +701,25 @@ class PlayEpisode {
 			}
 		}
 
-		if (this.mediaObj.isVideo && 'function' === typeof this.mediaObj.setPoster) {
-			this.mediaObj.setPoster(details.featured || '');
-		}
-		this.mediaObj.setSrc(
-			src,
-			{
-				isHls: !!details.is_hls,
-				mimeType: details.source_mime || ''
+		this.currentDetails = details;
+		if (this.usesMediaEngine(details)) {
+			// Video podcasting (8.5.0): audio and video, nothing requested before Play.
+			const media = this.mediaOf(details);
+			this.mediaObj.loadEpisode(media, { poster: details.featured || '', kind: this.kindOf(media) });
+		} else {
+			if (this.mediaObj.isVideo && 'function' === typeof this.mediaObj.setPoster) {
+				this.mediaObj.setPoster(details.featured || '');
 			}
-		);
+			this.mediaObj.setSrc(
+				src,
+				{
+					isHls: !!Number(details.is_hls),
+					mimeType: details.source_mime || ''
+				}
+			);
+			this.mediaObj.load();
+		}
 		this.audioFirstPlay = true;
-		this.mediaObj.load();
 		this.mediaObj.media.playbackRate = pbr;
 		this.playMessage();
 		return true;
@@ -790,6 +816,80 @@ class PlayEpisode {
 			this.mediaObj.media.pause();
 			if (this.listItem) this.listItem.removeClass('activeEpisode media-playing');
 		}
+	}
+
+	/**
+	 * Whether an episode plays through the media engine (8.5.0): in players
+	 * with video, and once an episode with video has played. Players without
+	 * video keep setSrc(), as before.
+	 *
+	 * @param {Object} details Episode data.
+	 */
+	usesMediaEngine(details) {
+		if (!this.mediaObj.audio || 'function' !== typeof this.mediaObj.loadEpisode) return false;
+		return this.podcast.hasClass('has-video') || this.mediaObj.plan.length > 0 || hasVideo(details);
+	}
+
+	/**
+	 * An episode's media for the engine (8.5.0). Single-link players send a
+	 * key rather than the file's URL; the server's <audio> has the file, and
+	 * the server marks the player `has-video` when that file is a video.
+	 *
+	 * @param {Object} details Episode data.
+	 */
+	mediaOf(details) {
+		const first = this.mediaObj.initialSource;
+		const pdata = this.data[`pp-podcast-${this.instance}`];
+		const fromLink = !!(pdata && pdata.rdata && 'link' === pdata.rdata.from);
+		if (!first || !fromLink || !this.podcast.hasClass('has-video')) return episodeMedia(details);
+		return episodeMedia({
+			src: first.url,
+			source_mime: first.type,
+			mediatype: 'video',
+			is_hls: this.mediaObj.isHlsSource(first.url, first.type),
+		});
+	}
+
+	/**
+	 * Prepare the first episode in a player with video, so Play plays its
+	 * primary kind (the server renders an <audio> for every player).
+	 *
+	 * @since 8.5.0
+	 */
+	loadFirstEpisode() {
+		if (!this.podcast.hasClass('has-video') || !this.mediaObj.audio) return;
+		const pid = `pp-podcast-${this.instance}`;
+		const data = this.data[pid];
+		if (!data) return;
+		const first = this.list.find('.pod-entry').first();
+		let id = first.length ? (first.attr('id') || first.attr('data-pid')) : '';
+		if (!id || !data[id]) id = Object.keys(data).find((key) => 0 === key.indexOf('ppe-')) || '';
+		const details = id ? data[id] : false;
+		const media = details ? this.mediaOf(details) : null;
+		this.currentDetails = details || null;
+		if (!media) return;
+		this.mediaObj.loadEpisode(media, { poster: details.featured || '', kind: this.kindOf(media) });
+		// loadEpisode() resets the time labels and nothing loads before Play, so show the
+		// feed's length again when the episode plays as audio, as modControlMarkup() does.
+		if ('audio' === this.mediaObj.kind) {
+			this.controls.find('.ppjs__duration').text(details.duration || '00:00');
+		}
+	}
+
+	/**
+	 * Listening or watching an episode (8.5.0): the visitor's Listen / Watch choice for this
+	 * player during the page visit (video-view.js), else "Show video first", else the feed's
+	 * main file.
+	 *
+	 * @param {Object|null} media The episode's media.
+	 */
+	kindOf(media) {
+		if (!media) return undefined;
+		const pdata = this.data[`pp-podcast-${this.instance}`];
+		return kindFor(media, {
+			choice: props[this.id].mediaChoice || null,
+			videoFirst: !!(pdata && pdata.rdata && Number(pdata.rdata.vfirst)),
+		});
 	}
 
 	/**
@@ -938,6 +1038,9 @@ class PlayEpisode {
 			this.listItem.removeClass('media-playing');
 		}
 		this.btnImage();
+
+		// 8.5.0: a watched episode opens the video window over the bottom bar.
+		if (!isModalView && props[this.id].videoView) props[this.id].videoView.started();
 	}
 
 	/**

@@ -168,6 +168,7 @@ class Display extends Singleton {
 			'hide-search'       => '',
 			'hide-author'       => '',
 			'hide-funding'      => '',
+			'video-first'       => '',
 			'hide-content'      => '',
 			'hide-loadmore'     => '',
 			'hide-download'     => '',
