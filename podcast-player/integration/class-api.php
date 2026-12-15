@@ -12,6 +12,7 @@ namespace Podcast_Player\Integration;
 
 use Podcast_Player\Backend\Admin\ShortCodeGen;
 use Podcast_Player\Helper\Feed\Fetch_Feed;
+use Podcast_Player\Helper\Feed\Get_Feed;
 use Podcast_Player\Helper\Functions\Getters as Get_Fn;
 use Podcast_Player\Helper\Functions\Validation as Validation_Fn;
 use Podcast_Player\Helper\Store\FeedData;
@@ -225,9 +226,16 @@ class Api {
 			$store->delete_data( $key, 'last_checked' );
 		}
 
+		Get_Feed::clear_refresh_error( $key );
 		$data = Get_Fn::get_feed_data( $key );
 		if ( is_wp_error( $data ) ) {
 			return $data;
+		}
+
+		// The saved episodes stay in use when a refresh fails; the caller must know.
+		$failed = Get_Feed::get_refresh_error( $key );
+		if ( $failed ) {
+			return $failed;
 		}
 
 		/**

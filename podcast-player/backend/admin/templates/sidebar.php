@@ -61,7 +61,7 @@ use Podcast_Player\Backend\Admin\Pro_Offer;
 					?>
 				</p>
 			<?php endif; ?>
-			<?php $this->mlink( $sidebar_show_offer ? Pro_Offer::checkout_url() : Marketing_Context::PRO_URL, $sidebar_show_offer ? 'Get 30% off' : 'Get Now', 'pp-pro-more mt-4 flex w-full items-center justify-center rounded-md border border-sky-700 bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:border-sky-800 hover:bg-sky-800 hover:text-white' ); ?>
+			<?php $this->mlink( $sidebar_show_offer ? Pro_Offer::checkout_url() : Marketing_Context::pro_url( 'sidebar' ), $sidebar_show_offer ? 'Get 30% off' : 'Get Now', 'pp-pro-more mt-4 flex w-full items-center justify-center rounded-md border border-sky-700 bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:border-sky-800 hover:bg-sky-800 hover:text-white' ); ?>
 		</div>
 		<?php
 	}

@@ -910,7 +910,11 @@ class Options {
 		switch ( $type ) {
 			case 'refresh':
 				$store_manager->delete_data( $fprn, 'last_checked' );
+				Get_Feed::clear_refresh_error( $fprn );
 				$feed = Get_Fn::get_feed_data( $fprn );
+				// The saved episodes stay in use when a refresh fails; say so here.
+				$failed = Get_Feed::get_refresh_error( $fprn );
+				$feed   = $failed ? $failed : $feed;
 				if ( is_wp_error( $feed ) ) {
 					$error = '<p><strong>' . esc_html__( 'RSS Error:', 'podcast-player' ) . '</strong> ' . esc_html( $feed->get_error_message() ) . '</p>';
 				} else {

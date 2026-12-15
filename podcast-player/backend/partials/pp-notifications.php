@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<div>
 			<span style="font-weight: bold">Go to WordPress Dashboard > Podcast Player > Shortcode.</span> 
-			<a href="https://easypodcastpro.com/docs/shortcode-generator/" target="_blank" rel="noopener noreferrer">Learn More</a>
+			<a href="https://easypodcastpro.com/docs/shortcode-generator/?utm_source=plugin&amp;utm_medium=admin&amp;utm_campaign=help" target="_blank" rel="noopener noreferrer">Learn More</a>
 		</div>
 	</div> -->
 	<div class="common-links">

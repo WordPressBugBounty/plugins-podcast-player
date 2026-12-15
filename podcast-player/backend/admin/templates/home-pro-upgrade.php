@@ -38,7 +38,7 @@ if ( 0 === $podcast_count ) {
 			<h3 class="m-0 text-xl font-semibold text-slate-900"><?php echo esc_html( $pro_context_title ); ?></h3>
 			<p class="mb-0 mt-2 text-sm leading-relaxed text-slate-700"><?php echo esc_html( $pro_context_desc ); ?></p>
 		</div>
-		<a class="inline-flex items-center rounded-lg border border-slate-900 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:border-slate-700 hover:bg-slate-700" href="https://easypodcastpro.com/podcast-player/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See Pro Features', 'podcast-player' ); ?></a>
+		<a class="inline-flex items-center rounded-lg border border-slate-900 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:border-slate-700 hover:bg-slate-700" href="<?php echo esc_url( \Podcast_Player\Backend\Admin\Marketing_Context::pro_url( 'home' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See Pro Features', 'podcast-player' ); ?></a>
 	</div>
 
 	<div class="mt-5 grid gap-4 md:grid-cols-2">

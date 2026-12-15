@@ -61,6 +61,14 @@ class Get_Feed {
 	private const SOURCE_FAILURE_THRESHOLD = 3;
 
 	/**
+	 * Wait after a failed refresh before the feed host is asked again.
+	 *
+	 * @since 8.5.1
+	 * @var int
+	 */
+	private const REFRESH_RETRY_TTL = 600;
+
+	/**
 	 * Holds feed url for current instance.
 	 *
 	 * @since  3.3.0
@@ -170,10 +178,65 @@ class Get_Feed {
 		if ( $this->is_identity_migration_required( $podcast_data ) ) {
 			return $this->migrate_cached_identity( $podcast_data );
 		}
-		if ( $this->is_fetch_required( $podcast_data ) ) {
+		if ( ! $podcast_data ) {
 			return $this->fetch_podcast_data( $podcast_data );
 		}
-		return $this->retrieve_feed_data( $podcast_data );
+		if ( ! $this->is_fetch_required( $podcast_data ) || self::get_refresh_error( $this->feed_url ) ) {
+			return $this->retrieve_feed_data( $podcast_data );
+		}
+
+		$data = $this->fetch_podcast_data( $podcast_data );
+		if ( is_wp_error( $data ) ) {
+			// The host is slow, down or sends a broken feed: keep the saved
+			// episodes, and let the next page views skip the request for a while.
+			set_transient(
+				self::get_refresh_error_key( $this->feed_url ),
+				array( 'message' => $data->get_error_message() ),
+				self::REFRESH_RETRY_TTL
+			);
+			return $this->retrieve_feed_data( $podcast_data );
+		}
+		return $data;
+	}
+
+	/**
+	 * Get the error of the last refresh, when saved episodes were used instead.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @param string $feed_url Feed URL or key.
+	 * @return \WP_Error|false
+	 */
+	public static function get_refresh_error( $feed_url ) {
+		$error = get_transient( self::get_refresh_error_key( $feed_url ) );
+		if ( ! is_array( $error ) || ! isset( $error['message'] ) ) {
+			return false;
+		}
+		return new \WP_Error( 'feed-refresh-failed', $error['message'] );
+	}
+
+	/**
+	 * Forget the last refresh error, so that the next request asks the host again.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @param string $feed_url Feed URL or key.
+	 */
+	public static function clear_refresh_error( $feed_url ) {
+		delete_transient( self::get_refresh_error_key( $feed_url ) );
+	}
+
+	/**
+	 * Key of the refresh error. It follows the source, so every URL of a podcast
+	 * shares it and a podcast moved to a new source is fetched at once.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @param string $feed_url Feed URL or key.
+	 * @return string
+	 */
+	private static function get_refresh_error_key( $feed_url ) {
+		return 'pp_feed_refresh_error_' . md5( (string) StoreManager::get_instance()->get_source_url( $feed_url ) );
 	}
 
 	/**

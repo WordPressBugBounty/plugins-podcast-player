@@ -132,9 +132,9 @@ $doc_sections = array(
 		<h2 class="m-0 text-2xl font-semibold text-slate-900 sm:text-[30px]"><?php esc_html_e( 'Help & Support', 'podcast-player' ); ?></h2>
 		<p class="mb-0 mt-3 max-w-3xl text-base text-slate-700"><?php esc_html_e( 'Everything you need to launch, configure, and troubleshoot Podcast Player. Start with setup basics, then move to display methods and advanced tools.', 'podcast-player' ); ?></p>
 		<div class="mt-5 flex flex-wrap gap-2">
-			<a class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 no-underline hover:border-slate-400 hover:text-slate-900" href="https://easypodcastpro.com/docs7/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Full Docs', 'podcast-player' ); ?></a>
+			<a class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 no-underline hover:border-slate-400 hover:text-slate-900" href="https://easypodcastpro.com/docs7/?utm_source=plugin&amp;utm_medium=admin&amp;utm_campaign=help" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Full Docs', 'podcast-player' ); ?></a>
 			<a class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 no-underline hover:border-slate-400 hover:text-slate-900" href="https://wordpress.org/support/plugin/podcast-player/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support Forum', 'podcast-player' ); ?></a>
-			<a class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 no-underline hover:border-slate-400 hover:text-slate-900" href="https://easypodcastpro.com/contact-us-2/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact Team', 'podcast-player' ); ?></a>
+			<a class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 no-underline hover:border-slate-400 hover:text-slate-900" href="https://easypodcastpro.com/contact-us-2/?utm_source=plugin&amp;utm_medium=admin&amp;utm_campaign=help" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact Team', 'podcast-player' ); ?></a>
 		</div>
 	</section>
 
@@ -147,7 +147,7 @@ $doc_sections = array(
 				<ul class="space-y-2">
 					<?php foreach ( $section['items'] as $item ) : ?>
 						<li class="mb-0">
-							<a class="inline-flex text-sm font-medium text-sky-700 no-underline hover:text-sky-900 hover:underline" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer">
+							<a class="inline-flex text-sm font-medium text-sky-700 no-underline hover:text-sky-900 hover:underline" href="<?php echo esc_url( $item['url'] . '&utm_source=plugin&utm_medium=admin&utm_campaign=help' ); ?>" target="_blank" rel="noopener noreferrer">
 								<?php echo esc_html( $item['label'] ); ?>
 							</a>
 						</li>

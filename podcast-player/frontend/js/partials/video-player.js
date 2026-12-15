@@ -72,7 +72,8 @@ class VideoPlayer {
 		this.view = view;
 		this.area = area;
 		this.video = video;
-		this.played = false;
+		// Loaded after the video started (a first Watch on a slow connection): its "play" has passed.
+		this.played = !video.paused;
 		this.track = null;
 		area.classList.add('pp-vp');
 		area.tabIndex = -1;
@@ -126,6 +127,10 @@ class VideoPlayer {
 		});
 		MEDIA_EVENTS.forEach((type) => on(video, type, () => this.render(type)));
 		this.refresh();
+		if (this.played) {
+			area.classList.toggle('is-waiting', video.readyState < 3);
+			this.wake();
+		}
 	}
 
 	/** The names that never change, set as text (translations never become markup). */
@@ -430,9 +435,10 @@ class VideoPlayer {
 	 *   them only while they show, and otherwise keep the browser's own place.
 	 */
 	placeCues() {
-		// The controls' visible part: from the seek bar down (above it is only the gradient).
-		const rail = this.area.querySelector('.pp-vp__rail');
-		const clear = this.area.getBoundingClientRect().bottom - rail.getBoundingClientRect().top;
+		// The controls' visible part: from the first control down, the seek bar or Pro's chapters
+		// button over it (above that is only the gradient).
+		const top = Array.from(this.area.querySelector('.pp-vp__controls').children).find((node) => node.offsetHeight);
+		const clear = top ? this.area.getBoundingClientRect().bottom - top.getBoundingClientRect().top : 0;
 		const showing = this.played && !this.area.classList.contains('is-idle');
 		this.area.style.setProperty('--pp-vp-cue-lift', (showing && clear > 0 ? Math.round(clear + 6) : 0) + 'px');
 		const track = this.track ? this.track.element.track : null;
@@ -447,8 +453,9 @@ class VideoPlayer {
 	sleepSoon(delay = IDLE_MS) {
 		clearTimeout(this.idleTimer);
 		this.idleTimer = setTimeout(() => {
-			// Never hide while paused, while the speed menu is open, or while a control has keyboard focus.
-			if (this.video.paused || !this.nodes.rates.hidden || this.area.querySelector(':focus-visible')) return;
+			// Never hide while paused, while a menu (speed, Pro's chapters) is open, or while a control
+			// has keyboard focus.
+			if (this.video.paused || this.area.querySelector(':focus-visible, [aria-expanded="true"]')) return;
 			this.area.classList.add('is-idle');
 			this.placeCues();
 		}, delay);

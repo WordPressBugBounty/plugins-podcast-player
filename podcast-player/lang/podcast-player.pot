@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: podcast player 8.5.0\n"
+"Project-Id-Version: podcast player 8.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/podcast-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T10:27:08+05:30\n"
+"POT-Creation-Date: 2026-12-13T19:15:22+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: podcast-player\n"
@@ -39,251 +39,251 @@ msgstr ""
 msgid "https://easypodcastpro.com"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:96
+#: backend/admin/class-marketing-context.php:110
 msgid "Create SEO-friendly episode posts"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:97
+#: backend/admin/class-marketing-context.php:111
 msgid "Podcast Player Pro can import feed episodes as WordPress posts, pages, or custom post types, with an image, description, and shareable link."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:100
+#: backend/admin/class-marketing-context.php:114
 msgid "Import episodes to help search engines find them"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:101
+#: backend/admin/class-marketing-context.php:115
 msgid "Pro turns feed-only episodes into WordPress content that people can find in search, open directly, and share."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:117
+#: backend/admin/class-marketing-context.php:131
 msgid "Find episodes by words inside the content"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:118
+#: backend/admin/class-marketing-context.php:132
 msgid "With Pro, the podcast search can also check episode content, so a listener searching for a term has a better chance of finding the correct episode."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:121
+#: backend/admin/class-marketing-context.php:135
 msgid "Improve episode search with content matching"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:122
+#: backend/admin/class-marketing-context.php:136
 msgid "Pro can look for the listener search term inside episode descriptions and content, not only in the episode title."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:137
+#: backend/admin/class-marketing-context.php:151
 msgid "Organize this large podcast by topic"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:138
+#: backend/admin/class-marketing-context.php:152
 msgid "Pro can import episodes and organize them with categories, making a large archive easier to browse by topic."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:141
+#: backend/admin/class-marketing-context.php:155
 msgid "Add categories while importing episodes"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:142
+#: backend/admin/class-marketing-context.php:156
 msgid "Pro helps turn a long episode list into a better organized archive with categories and clearer browsing."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:155
+#: backend/admin/class-marketing-context.php:169
 msgid "Add filters for this large podcast"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:156
+#: backend/admin/class-marketing-context.php:170
 msgid "Pro adds episode filters so visitors can narrow a large podcast by season, category, topic, or selected episodes."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:159
+#: backend/admin/class-marketing-context.php:173
 msgid "Let visitors filter episodes by season, category, or topic"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:160
+#: backend/admin/class-marketing-context.php:174
 msgid "Pro makes large archives easier to explore by letting listeners narrow the list instead of scrolling through everything."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:175
+#: backend/admin/class-marketing-context.php:189
 msgid "Create searchable episode posts"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:176
+#: backend/admin/class-marketing-context.php:190
 msgid "Pro imports episodes as WordPress posts, pages, or custom post types, giving every episode its own searchable entry, image, and link."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:179
+#: backend/admin/class-marketing-context.php:193
 msgid "Turn this podcast into searchable WordPress content"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:180
+#: backend/admin/class-marketing-context.php:194
 msgid "Pro creates individual posts, pages, or custom post type entries from the feed so visitors can find, read, and share each episode more easily."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:195
+#: backend/admin/class-marketing-context.php:209
 msgid "Try grid and card professional layouts for this podcast"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:196
+#: backend/admin/class-marketing-context.php:210
 msgid "Pro includes extra display templates, including cleaner grid and card layouts that make episode lists easier to scan."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:199
+#: backend/admin/class-marketing-context.php:213
 msgid "Show this podcast in a cleaner layout"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:200
+#: backend/admin/class-marketing-context.php:214
 msgid "Pro gives you more layout choices, so this podcast can use a compact, list, grid, or card design depending on the page."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:215
+#: backend/admin/class-marketing-context.php:229
 msgid "Auto-import future episodes"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:216
+#: backend/admin/class-marketing-context.php:230
 msgid "Pro can watch this active feed and automatically create WordPress posts when new episodes are published."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:219
+#: backend/admin/class-marketing-context.php:233
 msgid "Publish new episodes faster"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:220
+#: backend/admin/class-marketing-context.php:234
 msgid "Pro reduces repeat work by importing new feed episodes into WordPress for you after they appear in the feed."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:235
+#: backend/admin/class-marketing-context.php:249
 msgid "Keep support links visible while visitors listen"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:236
+#: backend/admin/class-marketing-context.php:250
 msgid "Pro includes a sticky player, so listening controls and support links can stay visible while visitors browse the page."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:239
+#: backend/admin/class-marketing-context.php:253
 msgid "Keep the player visible across the page"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:240
+#: backend/admin/class-marketing-context.php:254
 msgid "Pro can keep the player on screen while visitors read, which is useful when your podcast includes support or funding links."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:255
+#: backend/admin/class-marketing-context.php:269
 msgid "Show transcripts in the player"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:256
-msgid "Pro can show transcript, caption, and chapter links with episodes so visitors can find supporting content while listening."
+#: backend/admin/class-marketing-context.php:270
+msgid "Pro can show captions, transcript links and a chapter list with episodes so visitors can find supporting content while listening."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:259
+#: backend/admin/class-marketing-context.php:273
 msgid "Make transcripts easier to find"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:260
+#: backend/admin/class-marketing-context.php:274
 msgid "Pro places transcript links near the player, so visitors do not have to search the page for episode resources."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:291
-#: backend/admin/class-marketing-context.php:294
+#: backend/admin/class-marketing-context.php:305
+#: backend/admin/class-marketing-context.php:308
 msgid "Migrate to Selfhost Podcasting"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:292
+#: backend/admin/class-marketing-context.php:306
 msgid "Migrate your local podcast to a more powerful podcasting alternative. Test the move safely before you switch."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:301
+#: backend/admin/class-marketing-context.php:315
 msgid "Offer private podcast access"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:302
+#: backend/admin/class-marketing-context.php:316
 msgid "Use Selfhost Podcasting to create private podcast feeds for members or customers."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:304
+#: backend/admin/class-marketing-context.php:318
 msgid "Create private podcast feeds"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:311
+#: backend/admin/class-marketing-context.php:325
 msgid "Merge or split podcasts"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:312
+#: backend/admin/class-marketing-context.php:326
 msgid "Merge multiple shows, split a large podcast, or curate episodes from different podcasts."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:314
+#: backend/admin/class-marketing-context.php:328
 msgid "Merge or split podcasts with Podcast Composer"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:321
-#: backend/admin/class-marketing-context.php:324
+#: backend/admin/class-marketing-context.php:335
+#: backend/admin/class-marketing-context.php:338
 msgid "Build a YouTube video archive"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:322
+#: backend/admin/class-marketing-context.php:336
 msgid "Use Easy TubeCasting to show channels, playlists, and video podcasts."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:346
+#: backend/admin/class-marketing-context.php:360
 msgid "Selfhost Podcasting"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:347
+#: backend/admin/class-marketing-context.php:361
 msgid "Host and publish podcasts from your WordPress dashboard."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:348
+#: backend/admin/class-marketing-context.php:362
 msgid "Create clean Apple and Spotify-ready podcast feeds inside WordPress. Use it for feed ownership, safer migration, private feeds, and direct publishing."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:350
+#: backend/admin/class-marketing-context.php:364
 msgid "Create a Podcast"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:355
+#: backend/admin/class-marketing-context.php:369
 msgid "Podcast Composer"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:356
+#: backend/admin/class-marketing-context.php:370
 msgid "Merge, split, rearrange, and curate podcast feeds."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:357
+#: backend/admin/class-marketing-context.php:371
 msgid "Build new output feeds from existing shows. Use it to merge multiple shows, split a large archive, or create a hand-picked feed."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:359
-#: backend/admin/class-marketing-context.php:368
+#: backend/admin/class-marketing-context.php:373
+#: backend/admin/class-marketing-context.php:382
 #: backend/admin/templates/home.php:71
 msgid "Learn More"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:364
+#: backend/admin/class-marketing-context.php:378
 msgid "Easy TubeCasting"
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:365
+#: backend/admin/class-marketing-context.php:379
 msgid "Display YouTube videos, playlists, channels, and video podcasts."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:366
+#: backend/admin/class-marketing-context.php:380
 msgid "Turn YouTube channels, playlists, and video podcasts into a clean WordPress video experience with a responsive player and playlist."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:376
+#: backend/admin/class-marketing-context.php:390
 msgid "Recommended for safely moving a local podcast when you are ready to switch."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:379
+#: backend/admin/class-marketing-context.php:393
 msgid "Recommended for creating private podcast feeds for members or customers."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:382
+#: backend/admin/class-marketing-context.php:396
 msgid "Recommended for multiple shows or very large podcast archives."
 msgstr ""
 
-#: backend/admin/class-marketing-context.php:385
+#: backend/admin/class-marketing-context.php:399
 msgid "Recommended because this site has video podcast signals."
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 
 #: backend/admin/class-options.php:367
 #: backend/admin/class-options.php:569
-#: backend/inc/class-misc.php:51
+#: backend/inc/class-misc.php:52
 msgid "Settings"
 msgstr ""
 
@@ -692,64 +692,64 @@ msgstr ""
 msgid "Invalid feed key provided."
 msgstr ""
 
-#: backend/admin/class-options.php:915
+#: backend/admin/class-options.php:919
 #: frontend/inc/class-feed.php:189
 msgid "RSS Error:"
 msgstr ""
 
-#: backend/admin/class-options.php:917
+#: backend/admin/class-options.php:921
 msgid "Podcast data refreshed."
 msgstr ""
 
-#: backend/admin/class-options.php:929
+#: backend/admin/class-options.php:933
 msgid "Podcast data deleted."
 msgstr ""
 
-#: backend/admin/class-options.php:932
+#: backend/admin/class-options.php:936
 msgid "Unexpected user input."
 msgstr ""
 
-#: backend/admin/class-options.php:963
+#: backend/admin/class-options.php:967
 msgid "Invalid source URL provided."
 msgstr ""
 
-#: backend/admin/class-options.php:971
+#: backend/admin/class-options.php:975
 msgid "Valid Podcast Key Not Available."
 msgstr ""
 
-#: backend/admin/class-options.php:983
+#: backend/admin/class-options.php:987
 msgid "Source URL does not contain valid feed data."
 msgstr ""
 
-#: backend/admin/class-options.php:1013
+#: backend/admin/class-options.php:1017
 msgid "Podcast records merged and the source URL was saved."
 msgstr ""
 
-#: backend/admin/class-options.php:1017
+#: backend/admin/class-options.php:1021
 msgid "The matching podcast record must update its episode identity before the source can be merged."
 msgstr ""
 
-#: backend/admin/class-options.php:1021
+#: backend/admin/class-options.php:1025
 msgid "Unable to merge the matching podcast records."
 msgstr ""
 
-#: backend/admin/class-options.php:1030
+#: backend/admin/class-options.php:1034
 msgid "Unable to update source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1037
+#: backend/admin/class-options.php:1041
 msgid "Source URL saved. Existing players can keep using this podcast entry."
 msgstr ""
 
-#: backend/admin/class-options.php:1055
+#: backend/admin/class-options.php:1059
 msgid "Choose a valid podcast before removing the source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1066
+#: backend/admin/class-options.php:1070
 msgid "Unable to delete source URL."
 msgstr ""
 
-#: backend/admin/class-options.php:1073
+#: backend/admin/class-options.php:1077
 msgid "Source URL removed from this podcast."
 msgstr ""
 
@@ -1101,7 +1101,7 @@ msgstr ""
 
 #: backend/admin/class-shortcodegen.php:899
 #: backend/admin/templates/toolkit/feed-review.php:29
-#: backend/inc/class-misc.php:114
+#: backend/inc/class-misc.php:115
 #: backend/inc/class-widget.php:1024
 msgid "Select a Podcast"
 msgstr ""
@@ -1693,14 +1693,14 @@ msgid "Resources & Articles"
 msgstr ""
 
 #: backend/inc/class-loader.php:255
-msgid "There is an update available to Podcast Player Pro. Please update to Podcast Player Pro v5.9.8. If you have not received an automated update notice, please login to our website and download latest version."
+msgid "There is an update available to Podcast Player Pro. Please update to Podcast Player Pro v5.9.9. If you have not received an automated update notice, please login to our website and download latest version."
 msgstr ""
 
-#: backend/inc/class-misc.php:62
+#: backend/inc/class-misc.php:63
 msgid "Get Pro (30% off)"
 msgstr ""
 
-#: backend/inc/class-misc.php:62
+#: backend/inc/class-misc.php:63
 msgid "Get Pro"
 msgstr ""
 
@@ -1875,8 +1875,8 @@ msgstr ""
 msgid "Podcast fetch class does not exist."
 msgstr ""
 
-#: frontend/inc/class-feed.php:560
-#: frontend/inc/class-feed.php:625
+#: frontend/inc/class-feed.php:565
+#: frontend/inc/class-feed.php:630
 msgid "Invalid request payload."
 msgstr ""
 
@@ -2482,15 +2482,31 @@ msgstr ""
 msgid "Cannot unserialize a singleton."
 msgstr ""
 
-#: helper/feed/class-fetch-feed.php:244
+#: helper/feed/class-fetch-feed.php:293
+msgid "The podcast host took too long to send the feed. Please try again."
+msgstr ""
+
+#. translators: %s: reason of the failed request.
+#: helper/feed/class-fetch-feed.php:296
+#, php-format
+msgid "The podcast host could not be reached. %s"
+msgstr ""
+
+#. translators: %d: HTTP status code, for example 404.
+#: helper/feed/class-fetch-feed.php:301
+#, php-format
+msgid "The podcast host answered with error %d instead of the feed."
+msgstr ""
+
+#: helper/feed/class-fetch-feed.php:306
 msgid "Feed Data Not Available"
 msgstr ""
 
-#: helper/feed/class-fetch-feed.php:478
+#: helper/feed/class-fetch-feed.php:529
 msgid "No feed items available."
 msgstr ""
 
-#: helper/feed/class-get-feed.php:680
+#: helper/feed/class-get-feed.php:743
 msgid "No feed items for your specific filters."
 msgstr ""
 
@@ -2636,73 +2652,73 @@ msgstr ""
 msgid "Podcast"
 msgstr ""
 
-#: integration/class-api.php:70
+#: integration/class-api.php:71
 msgid "A stable feed key is required."
 msgstr ""
 
-#: integration/class-api.php:74
+#: integration/class-api.php:75
 msgid "A valid podcast feed URL is required."
 msgstr ""
 
-#: integration/class-api.php:82
+#: integration/class-api.php:83
 msgid "Podcast Player could not create a feed record."
 msgstr ""
 
 #. translators: %s: internal status code.
-#: integration/class-api.php:100
+#: integration/class-api.php:101
 #, php-format
 msgid "Podcast Player could not apply the feed source (%s)."
 msgstr ""
 
-#: integration/class-api.php:116
+#: integration/class-api.php:117
 msgid "Podcast Player could not resolve the feed record after updating its source."
 msgstr ""
 
-#: integration/class-api.php:218
+#: integration/class-api.php:219
 msgid "A feed key is required."
 msgstr ""
 
-#: integration/class-api.php:296
+#: integration/class-api.php:304
 msgid "A managed shortcode ID is required."
 msgstr ""
 
-#: integration/class-api.php:373
+#: integration/class-api.php:381
 msgid "A valid existing feed key and new feed URL are required."
 msgstr ""
 
-#: integration/class-api.php:389
+#: integration/class-api.php:397
 msgid "The existing Podcast Player feed could not be found."
 msgstr ""
 
-#: integration/class-api.php:394
+#: integration/class-api.php:402
 msgid "The existing Podcast Player feed data could not be found."
 msgstr ""
 
-#: integration/class-api.php:411
+#: integration/class-api.php:419
 msgid "The new feed does not look like the same podcast."
 msgstr ""
 
-#: integration/class-api.php:421
+#: integration/class-api.php:429
 msgid "The source migration was blocked."
 msgstr ""
 
-#: integration/class-api.php:443
+#: integration/class-api.php:451
 msgid "Podcast Player could not update the feed source."
 msgstr ""
 
-#: integration/class-api.php:491
+#: integration/class-api.php:499
 msgid "The source belongs to another Podcast Player record. The records were merged instead."
 msgstr ""
 
-#: integration/class-api.php:494
+#: integration/class-api.php:502
 msgid "The source belongs to another Podcast Player record. Merge is deferred until its episode identity is updated."
 msgstr ""
 
-#: integration/class-api.php:497
+#: integration/class-api.php:505
 msgid "The source migration is already being processed. Please try again."
 msgstr ""
 
-#: integration/class-api.php:499
+#: integration/class-api.php:507
 msgid "Podcast Player could not merge the source records."
 msgstr ""
 

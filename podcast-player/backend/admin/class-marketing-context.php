@@ -23,11 +23,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Marketing_Context {
 
-	const PRO_URL       = 'https://easypodcastpro.com/podcast-player/';
-	const SELFHOST_URL  = 'https://easypodcastpro.com/selfhost-podcasting/';
-	const COMPOSER_URL  = 'https://easypodcastpro.com/podcast-composer/';
-	const TUBECAST_URL  = 'https://easypodcastpro.com/easy-tubecasting/';
+	// Tags: our website counts which plugin links people follow. Nothing is collected in the plugin.
+	const PRO_URL       = 'https://easypodcastpro.com/podcast-player/?utm_source=plugin&utm_medium=admin&utm_campaign=see-pro';
+	const SELFHOST_URL  = 'https://easypodcastpro.com/selfhost-podcasting/?utm_source=plugin&utm_medium=admin&utm_campaign=other-products';
+	const COMPOSER_URL  = 'https://easypodcastpro.com/podcast-composer/?utm_source=plugin&utm_medium=admin&utm_campaign=other-products';
+	const TUBECAST_URL  = 'https://easypodcastpro.com/easy-tubecasting/?utm_source=plugin&utm_medium=admin&utm_campaign=other-products';
 	const MORE_STYLES   = '__pp_get_more_styles';
+
+	/**
+	 * The Pro page, tagged with the place of the link in the admin area.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @param string $place Place, e.g. "sidebar".
+	 * @return string
+	 */
+	public static function pro_url( $place ) {
+		// The campaign is the last tag: "see-pro" becomes "see-pro-sidebar".
+		return self::PRO_URL . '-' . rawurlencode( $place );
+	}
 
 	/**
 	 * Cached feed contexts.
@@ -101,7 +115,7 @@ class Marketing_Context {
 							__( 'Pro turns feed-only episodes into WordPress content that people can find in search, open directly, and share.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				),
 				$feed_key . ':import-seo-small'
 			);
@@ -122,7 +136,7 @@ class Marketing_Context {
 							__( 'Pro can look for the listener search term inside episode descriptions and content, not only in the episode title.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -142,7 +156,7 @@ class Marketing_Context {
 							__( 'Pro helps turn a long episode list into a better organized archive with categories and clearer browsing.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		} elseif ( $episode_count >= 100 || ( $episode_count >= 50 && $context['has_taxonomy_depth'] ) ) {
@@ -160,7 +174,7 @@ class Marketing_Context {
 							__( 'Pro makes large archives easier to explore by letting listeners narrow the list instead of scrolling through everything.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -180,7 +194,7 @@ class Marketing_Context {
 							__( 'Pro creates individual posts, pages, or custom post type entries from the feed so visitors can find, read, and share each episode more easily.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -200,7 +214,7 @@ class Marketing_Context {
 							__( 'Pro gives you more layout choices, so this podcast can use a compact, list, grid, or card design depending on the page.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -220,7 +234,7 @@ class Marketing_Context {
 							__( 'Pro reduces repeat work by importing new feed episodes into WordPress for you after they appear in the feed.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -240,7 +254,7 @@ class Marketing_Context {
 							__( 'Pro can keep the player on screen while visitors read, which is useful when your podcast includes support or funding links.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}
@@ -253,14 +267,14 @@ class Marketing_Context {
 					array(
 						array(
 							__( 'Show transcripts in the player', 'podcast-player' ),
-							__( 'Pro can show transcript, caption, and chapter links with episodes so visitors can find supporting content while listening.', 'podcast-player' ),
+							__( 'Pro can show captions, transcript links and a chapter list with episodes so visitors can find supporting content while listening.', 'podcast-player' ),
 						),
 						array(
 							__( 'Make transcripts easier to find', 'podcast-player' ),
 							__( 'Pro places transcript links near the player, so visitors do not have to search the page for episode resources.', 'podcast-player' ),
 						),
 					),
-					self::PRO_URL
+					self::pro_url( 'podcast-tip' )
 				)
 			);
 		}

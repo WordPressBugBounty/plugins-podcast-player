@@ -251,6 +251,11 @@ class Feed extends Singleton {
 			$default_fields[] = 'captions';
 		}
 
+		// Pro's chapter list (8.5.1). Without Pro the setting doesn't exist.
+		if ( 'yes' === Get_Fn::get_plugin_option( 'allow_chapters' ) ) {
+			$default_fields[] = 'chapters';
+		}
+
 		// Episode funding links show with the episode's text content.
 		if ( empty( $args['hide-content'] ) && empty( $args['hide-funding'] ) ) {
 			$default_fields[] = 'funding';

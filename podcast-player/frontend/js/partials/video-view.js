@@ -25,6 +25,8 @@ import ppHooks from './hooks';
  *   applies to every episode of the player for the page visit (props[id].mediaChoice; nothing is
  *   stored on the visitor's device). "Watch video" in the bar counts as the choice too.
  * - When a video can't load and the audio takes over, a toast says so.
+ * - Pro's episode chapters sit in the video's controls: the action `podcast_player_video_player`
+ *   gives Pro the video player once its controls exist (8.5.1; also playManager.videoPlayer).
  * - Captions over the video come from Pro's timed transcripts (pp-pro transcripts.js), through
  *   three hooks: the filter `podcast_player_video_captions` (on/off and the cues), the action
  *   `podcast_player_video_captions_toggle`, and Pro's `podcast_player_captions_changed`. The
@@ -150,14 +152,19 @@ class VideoView {
 		return this.podcast.hasClass('postview');
 	}
 
-	/** Default, Legacy and Modern: above the player. List and Grid: in the video window. */
+	/**
+	 * Default, Legacy and Modern: above the player. List and Grid: in the video window.
+	 * While the player sits in the bottom bar, its placeholder holds its place on the page
+	 * (modal.js#create): the bar empties itself when it closes, with anything put in it.
+	 */
 	place() {
 		if (!this.area) return;
 		if (this.isPostview()) {
 			this.ensureDialog().appendChild(this.area);
-		} else {
-			this.singleWrap.before(this.area);
+			return;
 		}
+		const home = this.podcast.find('#pp-modal-placeholder');
+		(home.length ? home : this.singleWrap).first().before(this.area);
 	}
 
 	/** List and Grid: the video window, inside the player (a modal dialog shows in the top layer). */
@@ -193,18 +200,45 @@ class VideoView {
 			return;
 		}
 		this.minimized = false;
+		const top = this.switchTop();
 		if (!this.mediaObj.switchKind(media, kind)) return;
 		if ('audio' === kind && this.dialog && this.dialog.open) {
 			this.closing = 'keep';
 			this.dialog.close();
 		}
 		this.update();
+		this.holdPlace(top);
 		this.announce('video' === kind
 			? ppString('vpWatching', 'Watching the video.')
 			: ppString('vpListening', 'Listening to the audio.'));
 		if ('video' !== kind) return;
 		if (this.isPostview()) this.openVideo();
 		else if (this.inBar()) this.podcast[0].scrollIntoView({ block: 'start', behavior: 'smooth' });
+	}
+
+	/** Where the Listen / Watch switch is on the screen, for a player in its place on the page. */
+	switchTop() {
+		if (!this.mediaSwitch || this.mediaSwitch.hidden || this.inBar()) return null;
+		return this.mediaSwitch.getBoundingClientRect().top;
+	}
+
+	/**
+	 * Watching and listening have different heights, so the page would move under the visitor and
+	 * could take the player off the screen. The switch stays where it was pressed; a video that
+	 * isn't in view there (also behind a site's fixed header) comes to the middle.
+	 */
+	holdPlace(top) {
+		if (null === top) return;
+		window.scrollBy({ top: this.mediaSwitch.getBoundingClientRect().top - top, behavior: 'instant' });
+		if (!this.watching() || !this.area) return;
+		const { left, width, top: start, bottom: end } = this.area.getBoundingClientRect();
+		const seen = [start + 1, end - 1].every((y) => {
+			const node = document.elementFromPoint(left + width / 2, y);
+			return !!node && this.podcast[0].contains(node);
+		});
+		if (seen) return;
+		const still = 'undefined' !== typeof matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+		this.area.scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' });
 	}
 
 	/** Whether the player sits in the bottom bar now. */
@@ -482,6 +516,9 @@ class VideoView {
 		VideoView.load().then(() => {
 			if (this.destroyed || !this.area) return;
 			this.ui = window.podcastPlayerVideo.attachVideoPlayer(this, this.area, video);
+			// Pro adds the chapters to the video's controls.
+			this.playManager.videoPlayer = this.ui;
+			ppHooks.doAction('podcast_player_video_player', this.playManager, this.ui);
 			// A window that opened before the controls loaded: focus moves into them now.
 			if (this.dialog && this.dialog.open && this.dialog.contains(document.activeElement)) this.ui.focusControl();
 		}).catch(() => {
@@ -688,6 +725,7 @@ class VideoView {
 		this.mediaObj.observers = (this.mediaObj.observers || []).filter((fn) => fn !== this.engineChanged);
 		if (this.ui) this.ui.destroy();
 		this.ui = null;
+		this.playManager.videoPlayer = null;
 		this.podcast.removeClass('pp-watching');
 	}
 }

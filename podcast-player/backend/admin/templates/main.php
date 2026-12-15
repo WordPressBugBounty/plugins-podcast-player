@@ -84,7 +84,7 @@ if ( ! $is_pro_installed && ! $has_podcasts ) {
 				<div class="pp-options-title min-w-[180px] flex-1">
 					<p class="mb-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-300"><?php esc_html_e( 'Admin Dashboard', 'podcast-player' ); ?></p>
 					<h1 class="m-0 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">
-						<a class="pp-options-title-link text-inherit no-underline hover:text-slate-200" href="https://easypodcastpro.com/podcast-player/"><?php esc_html_e( 'Podcast Player', 'podcast-player' ); ?></a>
+						<a class="pp-options-title-link text-inherit no-underline hover:text-slate-200" href="<?php echo esc_url( Marketing_Context::pro_url( 'header' ) ); ?>"><?php esc_html_e( 'Podcast Player', 'podcast-player' ); ?></a>
 					</h1>
 				</div>
 			</div>
@@ -161,7 +161,7 @@ if ( ! $is_pro_installed && ! $has_podcasts ) {
 		const toggle = document.getElementById('pp-header-popover-toggle');
 		const panel = document.getElementById('pp-header-popover-panel');
 		const moreStylesValue = <?php echo wp_json_encode( Marketing_Context::MORE_STYLES ); ?>;
-		const moreStylesUrl = <?php echo wp_json_encode( Marketing_Context::PRO_URL ); ?>;
+		const moreStylesUrl = <?php echo wp_json_encode( Marketing_Context::pro_url( 'more-styles' ) ); ?>;
 
 		document.querySelectorAll('select.podcast-player-pp-display-style').forEach(function(select) {
 			if (select.value !== moreStylesValue) {

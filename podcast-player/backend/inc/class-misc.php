@@ -15,6 +15,7 @@ use Podcast_Player\Helper\Functions\Utility as Utility_Fn;
 use Podcast_Player\Helper\Store\StoreManager;
 use Podcast_Player\Helper\Store\FeedData;
 use Podcast_Player\Helper\Core\Singleton;
+use Podcast_Player\Backend\Admin\Marketing_Context;
 use Podcast_Player\Backend\Admin\Pro_Offer;
 
 /**
@@ -58,7 +59,7 @@ class Misc extends Singleton {
 		}
 
 		$show_offer = Pro_Offer::should_show();
-		$pro_url    = $show_offer ? Pro_Offer::checkout_url() : 'https://easypodcastpro.com/podcast-player/';
+		$pro_url    = $show_offer ? Pro_Offer::checkout_url() : Marketing_Context::pro_url( 'plugins-list' );
 		$pro_label  = $show_offer ? __( 'Get Pro (30% off)', 'podcast-player' ) : __( 'Get Pro', 'podcast-player' );
 
 		$links = array_merge(

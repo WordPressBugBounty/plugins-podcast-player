@@ -219,7 +219,7 @@ class Fetch_Feed {
 			$this->url,
 			array(
 				'headers' => $headers,
-				'timeout' => 10
+				'timeout' => $this->get_request_timeout(),
 			)
 		);
 
@@ -239,10 +239,7 @@ class Fetch_Feed {
 		);
 
 		if ( empty( $xml_data ) || is_wp_error( $xml_data ) || empty( $xml_data->channel ) ) {
-			$this->response = is_wp_error( $xml_data ) ? $xml_data : new \WP_Error(
-				'no-feed-data',
-				__( 'Feed Data Not Available', 'podcast-player' )
-			);
+			$this->response = $this->get_fetch_error( $xml_data );
 			return;
 		}
 
@@ -254,6 +251,60 @@ class Fetch_Feed {
 
 		$this->etag          = wp_remote_retrieve_header( $this->response, 'etag' );
 		$this->last_modified = wp_remote_retrieve_header( $this->response, 'last-modified' );
+	}
+
+	/**
+	 * Seconds to wait for the podcast host.
+	 *
+	 * A large feed can need more than ten seconds. Someone working in the admin
+	 * and a background task can wait for it; a visitor's page should not.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @return int
+	 */
+	private function get_request_timeout() {
+		$is_background = wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI );
+		$is_editing    = ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) && current_user_can( 'edit_posts' );
+
+		/**
+		 * Filters the seconds to wait for a podcast feed.
+		 *
+		 * @since 8.5.1
+		 *
+		 * @param int    $timeout Seconds.
+		 * @param string $url     Podcast feed URL.
+		 */
+		return max( 1, absint( apply_filters( 'podcast_player_feed_timeout', $is_background || $is_editing ? 30 : 10, $this->url ) ) );
+	}
+
+	/**
+	 * Say why the feed could not be read.
+	 *
+	 * @since 8.5.1
+	 *
+	 * @param mixed $xml_data Parsed feed, parse error or an empty string.
+	 * @return \WP_Error
+	 */
+	private function get_fetch_error( $xml_data ) {
+		if ( is_wp_error( $this->response ) ) {
+			$reason = $this->response->get_error_message();
+			if ( false !== stripos( $reason, 'timed out' ) || false !== stripos( $reason, 'cURL error 28' ) ) {
+				return new \WP_Error( 'no-feed-data', __( 'The podcast host took too long to send the feed. Please try again.', 'podcast-player' ) );
+			}
+			/* translators: %s: reason of the failed request. */
+			return new \WP_Error( 'no-feed-data', sprintf( __( 'The podcast host could not be reached. %s', 'podcast-player' ), $reason ) );
+		}
+
+		if ( 400 <= $this->get_response_code() ) {
+			/* translators: %d: HTTP status code, for example 404. */
+			return new \WP_Error( 'no-feed-data', sprintf( __( 'The podcast host answered with error %d instead of the feed.', 'podcast-player' ), $this->get_response_code() ) );
+		}
+
+		return is_wp_error( $xml_data ) ? $xml_data : new \WP_Error(
+			'no-feed-data',
+			__( 'Feed Data Not Available', 'podcast-player' )
+		);
 	}
 
 	/**
