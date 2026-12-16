@@ -4,7 +4,7 @@ Tags: podcast, podcasting, rss feed, feed to audio, podcaster
 Requires at least: 4.9
 Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 8.5.1
+Stable tag: 8.5.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -199,6 +199,9 @@ The plugin on its own doesn't set cookies and doesn't use or store visitors' IP 
 8. The Modern style with your own accent colour.
 
 == Changelog ==
+= 8.5.2 =
+* Bug Fix: Episodes with a transcript from Springcast didn't play: the plugin took the transcript file for the audio. They play again. Other podcasts play as before.
+
 = 8.5.1 =
 * New: Chapters (Pro 5.9.9). For episodes with Podcasting 2.0 chapters (podcast:chapters), a small button above the time bar shows the current chapter, and the time bar is marked where chapters start. The button opens the list, and a click jumps to that moment. In audio, video and the bottom bar. On by default; turn it off in Settings with "Show Episode Chapters".
 * Bug Fix: When a podcast's feed could not be refreshed (the host was slow, down, or sent a broken feed), visitors saw no player. Now the player keeps showing the episodes already saved, and the plugin tries again after 10 minutes.
@@ -262,6 +265,9 @@ The plugin on its own doesn't set cookies and doesn't use or store visitors' IP 
 The changes before version 8.4.0 are in the file changelog.txt, in the plugin folder.
 
 == Upgrade Notice ==
+
+= 8.5.2 =
+Fixes Springcast episodes with a transcript, which didn't play.
 
 = 8.5.1 =
 Keeps your player on the page when your podcast host is slow or down. If you use Podcast Player Pro, update it to 5.9.9 too, for chapters and caption fixes.

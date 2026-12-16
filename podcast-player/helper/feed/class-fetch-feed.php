@@ -893,6 +893,13 @@ class Fetch_Feed {
 	 * @return bool
 	 */
 	private function is_supported_media_type( $type, $url ) {
+		// A media type has one slash ("audio/mpeg"). Springcast PRO also lists each
+		// transcript as media:content with type "audio/mpeg/transcript": not playable (PP-013).
+		$base = strtok( (string) $type, ';' );
+		if ( false !== $base && substr_count( $base, '/' ) > 1 ) {
+			return false;
+		}
+
 		return false !== strpos( $type, 'audio' )
 			|| false !== strpos( $type, 'video' )
 			|| Get_Fn::is_hls_source( $url, $type );
